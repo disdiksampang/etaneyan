@@ -273,7 +273,7 @@
                             </button>
                             <button type="button" data-action="demo-login" data-role="Operator Sekolah" data-email="op.margantoko2@sdn.sampang.id" data-pass="op123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition-colors group">
                                 <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800">3. Op. SDN Margantoko 2</div>
-                                <div class="text-[10px] text-slate-500 truncate">NPSN 20528601 · Isolasi Data</div>
+                                <div class="text-[10px] text-slate-500 truncate">NPSN 20528347 · Isolasi Data</div>
                             </button>
                             <button type="button" data-action="demo-login" data-role="Operator Sekolah" data-email="op.smpn1@smp.sampang.id" data-pass="op123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition-colors group">
                                 <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800">4. Op. SMPN 1 Sampang</div>
@@ -564,90 +564,96 @@
             users: [
                 { id: 'usr-admin', name: 'Drs. Ahmad Syafi’i, M.Pd.', email: 'admin@disdik.sampangkab.go.id', passwordHash: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', role: 'Admin Disdik', schoolId: '', status: 'Aktif' },
                 { id: 'usr-verif', name: 'Ir. H. Subairi, M.T.', email: 'verifikator@disdik.sampangkab.go.id', passwordHash: '05164caf75b0b33fc1f4a3186fc85778d3b9eafa1892314c4853c8db652edffa', role: 'Verifikator', schoolId: '', status: 'Aktif' },
-                { id: 'usr-op1', name: 'Moh. Zainal Arifin, S.Pd.', email: 'op.margantoko2@sdn.sampang.id', passwordHash: '6a3ef924cb19135103c1e5697a04a926209911a8cd45734773fac25454e691a0', role: 'Operator Sekolah', schoolId: 'sch-20528601', status: 'Aktif' },
+                { id: 'usr-op1', name: 'Moh. Zainal Arifin, S.Pd.', email: 'op.margantoko2@sdn.sampang.id', passwordHash: '6a3ef924cb19135103c1e5697a04a926209911a8cd45734773fac25454e691a0', role: 'Operator Sekolah', schoolId: 'sch-20528347', status: 'Aktif' },
                 { id: 'usr-op2', name: 'Siti Nurhaliza, S.Kom.', email: 'op.smpn1@smp.sampang.id', passwordHash: '6a3ef924cb19135103c1e5697a04a926209911a8cd45734773fac25454e691a0', role: 'Operator Sekolah', schoolId: 'sch-20528650', status: 'Aktif' }
             ],
             schools: [
-                { id: 'sch-20528601', npsn: '20528601', name: 'UPTD SDN Margantoko 2', jenjang: 'SD', kecamatan: 'Jrengik', principal: 'H. Abdul Hamid, S.Pd.', students: 186, lat: -7.1452, lng: 113.1924, address: 'Jl. Raya Margantoko, Kec. Jrengik, Kab. Sampang' },
+                { id: 'sch-20528347', npsn: '20528347', name: 'UPTD SDN Margantoko 2', jenjang: 'SD', kecamatan: 'Jrengik', principal: 'H. Abdul Hamid, S.Pd.', students: 186, lat: -7.1452, lng: 113.1924, address: 'Jl. Raya Margantoko, Kec. Jrengik, Kab. Sampang' },
                 { id: 'sch-20528650', npsn: '20528650', name: 'UPTD SMPN 1 Sampang', jenjang: 'SMP', kecamatan: 'Sampang', principal: 'Dra. Hj. Nurul Hidayati, M.Pd.', students: 842, lat: -7.1904, lng: 113.2496, address: 'Jl. Panglima Sudirman No. 1, Kec. Sampang' },
-                { id: 'sch-20528612', npsn: '20528612', name: 'UPTD SDN Rongtengah 1', jenjang: 'SD', kecamatan: 'Sampang', principal: 'Slamet Riyadi, S.Pd.SD.', students: 312, lat: -7.1872, lng: 113.2545, address: 'Jl. KH. Wahid Hasyim No. 22, Kec. Sampang' },
+                { id: 'sch-20528752', npsn: '20528752', name: 'UPTD SDN Rongtengah 1', jenjang: 'SD', kecamatan: 'Sampang', principal: 'Slamet Riyadi, S.Pd.SD.', students: 312, lat: -7.1872, lng: 113.2545, address: 'Jl. KH. Wahid Hasyim No. 22, Kec. Sampang' },
                 { id: 'sch-20528664', npsn: '20528664', name: 'UPTD SMPN 2 Camplong', jenjang: 'SMP', kecamatan: 'Camplong', principal: 'Drs. Moh. Holil, M.M.', students: 495, lat: -7.2118, lng: 113.3210, address: 'Jl. Raya Camplong Km. 9, Kec. Camplong' },
                 { id: 'sch-20528305', npsn: '20528305', name: 'TK Negeri Pembina Sampang', jenjang: 'PAUD/TK', kecamatan: 'Sampang', principal: 'Hj. Musyarrofah, S.Pd.AUD.', students: 124, lat: -7.1951, lng: 113.2412, address: 'Jl. Bahagia No. 10, Dalpenang, Sampang' },
-                { id: 'sch-20528629', npsn: '20528629', name: 'UPTD SDN Banyuates 1', jenjang: 'SD', kecamatan: 'Banyuates', principal: 'M. Syamsul Arifin, S.Pd.', students: 268, lat: -6.9065, lng: 113.1948, address: 'Jl. Raya Pantura Banyuates No. 15, Sampang' },
-                { id: 'sch-20528633', npsn: '20528633', name: 'UPTD SDN Torjun 1', jenjang: 'SD', kecamatan: 'Torjun', principal: 'H. Moh. Rasid, S.Pd.', students: 240, lat: -7.1760, lng: 113.2140, address: 'Jl. Raya Torjun No. 4, Kec. Torjun' }
+                { id: 'sch-20528434', npsn: '20528434', name: 'UPTD SDN Banyuates 1', jenjang: 'SD', kecamatan: 'Banyuates', principal: 'M. Syamsul Arifin, S.Pd.', students: 268, lat: -6.9065, lng: 113.1948, address: 'Jl. Raya Pantura Banyuates No. 15, Sampang' },
+                { id: 'sch-20528638', npsn: '20528638', name: 'UPTD SDN Torjun 1', jenjang: 'SD', kecamatan: 'Torjun', principal: 'H. Moh. Rasid, S.Pd.', students: 240, lat: -7.1760, lng: 113.2140, address: 'Jl. Raya Torjun No. 4, Kec. Torjun' }
             ],
             regions: [
-                { id: 'reg-1', kode: '35.27.03', kecamatan: 'Sampang', desaCount: 18, koordinator: 'Korwilbidik Kec. Sampang', wilayah: 'Rongtengah, Dalpenang, Gunung Sekar, Karang Dalem' },
-                { id: 'reg-2', kode: '35.27.06', kecamatan: 'Jrengik', desaCount: 14, koordinator: 'Korwilbidik Kec. Jrengik', wilayah: 'Margantoko, Jrengik, Kotah, Kalangan Prao' },
-                { id: 'reg-3', kode: '35.27.02', kecamatan: 'Torjun', desaCount: 12, koordinator: 'Korwilbidik Kec. Torjun', wilayah: 'Torjun, Pangongsean, Patarongan, Dulang' },
+                { id: 'reg-1', kode: '35.27.01', kecamatan: 'Sreseh', desaCount: 12, koordinator: 'Korwilbidik Kec. Sreseh', wilayah: 'Sreseh, Noreh, Labuhan, Plasah, Taman' },
+                { id: 'reg-2', kode: '35.27.02', kecamatan: 'Torjun', desaCount: 12, koordinator: 'Korwilbidik Kec. Torjun', wilayah: 'Torjun, Pangongsean, Patarongan, Dulang' },
+                { id: 'reg-3', kode: '35.27.03', kecamatan: 'Sampang', desaCount: 18, koordinator: 'Korwilbidik Kec. Sampang', wilayah: 'Rongtengah, Dalpenang, Gunung Sekar, Karang Dalem' },
                 { id: 'reg-4', kode: '35.27.04', kecamatan: 'Camplong', desaCount: 14, koordinator: 'Korwilbidik Kec. Camplong', wilayah: 'Taddan, Tambaan, Dharma Camplong, Prajjan' },
                 { id: 'reg-5', kode: '35.27.05', kecamatan: 'Omben', desaCount: 20, koordinator: 'Korwilbidik Kec. Omben', wilayah: 'Omben, Rapa Laok, Tambak, Sogiyan' },
-                { id: 'reg-6', kode: '35.27.07', kecamatan: 'Kedungdung', desaCount: 18, koordinator: 'Korwilbidik Kec. Kedungdung', wilayah: 'Kedungdung, Moktesareh, Banjar, Nyeloh' },
-                { id: 'reg-7', kode: '35.27.10', kecamatan: 'Ketapang', desaCount: 14, koordinator: 'Korwilbidik Kec. Ketapang', wilayah: 'Ketapang Barat, Ketapang Timur, Bunten Barat' },
-                { id: 'reg-8', kode: '35.27.11', kecamatan: 'Banyuates', desaCount: 20, koordinator: 'Korwilbidik Kec. Banyuates', wilayah: 'Banyuates, Masaran, Trapang, Montor' }
+                { id: 'reg-6', kode: '35.27.06', kecamatan: 'Kedungdung', desaCount: 18, koordinator: 'Korwilbidik Kec. Kedungdung', wilayah: 'Kedungdung, Moktesareh, Banjar, Nyeloh' },
+                { id: 'reg-7', kode: '35.27.07', kecamatan: 'Jrengik', desaCount: 14, koordinator: 'Korwilbidik Kec. Jrengik', wilayah: 'Margantoko, Jrengik, Kotah, Kalangan Prao' },
+                { id: 'reg-8', kode: '35.27.08', kecamatan: 'Tambelangan', desaCount: 10, koordinator: 'Korwilbidik Kec. Tambelangan', wilayah: 'Tambelangan, Birem, Batorasang, Samaran' },
+                { id: 'reg-9', kode: '35.27.09', kecamatan: 'Banyuates', desaCount: 20, koordinator: 'Korwilbidik Kec. Banyuates', wilayah: 'Banyuates, Masaran, Trapang, Montor' },
+                { id: 'reg-10', kode: '35.27.10', kecamatan: 'Robatal', desaCount: 9, koordinator: 'Korwilbidik Kec. Robatal', wilayah: 'Robatal, Jelgung, Gunung Rancak, Pandiyangan' },
+                { id: 'reg-11', kode: '35.27.11', kecamatan: 'Sokobanah', desaCount: 12, koordinator: 'Korwilbidik Kec. Sokobanah', wilayah: 'Sokobanah Daya, Tamberu, Bira Tengah, Tobai' },
+                { id: 'reg-12', kode: '35.27.12', kecamatan: 'Ketapang', desaCount: 14, koordinator: 'Korwilbidik Kec. Ketapang', wilayah: 'Ketapang Barat, Ketapang Timur, Bunten Barat' },
+                { id: 'reg-13', kode: '35.27.13', kecamatan: 'Pangarengan', desaCount: 6, koordinator: 'Korwilbidik Kec. Pangarengan', wilayah: 'Pangarengan, Gulbung, Pacanggaan, Ragung' },
+                { id: 'reg-14', kode: '35.27.14', kecamatan: 'Karangpenang', desaCount: 7, koordinator: 'Korwilbidik Kec. Karangpenang', wilayah: 'Karangpenang Oloh, Bluuran, Bulmatet, Tlambah' }
             ],
             lands: [
-                { id: 'lnd-1', schoolId: 'sch-20528601', name: 'Lahan Utama SDN Margantoko 2', area: 2150, certNo: 'SHP-35270601-0014', ownership: 'Hak Pakai Pemkab', value: 645000000 },
+                { id: 'lnd-1', schoolId: 'sch-20528347', name: 'Lahan Utama SDN Margantoko 2', area: 2150, certNo: 'SHP-35270601-0014', ownership: 'Hak Pakai Pemkab', value: 645000000 },
                 { id: 'lnd-2', schoolId: 'sch-20528650', name: 'Kompleks Lahan SMPN 1 Sampang', area: 7800, certNo: 'SHP-35270301-0002', ownership: 'Hak Pakai Pemkab', value: 4680000000 },
-                { id: 'lnd-3', schoolId: 'sch-20528612', name: 'Tanah Bangunan SDN Rongtengah 1', area: 3100, certNo: 'SHP-35270301-0088', ownership: 'Hak Pakai Pemkab', value: 1860000000 },
+                { id: 'lnd-3', schoolId: 'sch-20528752', name: 'Tanah Bangunan SDN Rongtengah 1', area: 3100, certNo: 'SHP-35270301-0088', ownership: 'Hak Pakai Pemkab', value: 1860000000 },
                 { id: 'lnd-4', schoolId: 'sch-20528664', name: 'Lahan Gedung & Lapangan SMPN 2 Camplong', area: 5400, certNo: 'PROSES-BPN-2026', ownership: 'Hibah Desa', value: 1620000000 },
-                { id: 'lnd-5', schoolId: 'sch-20528629', name: 'Lahan Utama SDN Banyuates 1', area: 2600, certNo: 'SHP-35271101-0041', ownership: 'Hak Pakai Pemkab', value: 780000000 }
+                { id: 'lnd-5', schoolId: 'sch-20528434', name: 'Lahan Utama SDN Banyuates 1', area: 2600, certNo: 'SHP-35271101-0041', ownership: 'Hak Pakai Pemkab', value: 780000000 }
             ],
             buildings: [
-                { id: 'bld-1', schoolId: 'sch-20528601', name: 'Gedung Kelas 1–3 (Sayap Utara)', area: 216, floors: 1, year: 2009, condition: 'Rusak Berat', damagePct: 54.5 },
-                { id: 'bld-2', schoolId: 'sch-20528601', name: 'Gedung Kelas 4–6 & Ruang Guru', area: 252, floors: 1, year: 2017, condition: 'Rusak Ringan', damagePct: 14.0 },
+                { id: 'bld-1', schoolId: 'sch-20528347', name: 'Gedung Kelas 1–3 (Sayap Utara)', area: 216, floors: 1, year: 2009, condition: 'Rusak Berat', damagePct: 54.5 },
+                { id: 'bld-2', schoolId: 'sch-20528347', name: 'Gedung Kelas 4–6 & Ruang Guru', area: 252, floors: 1, year: 2017, condition: 'Rusak Ringan', damagePct: 14.0 },
                 { id: 'bld-3', schoolId: 'sch-20528650', name: 'Gedung Induk Ruang Kelas Blok A', area: 864, floors: 2, year: 2018, condition: 'Baik', damagePct: 0.0 },
                 { id: 'bld-4', schoolId: 'sch-20528650', name: 'Gedung Laboratorium IPA & TIK', area: 320, floors: 1, year: 2011, condition: 'Rusak Sedang', damagePct: 36.5 },
-                { id: 'bld-5', schoolId: 'sch-20528612', name: 'Gedung Ruang Kelas Utama', area: 420, floors: 2, year: 2019, condition: 'Baik', damagePct: 0.0 },
+                { id: 'bld-5', schoolId: 'sch-20528752', name: 'Gedung Ruang Kelas Utama', area: 420, floors: 2, year: 2019, condition: 'Baik', damagePct: 0.0 },
                 { id: 'bld-6', schoolId: 'sch-20528664', name: 'Gedung Perpustakaan & Kelas IX', area: 288, floors: 1, year: 2007, condition: 'Rusak Berat', damagePct: 61.0 },
                 { id: 'bld-7', schoolId: 'sch-20528305', name: 'Gedung Sentra Bermain & Kelas TK', area: 240, floors: 1, year: 2021, condition: 'Baik', damagePct: 0.0 },
-                { id: 'bld-8', schoolId: 'sch-20528629', name: 'Gedung Kelas 4–6 Pantura', area: 216, floors: 1, year: 2013, condition: 'Rusak Sedang', damagePct: 38.0 },
-                { id: 'bld-9', schoolId: 'sch-20528633', name: 'Gedung Kelas Induk Torjun', area: 310, floors: 1, year: 2016, condition: 'Baik', damagePct: 0.0 }
+                { id: 'bld-8', schoolId: 'sch-20528434', name: 'Gedung Kelas 4–6 Pantura', area: 216, floors: 1, year: 2013, condition: 'Rusak Sedang', damagePct: 38.0 },
+                { id: 'bld-9', schoolId: 'sch-20528638', name: 'Gedung Kelas Induk Torjun', area: 310, floors: 1, year: 2016, condition: 'Baik', damagePct: 0.0 }
             ],
             rooms: [
-                { id: 'rm-1', schoolId: 'sch-20528601', name: 'Ruang Kelas 1', type: 'Ruang Kelas', capacity: 28, condition: 'Rusak Berat' },
-                { id: 'rm-2', schoolId: 'sch-20528601', name: 'Ruang Perpustakaan Mini', type: 'Perpustakaan', capacity: 20, condition: 'Rusak Ringan' },
+                { id: 'rm-1', schoolId: 'sch-20528347', name: 'Ruang Kelas 1', type: 'Ruang Kelas', capacity: 28, condition: 'Rusak Berat' },
+                { id: 'rm-2', schoolId: 'sch-20528347', name: 'Ruang Perpustakaan Mini', type: 'Perpustakaan', capacity: 20, condition: 'Rusak Ringan' },
                 { id: 'rm-3', schoolId: 'sch-20528650', name: 'Ruang Kelas VII-A', type: 'Ruang Kelas', capacity: 32, condition: 'Baik' },
                 { id: 'rm-4', schoolId: 'sch-20528650', name: 'Lab Komputer ANBK', type: 'Lab', capacity: 36, condition: 'Rusak Sedang' },
                 { id: 'rm-5', schoolId: 'sch-20528650', name: 'Perpustakaan Induk', type: 'Perpustakaan', capacity: 45, condition: 'Baik' },
                 { id: 'rm-6', schoolId: 'sch-20528664', name: 'Ruang Kelas IX-B', type: 'Ruang Kelas', capacity: 32, condition: 'Rusak Berat' },
-                { id: 'rm-7', schoolId: 'sch-20528612', name: 'Ruang UKS & P3K', type: 'UKS', capacity: 8, condition: 'Baik' },
-                { id: 'rm-8', schoolId: 'sch-20528629', name: 'Toilet Siswa Putra/Putri', type: 'Toilet', capacity: 6, condition: 'Rusak Ringan' }
+                { id: 'rm-7', schoolId: 'sch-20528752', name: 'Ruang UKS & P3K', type: 'UKS', capacity: 8, condition: 'Baik' },
+                { id: 'rm-8', schoolId: 'sch-20528434', name: 'Toilet Siswa Putra/Putri', type: 'Toilet', capacity: 6, condition: 'Rusak Ringan' }
             ],
             assessments: [
-                { id: 'asm-1', schoolId: 'sch-20528601', buildingId: 'bld-1', buildingName: 'Gedung Kelas 1–3 (Sayap Utara)', totalPct: 54.5, category: 'Rusak Berat', assessor: 'Ir. H. Subairi, M.T.', date: '2026-11-18' },
+                { id: 'asm-1', schoolId: 'sch-20528347', buildingId: 'bld-1', buildingName: 'Gedung Kelas 1–3 (Sayap Utara)', totalPct: 54.5, category: 'Rusak Berat', assessor: 'Ir. H. Subairi, M.T.', date: '2026-11-18' },
                 { id: 'asm-2', schoolId: 'sch-20528650', buildingId: 'bld-4', buildingName: 'Gedung Laboratorium IPA & TIK', totalPct: 36.5, category: 'Rusak Sedang', assessor: 'Ir. H. Subairi, M.T.', date: '2026-11-12' }
             ],
             galleries: [
-                { id: 'gal-1', schoolId: 'sch-20528601', title: 'Kerusakan Plafon & Atap Kelas 1–3', category: 'Kerusakan Fisik', date: '2026-11-18', caption: 'Dokumentasi survei lapangan atap kayu lapuk di sayap utara SDN Margantoko 2.', imageUrl: 'https://placehold.co/800x500/9f1239/ffffff?text=Kerusakan+Atap+SDN+Margantoko+2' },
+                { id: 'gal-1', schoolId: 'sch-20528347', title: 'Kerusakan Plafon & Atap Kelas 1–3', category: 'Kerusakan Fisik', date: '2026-11-18', caption: 'Dokumentasi survei lapangan atap kayu lapuk di sayap utara SDN Margantoko 2.', imageUrl: 'https://placehold.co/800x500/9f1239/ffffff?text=Kerusakan+Atap+SDN+Margantoko+2' },
                 { id: 'gal-2', schoolId: 'sch-20528650', title: 'Tampak Depan Gedung Blok A (2 Lantai)', category: 'Bangunan Baik', date: '2026-11-10', caption: 'Kondisi ruang kelas utama UPTD SMPN 1 Sampang pasca pemeliharaan rutin.', imageUrl: 'https://placehold.co/800x500/154284/ffffff?text=Gedung+Utama+SMPN+1+Sampang' },
                 { id: 'gal-3', schoolId: 'sch-20528664', title: 'Retak Struktur Dinding Kelas IX', category: 'Kerusakan Fisik', date: '2026-11-22', caption: 'Memerlukan rehabilitasi berat segera demi keselamatan siswa.', imageUrl: 'https://placehold.co/800x500/c2410c/ffffff?text=Retak+Dinding+SMPN+2+Camplong' }
             ],
             kibAssets: [
-                { id: 'kib-1', schoolId: 'sch-20528601', category: 'KIB A', code: '1.3.1.01.001', name: 'Tanah Sekolah SDN Margantoko 2', year: 1984, quantity: '2.150 m²', value: 645000000, condition: 'Baik', verificationStatus: 'Terverifikasi' },
-                { id: 'kib-2', schoolId: 'sch-20528601', category: 'KIB C', code: '1.3.3.01.004', name: 'Gedung Ruang Kelas 1–3', year: 2009, quantity: '216 m²', value: 480000000, condition: 'Rusak Berat', verificationStatus: 'Terverifikasi' },
-                { id: 'kib-3', schoolId: 'sch-20528601', category: 'KIB B', code: '1.3.2.04.011', name: 'Chromebook Bantuan Kemendikbud', year: 2023, quantity: '15 Unit', value: 97500000, condition: 'Baik', verificationStatus: 'Menunggu' },
+                { id: 'kib-1', schoolId: 'sch-20528347', category: 'KIB A', code: '1.3.1.01.001', name: 'Tanah Sekolah SDN Margantoko 2', year: 1984, quantity: '2.150 m²', value: 645000000, condition: 'Baik', verificationStatus: 'Terverifikasi' },
+                { id: 'kib-2', schoolId: 'sch-20528347', category: 'KIB C', code: '1.3.3.01.004', name: 'Gedung Ruang Kelas 1–3', year: 2009, quantity: '216 m²', value: 480000000, condition: 'Rusak Berat', verificationStatus: 'Terverifikasi' },
+                { id: 'kib-3', schoolId: 'sch-20528347', category: 'KIB B', code: '1.3.2.04.011', name: 'Chromebook Bantuan Kemendikbud', year: 2023, quantity: '15 Unit', value: 97500000, condition: 'Baik', verificationStatus: 'Menunggu' },
                 { id: 'kib-4', schoolId: 'sch-20528650', category: 'KIB A', code: '1.3.1.01.002', name: 'Tanah Kompleks SMPN 1 Sampang', year: 1978, quantity: '7.800 m²', value: 4680000000, condition: 'Baik', verificationStatus: 'Terverifikasi' },
                 { id: 'kib-5', schoolId: 'sch-20528650', category: 'KIB C', code: '1.3.3.01.009', name: 'Gedung Kelas Blok A (2 Lantai)', year: 2018, quantity: '864 m²', value: 2450000000, condition: 'Baik', verificationStatus: 'Terverifikasi' },
                 { id: 'kib-6', schoolId: 'sch-20528650', category: 'KIB B', code: '1.3.2.05.018', name: 'PC Desktop & Server Lab TIK', year: 2022, quantity: '40 Unit', value: 380000000, condition: 'Baik', verificationStatus: 'Terverifikasi' },
                 { id: 'kib-7', schoolId: 'sch-20528650', category: 'KIB E', code: '1.3.5.01.007', name: 'Koleksi Buku Perpustakaan', year: 2021, quantity: '5.400 Eks', value: 185000000, condition: 'Baik', verificationStatus: 'Terverifikasi' },
                 { id: 'kib-8', schoolId: 'sch-20528664', category: 'KIB C', code: '1.3.3.01.022', name: 'Gedung Perpustakaan & Kelas IX', year: 2007, quantity: '288 m²', value: 620000000, condition: 'Rusak Berat', verificationStatus: 'Terverifikasi' },
-                { id: 'kib-9', schoolId: 'sch-20528612', category: 'KIB D', code: '1.3.4.01.005', name: 'Paving Halaman & Drainase', year: 2020, quantity: '380 m²', value: 145000000, condition: 'Rusak Ringan', verificationStatus: 'Terverifikasi' },
-                { id: 'kib-10', schoolId: 'sch-20528629', category: 'KIB F', code: '1.3.6.01.003', name: 'Konstruksi Sanitasi & Jamban', year: 2026, quantity: '1 Paket', value: 165000000, condition: 'Baik', verificationStatus: 'Menunggu' }
+                { id: 'kib-9', schoolId: 'sch-20528752', category: 'KIB D', code: '1.3.4.01.005', name: 'Paving Halaman & Drainase', year: 2020, quantity: '380 m²', value: 145000000, condition: 'Rusak Ringan', verificationStatus: 'Terverifikasi' },
+                { id: 'kib-10', schoolId: 'sch-20528434', category: 'KIB F', code: '1.3.6.01.003', name: 'Konstruksi Sanitasi & Jamban', year: 2026, quantity: '1 Paket', value: 165000000, condition: 'Baik', verificationStatus: 'Menunggu' }
             ],
             disposals: [
-                { id: 'dsp-1', schoolId: 'sch-20528601', assetCode: '1.3.2.01.009', assetName: 'Meja Kursi Siswa Kayu (Tahun 2006)', qty: '24 Set', bookValue: 18500000, reason: 'Rusak berat, kayu lapuk dan tidak ekonomis diperbaiki.', status: 'Menunggu', date: '2026-11-20' },
+                { id: 'dsp-1', schoolId: 'sch-20528347', assetCode: '1.3.2.01.009', assetName: 'Meja Kursi Siswa Kayu (Tahun 2006)', qty: '24 Set', bookValue: 18500000, reason: 'Rusak berat, kayu lapuk dan tidak ekonomis diperbaiki.', status: 'Menunggu', date: '2026-11-20' },
                 { id: 'dsp-2', schoolId: 'sch-20528650', assetCode: '1.3.2.05.002', assetName: 'Komputer Pentium Dual Core Lama', qty: '12 Unit', bookValue: 36000000, reason: 'Usang secara teknologi & perangkat keras rusak total.', status: 'Disetujui', date: '2026-11-05' }
             ],
             proposals: [
-                { id: 'prp-1', schoolId: 'sch-20528601', title: 'Rehabilitasi Berat 3 Ruang Kelas Sayap Utara', type: 'Rehabilitasi Berat', damageLevel: 'Rusak Berat', studentsImpacted: 92, budget: 465000000, priorityScore: 93, status: 'Menunggu', note: '', date: '2026-11-15' },
+                { id: 'prp-1', schoolId: 'sch-20528347', title: 'Rehabilitasi Berat 3 Ruang Kelas Sayap Utara', type: 'Rehabilitasi Berat', damageLevel: 'Rusak Berat', studentsImpacted: 92, budget: 465000000, priorityScore: 93, status: 'Menunggu', note: '', date: '2026-11-15' },
                 { id: 'prp-2', schoolId: 'sch-20528664', title: 'Rehabilitasi Total Gedung Perpustakaan & Kelas IX', type: 'Rehabilitasi Berat', damageLevel: 'Rusak Berat', studentsImpacted: 140, budget: 590000000, priorityScore: 97, status: 'Menunggu', note: '', date: '2026-11-24' },
                 { id: 'prp-3', schoolId: 'sch-20528650', title: 'Rehabilitasi Sedang Atap & Kelistrikan Lab IPA/TIK', type: 'Rehabilitasi Sedang', damageLevel: 'Rusak Sedang', studentsImpacted: 310, budget: 245000000, priorityScore: 81, status: 'Disetujui', note: 'Disetujui masuk pagu APBD Perubahan.', date: '2026-11-08' }
             ],
             projects: [
                 { id: 'prj-1', schoolId: 'sch-20528650', title: 'Rehabilitasi Atap & Instalasi Lab IPA/TIK', source: 'APBD Kab. Sampang', budget: 245000000, contractor: 'CV. Trunojoyo Karya', progress: 65, status: 'Berjalan', targetDate: '2026-12-20' },
-                { id: 'prj-2', schoolId: 'sch-20528629', title: 'Pembangunan Jamban & Sarana Air Bersih', source: 'DAK Fisik 2026', budget: 165000000, contractor: 'CV. Pantura Mandiri', progress: 80, status: 'Berjalan', targetDate: '2026-12-15' },
-                { id: 'prj-3', schoolId: 'sch-20528612', title: 'Pemeliharaan Gedung Ruang Kelas Utama', source: 'APBD Kab. Sampang', budget: 118000000, contractor: 'CV. Sampang Jaya', progress: 100, status: 'Selesai', targetDate: '2026-10-30' }
+                { id: 'prj-2', schoolId: 'sch-20528434', title: 'Pembangunan Jamban & Sarana Air Bersih', source: 'DAK Fisik 2026', budget: 165000000, contractor: 'CV. Pantura Mandiri', progress: 80, status: 'Berjalan', targetDate: '2026-12-15' },
+                { id: 'prj-3', schoolId: 'sch-20528752', title: 'Pemeliharaan Gedung Ruang Kelas Utama', source: 'APBD Kab. Sampang', budget: 118000000, contractor: 'CV. Sampang Jaya', progress: 100, status: 'Selesai', targetDate: '2026-10-30' }
             ],
             auditLogs: [
                 { id: 'log-0', timestamp: '2026-11-30T08:00:00.000Z', actor: 'Sistem e-TANEYAN', role: 'Sistem', action: 'INISIALISASI', module: 'Database', detail: 'Inisialisasi basis data Satu Data Sarpras Kabupaten Sampang.' }
@@ -729,6 +735,9 @@
                 arsipSchool: '',
                 kibCat: 'ALL', kibCond: '', kibSchool: '', kibSearch: '',
                 auditSearch: '',
+                schSearch: '', schKec: '', schJenjang: '',
+                ikhtisarSearch: '', ikhtisarKec: '',
+                lapKec: '',
                 printPaper: 'A4'
             },
             users: clone(SEED.users),
@@ -915,7 +924,18 @@
         function getShardPayload(shardKey) {
             if (shardKey === 'master') {
                 if (state.auditLogs.length > MAX_AUDIT_LOGS) state.auditLogs = state.auditLogs.slice(0, MAX_AUDIT_LOGS);
-                return Object.fromEntries(MASTER_KEYS.map(k => [k, state[k]]));
+                // Hemat kuota: untuk sekolah dari ./npsn.json, hanya simpan yang dimodifikasi/custom ke Firestore
+                const compactSchools = state.schools.filter(s => {
+                    const base = npsnBaseMap.get(String(s.npsn));
+                    if (!base) return true;
+                    return s._custom || s.name !== base.name || s.address !== base.address || s.kecamatan !== base.kecamatan ||
+                        s.jenjang !== base.jenjang || (s.principal && s.principal !== '-') || (Number(s.students) || 0) > 0 ||
+                        (Number(s.lat) || 0) !== 0 || (Number(s.lng) || 0) !== 0 || Boolean(s.isLocked) !== Boolean(base.isLocked);
+                });
+                return {
+                    ...Object.fromEntries(MASTER_KEYS.map(k => [k, state[k]])),
+                    schools: compactSchools
+                };
             }
             if (shardKey === 'auth') {
                 return { users: state.users.map(({ password, ...safe }) => safe) };
@@ -935,7 +955,12 @@
             if (!data) return;
             isApplyingRemote = true;
             if (shardKey === 'master') {
-                MASTER_KEYS.forEach(k => { if (data[k] !== undefined) state[k] = data[k]; });
+                MASTER_KEYS.forEach(k => {
+                    if (data[k] !== undefined) {
+                        if (k === 'schools') state.schools = mergeSchoolsWithNpsnBase(data.schools);
+                        else state[k] = data[k];
+                    }
+                });
             } else if (shardKey === 'auth' && Array.isArray(data.users)) {
                 state.users = data.users;
                 if (state.sessionUser) {
@@ -1106,8 +1131,11 @@
         }
 
         async function pushAllShards() {
-            const schoolIds = [...new Set(state.schools.map(s => s.id))];
-            const allKeys = ['master', 'auth', ...schoolIds.map(id => `sch_${id}`), ...schoolIds.map(id => `gal_${id}`)];
+            // Hanya push shard sekolah yang benar-benar memiliki data (hemat ratusan Write untuk 634 sekolah di npsn.json)
+            const activeDataIds = new Set();
+            SCHOOL_DATA_KEYS.forEach(k => (state[k] || []).forEach(r => { if (r.schoolId) activeDataIds.add(r.schoolId); }));
+            const activeGalIds = new Set((state.galleries || []).map(g => g.schoolId).filter(Boolean));
+            const allKeys = ['master', 'auth', ...[...activeDataIds].map(id => `sch_${id}`), ...[...activeGalIds].map(id => `gal_${id}`)];
             for (const k of allKeys) await pushShard(k);
         }
 
@@ -1298,6 +1326,10 @@
         }
 
         async function saveRecord(colName, id, data, auditAction, auditMod, auditDetail) {
+            if (isMySchoolLocked() && colName !== 'users') {
+                showToast('Akses ubah data diblokir: sekolah Anda sedang dikunci (isLocked) oleh Admin Disdik.', 'error');
+                return;
+            }
             const payload = { ...data, updatedAt: new Date().toISOString() };
             const docId = id || `${colName}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
@@ -1319,6 +1351,10 @@
         }
 
         async function deleteRecord(colName, id, auditMod, auditDetail) {
+            if (isMySchoolLocked() && colName !== 'users') {
+                showToast('Akses hapus data diblokir: sekolah Anda sedang dikunci (isLocked) oleh Admin Disdik.', 'error');
+                return false;
+            }
             // Anti-Orphan Check: blokir hapus sekolah jika masih ada data/akun terikat
             if (colName === 'schools') {
                 const linkedCount =
@@ -1369,6 +1405,7 @@
         const isAdmin = () => state.sessionUser?.role === 'Admin Disdik';
         const isVerif = () => state.sessionUser?.role === 'Verifikator';
         const isOp = () => state.sessionUser?.role === 'Operator Sekolah';
+        const isMySchoolLocked = () => isOp() && Boolean(getSchool(state.sessionUser?.schoolId)?.isLocked);
 
         const getSchool = (id) => state.schools.find(s => s.id === id) || null;
         const scopedSchools = () => isOp() ? state.schools.filter(s => s.id === state.sessionUser.schoolId) : state.schools;
@@ -1744,8 +1781,9 @@
             const bar = document.getElementById('rbacNoticeBar');
             if (isOp()) {
                 const sch = getSchool(state.sessionUser.schoolId);
-                bar.className = 'px-4 sm:px-6 py-2 text-xs font-medium border-b bg-amber-50 border-amber-200/80 text-amber-950 flex flex-wrap items-center gap-2';
-                bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-amber-500 text-white font-bold text-[10px] uppercase">Isolasi Data NPSN</span><span>Akses dikunci khusus untuk <strong>${sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : 'Sekolah Terdaftar'}</strong>. Data sekolah lain & menu Data Master disembunyikan.</span>`;
+                const locked = Boolean(sch?.isLocked);
+                bar.className = `px-4 sm:px-6 py-2 text-xs font-medium border-b ${locked ? 'bg-rose-50 border-rose-200 text-rose-950' : 'bg-amber-50 border-amber-200/80 text-amber-950'} flex flex-wrap items-center gap-2`;
+                bar.innerHTML = `<span class="px-2 py-0.5 rounded-md ${locked ? 'bg-rose-600' : 'bg-amber-500'} text-white font-bold text-[10px] uppercase">${locked ? 'Data Dikunci (Read-Only)' : 'Isolasi Data NPSN'}</span><span>Akses khusus <strong>${sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : 'Sekolah Terdaftar'}</strong>.${locked ? ' Status sekolah saat ini <strong>TERKUNCI</strong> oleh Admin Disdik (tidak dapat menambah/mengubah data).' : ' Data sekolah lain & menu Data Master disembunyikan.'}</span>`;
             } else if (isVerif()) {
                 bar.className = 'px-4 sm:px-6 py-2 text-xs font-medium border-b bg-emerald-50 border-emerald-200/80 text-emerald-950 flex flex-wrap items-center gap-2';
                 bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[10px] uppercase">Verifikator</span><span>Akses baca lintas Kabupaten Sampang, asesmen kerusakan, verifikasi KIB, serta persetujuan eliminasi & pengajuan rehab.</span>`;
@@ -1965,7 +2003,10 @@
                                         <th class="p-3.5">Satuan Pendidikan</th><th class="p-3.5 text-center">Siswa</th><th class="p-3.5 text-center">R. Kelas Layak / Ideal</th><th class="p-3.5 text-center">Kebutuhan RKB</th><th class="p-3.5 text-center">Toilet Layak / Ideal</th><th class="p-3.5 text-center">Defisit Sanitasi</th>
                                     </tr></thead>
                                     <tbody class="divide-y divide-slate-100">
-                                        ${schools.map(s => {
+                                        ${(() => {
+                                            const activeRkb = schools.filter(s => (Number(s.students) || 0) > 0 || state.rooms.some(r => r.schoolId === s.id));
+                                            const showRkb = (activeRkb.length ? activeRkb : schools).slice(0, 25);
+                                            return showRkb.map(s => {
                                             const g = calcSchoolGap(s);
                                             return `<tr class="hover:bg-slate-50/70">
                                                 <td class="p-3.5"><div class="font-bold text-slate-900">${esc(s.name)}</div><div class="text-[10px] text-slate-500">${esc(s.jenjang)} · Kec. ${esc(s.kecamatan)}</div></td>
@@ -1975,7 +2016,8 @@
                                                 <td class="p-3.5 text-center">${g.existingToilets} / ${g.idealToilets}</td>
                                                 <td class="p-3.5 text-center">${g.toiletGap > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-200">Kurang ${g.toiletGap} Unit</span>` : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">Memadai</span>`}</td>
                                             </tr>`;
-                                        }).join('')}
+                                            }).join('');
+                                        })()}
                                     </tbody>
                                 </table>
                             </div>
@@ -2078,10 +2120,29 @@
 
             // 3. IKHTISAR FASILITAS
             ikhtisar() {
-                const schools = scopedSchools();
+                let schools = scopedSchools();
+                const kecs = [...new Set(state.schools.map(s => s.kecamatan).filter(Boolean))].sort();
+                if (!isOp() && state.filters.ikhtisarKec) schools = schools.filter(s => s.kecamatan === state.filters.ikhtisarKec);
+                if (state.filters.ikhtisarSearch.trim()) {
+                    const q = state.filters.ikhtisarSearch.toLowerCase();
+                    schools = schools.filter(s => `${s.name} ${s.npsn} ${s.kecamatan} ${s.address || ''}`.toLowerCase().includes(q));
+                }
+                const totalMatched = schools.length;
+                const displayed = schools.slice(0, 36);
                 document.getElementById('mainContent').innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 animate-view">
-                        ${schools.map(s => {
+                    <div class="space-y-4 animate-view">
+                        ${!isOp() ? `<div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+                                <input type="text" data-filter="ikhtisarSearch" value="${esc(state.filters.ikhtisarSearch)}" placeholder="Cari nama sekolah, NPSN, alamat..." class="flex-1 min-w-[180px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                <select data-filter="ikhtisarKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Kecamatan (${kecs.length})</option>
+                                    ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.ikhtisarKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="text-xs text-slate-500">Menampilkan <strong class="text-slate-900">${displayed.length}</strong> dari <strong>${totalMatched}</strong> sekolah</div>
+                        </div>` : ''}
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        ${displayed.map(s => {
                             const lArea = state.lands.filter(l => l.schoolId === s.id).reduce((a, b) => a + (Number(b.area) || 0), 0);
                             const blds = state.buildings.filter(b => b.schoolId === s.id);
                             const rms = state.rooms.filter(r => r.schoolId === s.id);
@@ -2106,7 +2167,8 @@
                                     </div>
                                 </div>
                             `;
-                        }).join('')}
+                        }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Tidak ada sekolah yang sesuai filter.</div>`}
+                        </div>
                     </div>
                 `;
             },
@@ -2583,15 +2645,22 @@
 
             // 13. REKAPITULASI CETAK (KOP SURAT RESMI + WINDOW.PRINT)
             laporan() {
-                const schools = scopedSchools();
-                const assets = scopedList(state.kibAssets);
-                const buildings = scopedList(state.buildings);
+                const kecs = [...new Set(state.schools.map(s => s.kecamatan).filter(Boolean))].sort();
+                let schools = scopedSchools();
+                if (!isOp() && state.filters.lapKec) schools = schools.filter(s => s.kecamatan === state.filters.lapKec);
+                const allowedIds = new Set(schools.map(s => s.id));
+                const assets = scopedList(state.kibAssets).filter(a => allowedIds.has(a.schoolId));
+                const buildings = scopedList(state.buildings).filter(b => allowedIds.has(b.schoolId));
                 const cfg = state.settings;
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="no-print bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
                             <div class="text-xs text-slate-600">Pratinjau dokumen laporan resmi dengan Kop Surat &amp; <strong>QR Code Validasi Digital</strong>.</div>
                             <div class="flex items-center gap-2">
+                                ${!isOp() ? `<select data-filter="lapKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                    <option value="">Semua Kecamatan</option>
+                                    ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.lapKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                </select>` : ''}
                                 <select data-filter="printPaper" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                                     <option value="A4" ${state.filters.printPaper === 'A4' ? 'selected' : ''}>Kertas A4</option>
                                     <option value="F4" ${state.filters.printPaper === 'F4' ? 'selected' : ''}>Kertas Folio (F4)</option>
@@ -2792,33 +2861,64 @@
                 `;
             },
 
-            // 16. DIREKTORI SEKOLAH (MASTER SEKOLAH + CRUD)
+            // 16. DIREKTORI SEKOLAH (MASTER SEKOLAH + AUTO-SYNC ./npsn.json + FILTER + LOCK)
             sekolah() {
+                const kecs = [...new Set(state.schools.map(s => s.kecamatan).filter(Boolean))].sort();
+                let list = [...state.schools];
+                if (state.filters.schKec) list = list.filter(s => s.kecamatan === state.filters.schKec);
+                if (state.filters.schJenjang) list = list.filter(s => s.jenjang === state.filters.schJenjang);
+                if (state.filters.schSearch.trim()) {
+                    const q = state.filters.schSearch.toLowerCase();
+                    list = list.filter(s => `${s.npsn} ${s.name} ${s.kecamatan} ${s.address || ''} ${s.principal || ''}`.toLowerCase().includes(q));
+                }
+                const shown = list.slice(0, 60);
+                const srcBadge = npsnBaseMap.size
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">npsn.json Aktif (${npsnBaseMap.size} SD)</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">Mode Seed Lokal</span>`;
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Master Satuan Pendidikan: <strong>${state.schools.length} Sekolah</strong></div>
+                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                <input type="text" data-filter="schSearch" value="${esc(state.filters.schSearch)}" placeholder="Cari NPSN, nama sekolah, desa..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                <select data-filter="schKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Kecamatan (${kecs.length})</option>
+                                    ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.schKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                </select>
+                                <select data-filter="schJenjang" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Jenjang</option>
+                                    ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.schJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
+                                </select>
+                                ${srcBadge}
+                            </div>
                             ${isAdmin() ? `<button type="button" data-action="modal-sekolah" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Sekolah</button>` : ''}
                         </div>
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
-                                    <th class="p-3.5">NPSN &amp; Nama Sekolah</th><th class="p-3.5">Jenjang</th><th class="p-3.5">Kecamatan</th><th class="p-3.5">Kepala Sekolah</th><th class="p-3.5">Koordinat GIS</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
+                                    <th class="p-3.5">NPSN &amp; Nama Sekolah</th><th class="p-3.5">Jenjang</th><th class="p-3.5">Kecamatan</th><th class="p-3.5">Kepala Sekolah</th><th class="p-3.5">Koordinat / Status</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    ${state.schools.map(s => `<tr class="hover:bg-slate-50/70">
-                                        <td class="p-3.5"><div class="font-mono text-[11px] font-semibold text-[#154284]">${esc(s.npsn)}</div><div class="font-bold text-slate-900">${esc(s.name)}</div></td>
+                                    ${shown.map(s => `<tr class="hover:bg-slate-50/70">
+                                        <td class="p-3.5"><div class="font-mono text-[11px] font-semibold text-[#154284]">${esc(s.npsn)}</div><div class="font-bold text-slate-900">${esc(s.name)}</div><div class="text-[10px] text-slate-400 truncate max-w-xs">${esc(s.address || '')}</div></td>
                                         <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold">${esc(s.jenjang)}</span></td>
                                         <td class="p-3.5">Kec. ${esc(s.kecamatan)}</td>
-                                        <td class="p-3.5">${esc(s.principal)}</td>
-                                        <td class="p-3.5 font-mono text-[11px] text-slate-500">${s.lat}, ${s.lng}</td>
+                                        <td class="p-3.5">${esc(s.principal || '-')}</td>
+                                        <td class="p-3.5">
+                                            <div class="font-mono text-[10px] text-slate-500">${s.lat && s.lng ? `${s.lat}, ${s.lng}` : 'Belum diset'}</div>
+                                            ${s.isLocked ? `<span class="inline-flex items-center px-2 py-0.5 mt-1 rounded-full bg-rose-50 text-rose-700 font-bold text-[10px]">🔒 Terkunci</span>` : `<span class="inline-flex items-center px-2 py-0.5 mt-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[10px]">Terbuka</span>`}
+                                        </td>
                                         ${isAdmin() ? `<td class="p-3.5 text-center whitespace-nowrap">
                                             <button type="button" data-action="modal-sekolah" data-id="${s.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                                             <button type="button" data-action="delete-record" data-col="schools" data-id="${s.id}" data-mod="Direktori Sekolah" data-label="${esc(s.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                                         </td>` : ''}
-                                    </tr>`).join('')}
+                                    </tr>`).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tidak ada sekolah yang cocok dengan filter.</td></tr>`}
                                 </tbody>
                             </table>
+                            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-xs text-slate-500">
+                                <span>Menampilkan <strong>${shown.length}</strong> dari <strong>${list.length}</strong> sekolah cocok (Total Direktori: ${state.schools.length})</span>
+                                ${list.length > 60 ? `<span class="text-[#154284] font-semibold">Gunakan filter Kecamatan / pencarian NPSN untuk melihat sekolah spesifik.</span>` : ''}
+                            </div>
                         </div>
                     </div>
                 `;
@@ -3162,7 +3262,7 @@ service cloud.firestore {
         function downloadXlsxTemplate(type) {
             if (!window.XLSX) return showToast('Library Excel (SheetJS) belum termuat. Periksa koneksi internet.', 'error');
             const mySch = scopedSchools()[0] || state.schools[0];
-            const sampleNpsn = mySch ? mySch.npsn : '20528601';
+            const sampleNpsn = mySch ? mySch.npsn : '20528347';
             let rows = [], sheetName = '', fileName = '';
             if (type === 'kib') {
                 sheetName = 'Template_KIB';
@@ -3889,6 +3989,92 @@ service cloud.firestore {
         }
 
         // =========================================================================
+        // 8C-0. NPSN.JSON AUTO-LOADER & FIRESTORE DELTA MERGE (./npsn.json)
+        // =========================================================================
+        let npsnBaseMap = new Map(); // npsn -> base normalized school object
+        let npsnStatus = 'loading'; // loading | ready | offline-cache | fallback
+
+        function normalizeNpsnRow(row) {
+            const npsn = String(row?.npsn || '').trim();
+            const nama = String(row?.nama || row?.name || '').trim();
+            if (!npsn || !nama) return null;
+            return {
+                id: `sch-${npsn}`,
+                npsn,
+                name: nama,
+                jenjang: String(row?.jenjang || 'SD').trim(),
+                kecamatan: String(row?.kecamatan || 'Sampang').trim(),
+                principal: String(row?.principal || '-').trim(),
+                students: Number(row?.students) || 0,
+                lat: Number(row?.lat) || 0,
+                lng: Number(row?.lng) || 0,
+                address: String(row?.alamat || row?.address || '').trim(),
+                isLocked: Boolean(row?.isLocked),
+                _fromNpsnJson: true
+            };
+        }
+
+        function mergeSchoolsWithNpsnBase(overrideSchools = []) {
+            const merged = new Map();
+            // 1. Masukkan seluruh sekolah dasar dari ./npsn.json (0 kuota Firebase)
+            for (const [npsn, baseObj] of npsnBaseMap.entries()) {
+                merged.set(baseObj.id, { ...baseObj });
+            }
+            // 2. Timpa / tambahkan dengan data override (SEED / Firestore master shard)
+            (overrideSchools || []).forEach(s => {
+                if (!s) return;
+                const sid = s.id || `sch-${String(s.npsn || '').trim()}`;
+                const existing = merged.get(sid);
+                if (existing) {
+                    merged.set(sid, { ...existing, ...s, id: sid });
+                } else {
+                    merged.set(sid, { ...s, id: sid });
+                }
+            });
+            return Array.from(merged.values()).sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        }
+
+        async function loadNpsnCatalog() {
+            // 1. Muat cache IndexedDB dulu (instan & siap offline)
+            try {
+                const dbInst = await openIdb();
+                if (dbInst) {
+                    const cached = await new Promise((resolve) => {
+                        const tx = dbInst.transaction(IDB_STORE, 'readonly');
+                        const req = tx.objectStore(IDB_STORE).get('__npsn_cache');
+                        req.onsuccess = () => resolve(req.result || null);
+                        req.onerror = () => resolve(null);
+                    });
+                    if (cached && Array.isArray(cached.items) && cached.items.length) {
+                        npsnBaseMap = new Map(cached.items.map(x => [x.npsn, x]));
+                        npsnStatus = 'offline-cache';
+                        state.schools = mergeSchoolsWithNpsnBase(state.schools);
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Tarik otomatis ./npsn.json dari repositori GitHub / server yang sama
+            try {
+                const res = await fetch('./npsn.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const raw = await res.json();
+                if (Array.isArray(raw)) {
+                    const items = raw.map(normalizeNpsnRow).filter(Boolean);
+                    if (items.length) {
+                        npsnBaseMap = new Map(items.map(x => [x.npsn, x]));
+                        npsnStatus = 'ready';
+                        idbSet('__npsn_cache', { updatedAt: Date.now(), items });
+                        state.schools = mergeSchoolsWithNpsnBase(state.schools);
+                        if (state.sessionUser && state.activeTab !== 'peta') renderActiveView();
+                    }
+                }
+            } catch (err) {
+                if (!npsnBaseMap.size) npsnStatus = 'fallback';
+                console.warn('npsn.json fetch skipped (fallback seed/cache):', err.message);
+            }
+        }
+
+        // =========================================================================
         // 8C. KATALOG 108 AUTO-LOADER & FAST AUTOCOMPLETE ENGINE (./katalog108.json)
         // =========================================================================
         let katalog108Items = [];
@@ -4308,10 +4494,11 @@ service cloud.firestore {
                     { name: 'students', label: 'Jumlah Siswa', type: 'number', value: it.students || 150, req: true },
                     { name: 'lat', label: 'Latitude GIS', type: 'number', step: 'any', value: it.lat || -7.187, req: true },
                     { name: 'lng', label: 'Longitude GIS', type: 'number', step: 'any', value: it.lng || 113.239, req: true },
+                    { name: 'isLocked', label: 'Status Kunci Data Sekolah', type: 'select', options: [{ value: 'false', label: 'Terbuka (Operator Bisa Edit)' }, { value: 'true', label: 'Terkunci (Read-Only)' }], value: String(Boolean(it.isLocked)) },
                     { name: 'address', label: 'Alamat Lengkap', type: 'textarea', value: it.address || '', full: true }
                 ], async (fd) => {
                     const docId = id || `sch-${fd.npsn.trim()}`;
-                    await saveRecord('schools', docId, { ...fd, lat: Number(fd.lat), lng: Number(fd.lng), students: Number(fd.students) || 150 }, id ? 'UBAH' : 'TAMBAH', 'Direktori Sekolah', `${id ? 'Ubah' : 'Tambah'} ${fd.name} (${fd.npsn}).`);
+                    await saveRecord('schools', docId, { ...fd, lat: Number(fd.lat), lng: Number(fd.lng), students: Number(fd.students) || 0, isLocked: fd.isLocked === 'true', _custom: true }, id ? 'UBAH' : 'TAMBAH', 'Direktori Sekolah', `${id ? 'Ubah' : 'Tambah'} ${fd.name} (${fd.npsn}).`);
                     showToast('Master sekolah tersimpan & terhubung ke Peta GIS.', 'success');
                 });
                 const pickerWrap = document.createElement('div');
@@ -4720,7 +4907,7 @@ service cloud.firestore {
                 if (bar) bar.style.width = t.value + '%';
                 return;
             }
-            if (t.dataset.filter === 'kibSearch' || t.dataset.filter === 'auditSearch') {
+            if (['kibSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch'].includes(t.dataset.filter)) {
                 state.filters[t.dataset.filter] = t.value;
                 renderActiveView();
                 const ref = document.querySelector(`[data-filter="${t.dataset.filter}"]`);
@@ -4795,6 +4982,7 @@ service cloud.firestore {
             initPwaSupport();
             checkLoginLockout();
             loadKatalog108();
+            await loadNpsnCatalog();
             await initFirebaseBackground();
             checkPublicQrRoute();
         });
