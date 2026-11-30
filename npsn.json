@@ -1,0 +1,4440 @@
+[
+  {
+    "npsn": "20528414",
+    "nama": "UPTD SDN BANGSAH",
+    "alamat": "Bangsah, Desa Bangsah",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528482",
+    "nama": "UPTD SDN BUNDAH",
+    "alamat": "Dusun Rembang Desa Bundah, Desa Bundah",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528263",
+    "nama": "UPTD SDN JUNOK",
+    "alamat": "Junok, Desa Junok",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528238",
+    "nama": "UPTD SDN KLOBUR",
+    "alamat": "Dusun Sembutah, Desa Klobur",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528335",
+    "nama": "UPTD SDN LABANG",
+    "alamat": "Dusun Tangkor, Desa Labang",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554913",
+    "nama": "UPTD SDN LABUHAN 1",
+    "alamat": "Jl. Raya Labuhan, Desa Labuhan",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528331",
+    "nama": "UPTD SDN LABUHAN 3",
+    "alamat": "DSN SEMTALAI, Desa Labuhan",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528330",
+    "nama": "UPTD SDN LABUHAN 4",
+    "alamat": "DSN PENYEPEN, Desa Labuhan",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528329",
+    "nama": "UPTD SDN LABUHAN 5",
+    "alamat": "DUSUN LABUHAN TIMUR, Desa Labuhan",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528328",
+    "nama": "UPTD SDN LABUHAN 6",
+    "alamat": "DSN JICCENG, Desa Labuhan",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528324",
+    "nama": "UPTD SDN MARPARAN",
+    "alamat": "Marparan, Desa Marparan",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528321",
+    "nama": "UPTD SDN NOREH 1",
+    "alamat": "Noreh, Desa Noreh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528320",
+    "nama": "UPTD SDN NOREH 2",
+    "alamat": "JL. RAYA LABANG, Desa Noreh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528319",
+    "nama": "UPTD SDN NOREH 3",
+    "alamat": "DSN TAMENG, Desa Noreh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528318",
+    "nama": "UPTD SDN NOREH 4",
+    "alamat": "Dusun Labang, Desa Noreh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528317",
+    "nama": "UPTD SDN NOREH 5",
+    "alamat": "JL Raya Noreh, Desa Noreh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528316",
+    "nama": "UPTD SDN NOREH 6",
+    "alamat": "Jalan Raya Noreh Kecamatan Sreseh, Desa Noreh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528878",
+    "nama": "UPTD SDN PLASAH 1",
+    "alamat": "Plasah, Desa Plasah",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528786",
+    "nama": "UPTD SDN PLASAH 2",
+    "alamat": "Plasah, Desa Plasah",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528560",
+    "nama": "UPTD SDN SRESEH 1",
+    "alamat": "Jalan Raya Sreseh, Desa Sreseh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528559",
+    "nama": "UPTD SDN SRESEH 2",
+    "alamat": "Sreseh, Desa Sreseh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528558",
+    "nama": "UPTD SDN SRESEH 3",
+    "alamat": "Dusun Bupote, Desa Sreseh",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554505",
+    "nama": "UPTD SDN TAMAN 1 SRESEH",
+    "alamat": "JL RAYA TAMAN, Desa Taman",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528571",
+    "nama": "UPTD SDN TAMAN 2 SRESEH",
+    "alamat": "DSN TAMAN ATAS, Desa Taman",
+    "kecamatan": "Sreseh",
+    "isLocked": false
+  },
+  {
+    "npsn": "70027236",
+    "nama": "SDS ISLAM AL - MUBAROK",
+    "alamat": "Dusun Gumorong, Desa Patarongan",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528490",
+    "nama": "UPTD SDN BRINGIN NONGGAL 1",
+    "alamat": "Bringin Nonggal, Desa Bringin Nonggal",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528489",
+    "nama": "UPTD SDN BRINGIN NONGGAL 2",
+    "alamat": "BRINGINAN, Desa Bringin Nonggal",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528500",
+    "nama": "UPTD SDN DULANG 1",
+    "alamat": "Desa Dulang, Desa Dulang",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528499",
+    "nama": "UPTD SDN DULANG 2",
+    "alamat": "Desa Dulang, Desa Dulang",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528498",
+    "nama": "UPTD SDN DULANG 4",
+    "alamat": "Roy Toroy, Desa Dulang",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528464",
+    "nama": "UPTD SDN JERUK POROT 1",
+    "alamat": "Dusun Duko, Desa Jeruk Porot",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528463",
+    "nama": "UPTD SDN JERUK POROT 2",
+    "alamat": "Dusun Rang Pao, Desa Jeruk Porot",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528253",
+    "nama": "UPTD SDN KANJAR 1",
+    "alamat": "Dsn. Kanjar Tengah, Desa Kanjar",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528252",
+    "nama": "UPTD SDN KANJAR 2",
+    "alamat": "Dusun Krekkeh, Desa Kanjar",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528251",
+    "nama": "UPTD SDN KARA 1",
+    "alamat": "Jl Raya Kara, Desa Kara",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528267",
+    "nama": "UPTD SDN KARA 2",
+    "alamat": "Jl Kara Timur, Desa Kara",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528237",
+    "nama": "UPTD SDN KODAK 1",
+    "alamat": "Jl Raya Kodak, Desa Kodak",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528236",
+    "nama": "UPTD SDN KODAK 2",
+    "alamat": "Jl Kodak, Desa Kodak",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528338",
+    "nama": "UPTD SDN KRAMPON 1",
+    "alamat": "Jl. Raya Krampon, Desa Krampon",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528337",
+    "nama": "UPTD SDN KRAMPON 2",
+    "alamat": "Jl Raya Krampon, Desa Krampon",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528336",
+    "nama": "UPTD SDN KRAMPON 3",
+    "alamat": "Jl Ombul, Desa Krampon",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528673",
+    "nama": "UPTD SDN PANGONGSEYAN 1",
+    "alamat": "Pangongseyan, Desa Pangongsean",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528672",
+    "nama": "UPTD SDN Pangongseyan 2",
+    "alamat": "Dusun Tongoh Barat, Desa Pangongsean",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528671",
+    "nama": "UPTD SDN PANGONGSEYAN 3",
+    "alamat": "Gurbak, Desa Pangongsean",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528689",
+    "nama": "UPTD SDN PATAPAN 1",
+    "alamat": "Dusun Patapan Tengah, Desa Patapan",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528688",
+    "nama": "UPTD SDN PATAPAN 2",
+    "alamat": "JL. RAYA DESA PATAPAN, Desa Patapan",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528667",
+    "nama": "UPTD SDN PATARONGAN 1",
+    "alamat": "Jl Raya Patarongan, Desa Patarongan",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528817",
+    "nama": "UPTD SDN PATARONGAN 2",
+    "alamat": "Jl. Raya Patarongan, Desa Patarongan",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528523",
+    "nama": "UPTD SDN TANAMERA 1",
+    "alamat": "Desa Tanamera, Desa Tana Mera",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528522",
+    "nama": "UPTD SDN TANAMERA 3",
+    "alamat": "Dsn Camplong, Desa Tana Mera",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528638",
+    "nama": "UPTD SDN TORJUN 1",
+    "alamat": "Jl Raya Torjun, Desa Torjun",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528637",
+    "nama": "UPTD SDN TORJUN 2",
+    "alamat": "Torjun, Desa Torjun",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528635",
+    "nama": "UPTD SDN TORJUN 4",
+    "alamat": "JL. KH. ABU BAKAR 95, Desa Torjun",
+    "kecamatan": "Torjun",
+    "isLocked": false
+  },
+  {
+    "npsn": "69824964",
+    "nama": "SDS AL - MADANI",
+    "alamat": "Jl. Selong Permai, Desa Gunung Sekar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70050067",
+    "nama": "SDS AL FITROH",
+    "alamat": "Dusun Plalangan Desa Gunung Maddah, Desa Gunung Maddah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69830692",
+    "nama": "SDS AL MUAWANAH",
+    "alamat": "Jl. Pemuda 24 Sampang, Desa Rong Tengah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529220",
+    "nama": "SDS ISLAM AL - KAROMAH",
+    "alamat": "Jl. Jamaludin 164, Desa Karang Dalem",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70025681",
+    "nama": "SDS ISLAM BAITUR ROHMAN",
+    "alamat": "Dusun Accenan, Desa Gunung Maddah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69953346",
+    "nama": "SDS ISLAM DARUL IMAN",
+    "alamat": "Dusun Caker, Desa Taman Sareh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69829535",
+    "nama": "SDS ISLAM HIDAYATUL FADHILAH",
+    "alamat": "Jl. Selong Permai Blok A, Desa Gunung Sekar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20570796",
+    "nama": "SDS ISLAM MAARIF NU 2",
+    "alamat": "Raya Panggung, Desa Panggung",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20574119",
+    "nama": "SDS ISLAM NURUL JADID",
+    "alamat": "JL. Rongtengah Wangean, Desa Gunung Maddah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20551774",
+    "nama": "SDS ISLAM TERPADU AL - FAIZIN",
+    "alamat": "Perum Barisan Indah, Desa Gunung Sekar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20558430",
+    "nama": "SDS ISLAM TERPADU NURUL HIDAYAH",
+    "alamat": "Jl. Bahagia No. 72, Desa Rong Tengah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20571158",
+    "nama": "SDS MAARIF NU SAMPANG",
+    "alamat": "Desa Taman Sareh, Desa Taman Sareh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69753155",
+    "nama": "SDS NAHDLATUL ULAMA",
+    "alamat": "Jl. Diponegoro 51, Desa Banyuanyar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529219",
+    "nama": "UPTD SDN AENGSAREH 1",
+    "alamat": "Jl. Raya Aengsareh, Desa Aeng Sareh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529218",
+    "nama": "UPTD SDN AENGSAREH 2",
+    "alamat": "Ds.aengsareh, Desa Aeng Sareh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529217",
+    "nama": "UPTD SDN AENGSAREH 3",
+    "alamat": "Ds.aengsareh, Desa Aeng Sareh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528402",
+    "nama": "UPTD SDN BANYUANYAR 1",
+    "alamat": "Jl. MUTIARA No.101, Desa Banyuanyar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528418",
+    "nama": "UPTD SDN BANYUANYAR 2",
+    "alamat": "Jl. Mutiara No.94 A, Desa Banyuanyar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528419",
+    "nama": "UPTD SDN BANYUANYAR 3",
+    "alamat": "Jl. Diponegoro VII/5, Desa Banyuanyar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528420",
+    "nama": "UPTD SDN BANYUANYAR 4",
+    "alamat": "Jl. Diponegoro Gg. II, Desa Banyuanyar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528425",
+    "nama": "UPTD SDN BANYUMAS",
+    "alamat": "Jl. Raya Banyumas, Desa Banyumas",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528421",
+    "nama": "UPTD SDN BARUH 1",
+    "alamat": "Jl. Raya Baruh, Desa Baruh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528401",
+    "nama": "UPTD SDN BARUH 2",
+    "alamat": "Jl. Raya Baruh, Desa Baruh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528400",
+    "nama": "UPTD SDN BARUH 3",
+    "alamat": "Jl.Raya Baruh, Desa Baruh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528511",
+    "nama": "UPTD SDN DALPENANG 1",
+    "alamat": "Jl. Imam Bonjol No. 32, Desa Dalpenang",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528510",
+    "nama": "UPTD SDN DALPENANG 2",
+    "alamat": "Jl. Panglima Sudirman 31/A, Desa Dalpenang",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528509",
+    "nama": "UPTD SDN DALPENANG 3",
+    "alamat": "Jl. Imam Bonjol 52, Desa Dalpenang",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528443",
+    "nama": "UPTD SDN GUNUNG MADDAH 1",
+    "alamat": "Jl.H.Abdul Wahab No. 17, Desa Gunung Maddah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528442",
+    "nama": "UPTD SDN GUNUNG MADDAH 2",
+    "alamat": "Jl.mutiara, Desa Gunung Maddah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528441",
+    "nama": "UPTD SDN GUNUNG MADDAH 3",
+    "alamat": "Jl. H. Abdullah, Desa Gunung Maddah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528440",
+    "nama": "UPTD SDN GUNUNG MADDAH 4",
+    "alamat": "Jl. masjid Nurul Iman, Desa Gunung Maddah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528439",
+    "nama": "UPTD SDN GUNUNG MADDAH 5",
+    "alamat": "Jl. H. Abd. Wahab, Desa Gunung Maddah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528475",
+    "nama": "UPTD SDN GUNUNG SEKAR 1",
+    "alamat": "Jl. Wijaya Kusuma No. 1, Desa Gunung Sekar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528474",
+    "nama": "UPTD SDN GUNUNG SEKAR 2",
+    "alamat": "Jl.jamaludin 10, Desa Gunung Sekar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528472",
+    "nama": "UPTD SDN GUNUNG SEKAR 4",
+    "alamat": "Jl.delima, Desa Gunung Sekar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528471",
+    "nama": "UPTD SDN GUNUNG SEKAR 5",
+    "alamat": "Jl. Nuri no. 121, Desa Gunung Sekar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528470",
+    "nama": "UPTD SDN GUNUNG SEKAR 6",
+    "alamat": "Jl. Manggis, Desa Gunung Sekar",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528256",
+    "nama": "UPTD SDN KAMUNING 1",
+    "alamat": "Ds.kamuning, Desa Kamoning",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528255",
+    "nama": "UPTD SDN KAMUNING 2",
+    "alamat": "Jl. Raya Kamuning, Desa Kamoning",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528254",
+    "nama": "UPTD SDN KAMUNING 3",
+    "alamat": "Jl.Putri Nandi, Desa Kamoning",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528280",
+    "nama": "UPTD SDN KARANGDALEM 1",
+    "alamat": "Jl. Rajawali, Desa Karang Dalem",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528278",
+    "nama": "UPTD SDN KARANGDALEM 3",
+    "alamat": "Jl.mangkubumi, Desa Karang Dalem",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528277",
+    "nama": "UPTD SDN KARANGDALEM 4",
+    "alamat": "Jl. Kramat 2, Desa Karang Dalem",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528276",
+    "nama": "UPTD SDN KARANGDALEM 5",
+    "alamat": "Jl. Kramat II, Desa Karang Dalem",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528721",
+    "nama": "UPTD SDN P.MANDANGIN 1",
+    "alamat": "Ds Kramat, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528720",
+    "nama": "UPTD SDN P.MANDANGIN 2",
+    "alamat": "Dusun Kramat, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528719",
+    "nama": "UPTD SDN P.MANDANGIN 3",
+    "alamat": "Dusun Barat, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528718",
+    "nama": "UPTD SDN P.MANDANGIN 4",
+    "alamat": "Dsn Keramat, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528716",
+    "nama": "UPTD SDN P.MANDANGIN 5",
+    "alamat": "Dsn Kramat, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528715",
+    "nama": "UPTD SDN P.MANDANGIN 6",
+    "alamat": "Dusun Kramat, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528714",
+    "nama": "UPTD SDN P.MANDANGIN 7",
+    "alamat": "Ds. Kramat, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528713",
+    "nama": "UPTD SDN P.MANDANGIN 8",
+    "alamat": "Dsn. Barat Pulau Mandangin, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528717",
+    "nama": "UPTD SDN P.MANDANGIN 9",
+    "alamat": "Dusun Barat, Desa Pulau Mandangin",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528681",
+    "nama": "UPTD SDN PANGGUNG 1",
+    "alamat": "Jl. Raya Panggung, Desa Panggung",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528680",
+    "nama": "UPTD SDN PANGGUNG 2",
+    "alamat": "Jl. Raya Panggung, Desa Panggung",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528677",
+    "nama": "UPTD SDN PANGILEN 1",
+    "alamat": "Ds.pangilen, Desa Pangelen",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528676",
+    "nama": "UPTD SDN PANGILEN 2",
+    "alamat": "Dusun Kanjar Desa Pangelen, Desa Pangelen",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528675",
+    "nama": "UPTD SDN PANGILEN 3",
+    "alamat": "Ds.brumbung, Desa Pangelen",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528674",
+    "nama": "UPTD SDN PANGILEN 4",
+    "alamat": "Ds.pangilen, Desa Pangelen",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528691",
+    "nama": "UPTD SDN PASEYAN 1",
+    "alamat": "Jl. Delima, Desa Paseyan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528690",
+    "nama": "UPTD SDN PASEYAN 2",
+    "alamat": "Jl.delima, Desa Paseyan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528706",
+    "nama": "UPTD SDN PEKALONGAN 1",
+    "alamat": "Dsn.camplong, Desa Pekalongan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528722",
+    "nama": "UPTD SDN PEKALONGAN 2",
+    "alamat": "Dsn.cambut, Desa Pekalongan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528723",
+    "nama": "UPTD SDN PEKALONGAN 3",
+    "alamat": "Jl. Raya Pakalongan, Desa Pekalongan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528785",
+    "nama": "UPTD SDN POLAGAN 1",
+    "alamat": "Jl. Mangkubumi, Desa Polagan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528784",
+    "nama": "UPTD SDN POLAGAN 2",
+    "alamat": "Jl. Syamsul Arifin I/14, Desa Polagan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528783",
+    "nama": "UPTD SDN POLAGAN 3",
+    "alamat": "Jl. Mangkubumi No.37, Desa Polagan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528782",
+    "nama": "UPTD SDN POLAGAN 4",
+    "alamat": "Jl . Mangkubumi 506, Desa Polagan",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528752",
+    "nama": "UPTD SDN RONGTENGAH 1",
+    "alamat": "Jl.Trunojoyo, Desa Rong Tengah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528751",
+    "nama": "UPTD SDN RONGTENGAH 2",
+    "alamat": "Jl.Bahagia No. 13, Desa Rong Tengah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528750",
+    "nama": "UPTD SDN RONGTENGAH 3",
+    "alamat": "Jl. Semeru No. 42, Desa Rong Tengah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528749",
+    "nama": "UPTD SDN RONGTENGAH 4",
+    "alamat": "Jl. Bahagia No. 29 Sampang, Desa Rong Tengah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528748",
+    "nama": "UPTD SDN RONGTENGAH 5",
+    "alamat": "Jl. Merapi Gg. II, Desa Rong Tengah",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528573",
+    "nama": "UPTD SDN TAMANSAREH 1",
+    "alamat": "Ds. Taman Sareh, Desa Taman Sareh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528589",
+    "nama": "UPTD SDN TAMANSAREH 2",
+    "alamat": "Desa Tamansareh, Desa Taman Sareh",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528520",
+    "nama": "UPTD SDN TANGGUMONG 1",
+    "alamat": "Jl.kusuma Bangsa No.63, Desa Tanggumong",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528519",
+    "nama": "UPTD SDN TANGGUMONG 2",
+    "alamat": "Jl.jaksa Agung Suprapto, Desa Tanggumong",
+    "kecamatan": "Sampang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549095",
+    "nama": "SDS ISLAM AL - ISTIANAH",
+    "alamat": "Ds.bukit Tinggi, Desa Taddan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "69978242",
+    "nama": "SDS ISLAM AL - KHOIRIYAH",
+    "alamat": "Jl. Raya Taddan, Desa Taddan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "69829534",
+    "nama": "SDS ISLAM AZ - ZAHRA",
+    "alamat": "Jl. Idaman No. 1 Desa Dharma Tanjung, Desa Dharma Tanjung",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "69888455",
+    "nama": "SDS ISLAM MAMBAUL ULUM",
+    "alamat": "Dusun Karang Sambih, Desa Batu Karang",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "69757238",
+    "nama": "SDS ISLAM MIFTAHUL ULUM CAMPLONG",
+    "alamat": "PP An- Nawawi Camplong, Desa Dharma Camplong",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "60724835",
+    "nama": "SDS ISLAM MIFTAHUS SHUDUR",
+    "alamat": "DSN. TENGGINAH, Desa Tambaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "70033348",
+    "nama": "SDS ISLAM SUNAN GUNUNG JATI",
+    "alamat": "Dusun Karangloh, Desa Dharma Camplong",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "69989421",
+    "nama": "SDS ISLAM SYARIATUT THULLAB",
+    "alamat": "Dusun Rembeng, Desa Banjar Tabulu",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "69864011",
+    "nama": "SDS MUHAMMADIYAH",
+    "alamat": "Jl. Desa Dharma Tanjung, Desa Dharma Tanjung",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529235",
+    "nama": "UPTD SDN ANGGERSEK 1",
+    "alamat": "Ds. Anggersek, Desa Anggersek",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529236",
+    "nama": "UPTD SDN ANGGERSEK 2",
+    "alamat": "Dsn. Gundal Ds. Anggersek, Desa Anggersek",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528408",
+    "nama": "UPTD SDN BANJAR TABULU 1",
+    "alamat": "Banjar Tabulu, Desa Banjar Tabulu",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528407",
+    "nama": "UPTD SDN BANJAR TABULU 2",
+    "alamat": "Banjar Tabulu, Desa Banjar Tabulu",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528406",
+    "nama": "UPTD SDN BANJAR TABULU 3",
+    "alamat": "Banjar Tabulu, Desa Banjar Tabulu",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528405",
+    "nama": "UPTD SDN BANJAR TALELA 1",
+    "alamat": "Banjar Talela, Desa Banjar Talela",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528404",
+    "nama": "UPTD SDN BANJAR TALELA 2",
+    "alamat": "Banjar Talela, Desa Banjar Talela",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528403",
+    "nama": "UPTD SDN BANJAR TALELA 3",
+    "alamat": "Banjar Talela, Desa Banjar Talela",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528375",
+    "nama": "UPTD SDN BATOKARANG 1",
+    "alamat": "Jl Raya Ds BatoKarang, Desa Batu Karang",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528505",
+    "nama": "UPTD SDN DHARMA CAMPLONG 1",
+    "alamat": "Jln. Raya Camplong, Desa Dharma Camplong",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528504",
+    "nama": "UPTD SDN DHARMA CAMPLONG 2",
+    "alamat": "JL. Raya Camplong, Desa Dharma Camplong",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528503",
+    "nama": "UPTD SDN DHARMA CAMPLONG 3",
+    "alamat": "Dharma, Desa Dharma Camplong",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528502",
+    "nama": "UPTD SDN DHARMA CAMPLONG 4",
+    "alamat": "Karangloh, Desa Dharma Camplong",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554417",
+    "nama": "UPTD SDN DHARMA TANJUNG 1",
+    "alamat": "Dharma Tanjung, Desa Dharma Tanjung",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549108",
+    "nama": "UPTD SDN DHARMA TANJUNG 3",
+    "alamat": "Dharma Tanjung, Desa Dharma Tanjung",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528360",
+    "nama": "UPTD SDN MADUPAT 1",
+    "alamat": "Dususn Guber desa Madupat, Desa Madupat",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528359",
+    "nama": "UPTD SDN MADUPAT 2",
+    "alamat": "DUSUN JANGGAN, Desa Madupat",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528358",
+    "nama": "UPTD SDN MADUPAT 3",
+    "alamat": "Madupat, Desa Madupat",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528357",
+    "nama": "UPTD SDN MADUPAT 5",
+    "alamat": "Jl Raya Madupat, Desa Madupat",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528738",
+    "nama": "UPTD SDN PAMOLAAN 1",
+    "alamat": "JL RAYA PAMOLAAN, Desa Pamolaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528737",
+    "nama": "UPTD SDN PAMOLAAN 2",
+    "alamat": "JALAN RAYA PAMOLAAN, Desa Pamolaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528736",
+    "nama": "UPTD SDN PAMOLAAN 3",
+    "alamat": "JL. RAYA PAMOLAAN, Desa Pamolaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528735",
+    "nama": "UPTD SDN PAMOLAAN 4",
+    "alamat": "Pamolaan, Desa Pamolaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528795",
+    "nama": "UPTD SDN PLAMPAAN 1",
+    "alamat": "Plampaan, Desa Plampaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528794",
+    "nama": "UPTD SDN PLAMPAAN 2",
+    "alamat": "Plampaan, Desa Plampaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549114",
+    "nama": "UPTD SDN PLAMPAAN 3",
+    "alamat": "Plampaan, Desa Plampaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528800",
+    "nama": "UPTD SDN PRAJJAN 1",
+    "alamat": "DESA PRAJJAN, Desa Prajjan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528814",
+    "nama": "UPTD SDN RABASAN 1 CAMPLONG",
+    "alamat": "DUSUN DURBUGAN, Desa Rabasan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528813",
+    "nama": "UPTD SDN RABASAN 2 CAMPLONG",
+    "alamat": "Desa Rabasan, Desa Rabasan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528811",
+    "nama": "UPTD SDN RABASAN 3 CAMPLONG",
+    "alamat": "Jl.Raya Rabasan, Desa Rabasan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528761",
+    "nama": "UPTD SDN SEJATI 1",
+    "alamat": "Sejati, Desa Sejati",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528778",
+    "nama": "UPTD SDN SEJATI 2",
+    "alamat": "DUSUN BUNUT, Desa Sejati",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528775",
+    "nama": "UPTD SDN SEJATI 4",
+    "alamat": "Dusun Slabayan, Desa Sejati",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528774",
+    "nama": "UPTD SDN SEJATI 5",
+    "alamat": "Dusun Mandala, Desa Sejati",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528773",
+    "nama": "UPTD SDN SEJATI 6",
+    "alamat": "Dsn. Lambator Desa Sejati, Desa Sejati",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528557",
+    "nama": "UPTD SDN TADDAN 1",
+    "alamat": "JL KERAMAT AGUNG TADDAN, Desa Taddan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528556",
+    "nama": "UPTD SDN TADDAN 2",
+    "alamat": "Jl Raya Taddan, Desa Taddan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528588",
+    "nama": "UPTD SDN TAMBAAN 1",
+    "alamat": "Tambaan, Desa Tambaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528587",
+    "nama": "UPTD SDN TAMBAAN 2",
+    "alamat": "Tambaan, Desa Tambaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528586",
+    "nama": "UPTD SDN TAMBAAN 3",
+    "alamat": "TAMBAS, Desa Tambaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528585",
+    "nama": "UPTD SDN TAMBAAN 4",
+    "alamat": "JLn. Raya Prajjan, Desa Tambaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528584",
+    "nama": "UPTD SDN TAMBAAN 5",
+    "alamat": "Tambaan, Desa Tambaan",
+    "kecamatan": "Camplong",
+    "isLocked": false
+  },
+  {
+    "npsn": "70054809",
+    "nama": "SDI DARUSSALAM",
+    "alamat": "Jl. Pesantren No. 138 B, Desa Omben, Desa Omben",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20570699",
+    "nama": "SDS ISLAM AINUL YAQIN",
+    "alamat": "Desa Karanggayam, Desa Karang Gayam",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549094",
+    "nama": "SDS ISLAM AL - IHSAN",
+    "alamat": "Desa Jrangoan, Desa Jrangoan",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "70032626",
+    "nama": "SDS ISLAM AL-AMANAH OMBEN",
+    "alamat": "Jl. Arjasa, Desa Temoran",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "69892398",
+    "nama": "SDS ISLAM DARUL ULUM 2",
+    "alamat": "Dusun Sarganding Desa Gersempal, Desa Gersempal",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20555420",
+    "nama": "SDS ISLAM DARUSSALAM OMBEN",
+    "alamat": "Dsn. Karang Ceplek, Desa Tambak",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "60724821",
+    "nama": "SDS ISLAM MAMBAUL ULUM",
+    "alamat": "Ds. Kamondung, Desa Kamondung",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20570705",
+    "nama": "SDS ISLAM MAMBIUL ULUM",
+    "alamat": "Desa Rongdalem, Desa Rongdalem",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554421",
+    "nama": "SDS ISLAM NURUL IHSAN",
+    "alamat": "Dusun Gua Panas, Desa Tambak",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "60724827",
+    "nama": "SDS ISLAM RAUDLATUL ULUM",
+    "alamat": "Dsn. Nangkernang Ds. Karang Gayam, Desa Karang Gayam",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529237",
+    "nama": "UPTD SDN ANGSOKAH 1",
+    "alamat": "Dsn. Angsokah Laok, Desa Angsokah",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529253",
+    "nama": "UPTD SDN ANGSOKAH 2",
+    "alamat": "DESA ANGSOKAH, Desa Angsokah",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529252",
+    "nama": "UPTD SDN ANGSOKAH 3",
+    "alamat": "DSN ANGSOKAH, Desa Angsokah",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529240",
+    "nama": "UPTD SDN ASTAPAH 1",
+    "alamat": "Jl. Raya Astapah, Desa Astapah",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529239",
+    "nama": "UPTD SDN ASTAPAH 2",
+    "alamat": "Jl. Raya Astapah, Desa Astapah",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528497",
+    "nama": "UPTD SDN GERSEMPAL 1",
+    "alamat": "Ds Gersempal, Desa Gersempal",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528477",
+    "nama": "UPTD SDN GERSEMPAL 2",
+    "alamat": "Desa Gersempal, Desa Gersempal",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554420",
+    "nama": "UPTD SDN JRANGOAN 1",
+    "alamat": "Desa Jrangoan, Desa Jrangoan",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528259",
+    "nama": "UPTD SDN KAMONDUNG 1",
+    "alamat": "JL.RAYA DESA KAMONDUNG, Desa Kamondung",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528258",
+    "nama": "UPTD SDN KAMONDUNG 2",
+    "alamat": "JL.CV.AMINDO, Desa Kamondung",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528257",
+    "nama": "UPTD SDN KAMONDUNG 3",
+    "alamat": "Jl. Bujuk Amal Dusun Lembanah, Desa Kamondung",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528274",
+    "nama": "UPTD SDN KARANGGAYAM 1",
+    "alamat": "JL.RAYA KARANGGAYAM, Desa Karang Gayam",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528273",
+    "nama": "UPTD SDN KARANGGAYAM 2",
+    "alamat": "Ds Karanggayam, Desa Karang Gayam",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528272",
+    "nama": "UPTD SDN KARANGGAYAM 3",
+    "alamat": "Jl Raya Karanggayam, Desa Karang Gayam",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528271",
+    "nama": "UPTD SDN KARANGGAYAM 4",
+    "alamat": "Karanggayam, Desa Karang Gayam",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528270",
+    "nama": "UPTD SDN KARANGNANGGER 1",
+    "alamat": "Karangnangger, Desa Karang Nangger",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528250",
+    "nama": "UPTD SDN KARANGNANGGER 2",
+    "alamat": "Desa Karangnangger, Desa Karang Nangger",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528220",
+    "nama": "UPTD SDN KEBUNSAREH 1",
+    "alamat": "Jl Ds Kebun Sareh, Desa Kebun Sareh",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528219",
+    "nama": "UPTD SDN KEBUNSAREH 2",
+    "alamat": "Desa Kebunsareh, Desa Kebun Sareh",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528302",
+    "nama": "UPTD SDN MADULANG 1",
+    "alamat": "Desa Madulang Kec. Omben Kab. Sampang, Desa Madulang",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528301",
+    "nama": "UPTD SDN MADULANG 2",
+    "alamat": "Desa Madulang, Desa Madulang",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528300",
+    "nama": "UPTD SDN MADULANG 3",
+    "alamat": "Desa Madulang, Desa Madulang",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528299",
+    "nama": "UPTD SDN METENG 1",
+    "alamat": "Meteng, Desa Meteng",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528298",
+    "nama": "UPTD SDN METENG 2",
+    "alamat": "Meteng, Desa Meteng",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528289",
+    "nama": "UPTD SDN NAPO DAYA",
+    "alamat": "Desa Napo Daya, Desa Napo Daya",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528304",
+    "nama": "UPTD SDN NAPO LAOK 2",
+    "alamat": "Napo Laok, Desa Napolaok",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528309",
+    "nama": "UPTD SDN OMBEN 1",
+    "alamat": "JL.KH DAURI MOENIR 1, Desa Omben",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528308",
+    "nama": "UPTD SDN OMBEN 2",
+    "alamat": "Jl. Jokotole No 17 Omben, Desa Omben",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528307",
+    "nama": "UPTD SDN OMBEN 3",
+    "alamat": "Jl Arjasa 83, Desa Omben",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528731",
+    "nama": "UPTD SDN PANDAN 1",
+    "alamat": "Desa Pandan, Desa Pandan",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528730",
+    "nama": "UPTD SDN PANDAN 2",
+    "alamat": "Jln. Dusun Tanaong, Desa Pandan",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528729",
+    "nama": "UPTD SDN PANDAN 3",
+    "alamat": "Pandan, Desa Pandan",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528780",
+    "nama": "UPTD SDN RAPA DAYA 2",
+    "alamat": "Jl. Trunojoyo, No. 40, Desa Rapa Daya, Desa Rapa Daya",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528779",
+    "nama": "UPTD SDN RAPA LAOK 1",
+    "alamat": "Desa Rapa Laok, Desa Rapalaok",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528758",
+    "nama": "UPTD SDN RAPA LAOK 2",
+    "alamat": "Jln.Trunojoyo No. 56, Desa Rapalaok",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528754",
+    "nama": "UPTD SDN RONGDALEM 1",
+    "alamat": "Murong, Desa Rongdalem",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528753",
+    "nama": "UPTD SDN RONGDALEM 2",
+    "alamat": "DESA RONGDALEM, Desa Rongdalem",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528771",
+    "nama": "UPTD SDN SOGIYAN 1",
+    "alamat": "Jl Veteran No 59 Sogiyan, Desa Sogiyan",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528770",
+    "nama": "UPTD SDN SOGIYAN 2",
+    "alamat": "JL.VETERAN, Desa Sogiyan",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528769",
+    "nama": "UPTD SDN SOGIYAN 3",
+    "alamat": "JL. KH.SYAMSUL ARIFIN DESA SOGIYAN, Desa Sogiyan",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528583",
+    "nama": "UPTD SDN TAMBAK 1",
+    "alamat": "Desa Tambak, Desa Tambak",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528582",
+    "nama": "UPTD SDN TAMBAK 2",
+    "alamat": "Tambak, Desa Tambak",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528581",
+    "nama": "UPTD SDN TAMBAK 3",
+    "alamat": "Ds Tambak, Desa Tambak",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528550",
+    "nama": "UPTD SDN TEMORAN 1",
+    "alamat": "Jl. Arjasa No. 181, Desa Temoran",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528549",
+    "nama": "UPTD SDN TEMORAN 2",
+    "alamat": "Jl K.H.Ali, Desa Temoran",
+    "kecamatan": "Omben",
+    "isLocked": false
+  },
+  {
+    "npsn": "20573538",
+    "nama": "SDS ISLAM AL - ABROR",
+    "alamat": "Desa Banjar, Desa Banjar",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549093",
+    "nama": "SDS ISLAM AL - BAROKAH",
+    "alamat": "Dusun Saloros, Desa Batoporo Barat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20558429",
+    "nama": "SDS ISLAM AL - IRTIDOIYAH",
+    "alamat": "Desa Rahayu, Desa Rahayu",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "60724817",
+    "nama": "SDS ISLAM AL - KHOLILIYAH",
+    "alamat": "Ds. Pajeruan, Desa Pajeruan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20579352",
+    "nama": "SDS ISLAM AL - MIFTAH",
+    "alamat": "Bankomis, Desa Batoporo Barat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "69967679",
+    "nama": "SDS ISLAM AL ITTIHAD",
+    "alamat": "Dusun Bindang Timur, Desa Pajeruan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "70014081",
+    "nama": "SDS ISLAM AL-ANSHORY",
+    "alamat": "Dusun Nyaromot, Desa Banjar",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "70028707",
+    "nama": "SDS ISLAM AL-KAUTSAR",
+    "alamat": "Dusun Manggar, Desa Pajeruan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549097",
+    "nama": "SDS ISLAM ASASUL MUBTADIIN",
+    "alamat": "Ds.Bembeih, Desa Nyeloh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "70042241",
+    "nama": "SDS ISLAM BANI SUBAKIR",
+    "alamat": "Dusun Bangsal Utara, Desa Gunung Eleh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "69959269",
+    "nama": "SDS ISLAM DARUL AIDAM",
+    "alamat": "Dusun Semampir, Desa Kedungdung",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "69888452",
+    "nama": "SDS ISLAM HIDAYATUL MUBTADIEN",
+    "alamat": "Jl. Desa Pasarenan, Desa Pasarenan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "69892522",
+    "nama": "SDS ISLAM HIDAYATUS SIBYAN",
+    "alamat": "Jl. Desa Batuporo Barat, Desa Batoporo Barat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529223",
+    "nama": "SDS ISLAM KANZUL ULUM",
+    "alamat": "Jl Leke Muning, Desa Gunung Eleh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "70037596",
+    "nama": "SDS ISLAM MIFTAHUL ATHFAL",
+    "alamat": "Dusun Manggar, Desa Pajeruan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "69903209",
+    "nama": "SDS ISLAM MIFTAHUL ULUM",
+    "alamat": "Dusun Tarjan, Desa Rabasan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "70037593",
+    "nama": "SDS ISLAM MIFTAHUL ULUM AZ-ZAHROH",
+    "alamat": "Dusun Duko, Desa Kedungdung",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554422",
+    "nama": "SDS ISLAM NURUL HIDAYAH KEDUNGDUNG",
+    "alamat": "Dsn Tanjung, Desa Batoporo Barat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554585",
+    "nama": "SDS ISLAM SAADATUT DARAIN",
+    "alamat": "Desa Ombul, Desa Ombul",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "69830705",
+    "nama": "SDS ISLAM TANWIRUL ATFAL",
+    "alamat": "Jl. Desa Batoporo Timur, Desa Batoporo Timur",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529238",
+    "nama": "UPTD SDN BAJRASOKAH 1",
+    "alamat": "Bajrasokah, Desa Bajrasokah",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529216",
+    "nama": "UPTD SDN BAJRASOKAH 2",
+    "alamat": "Bajrasokah, Desa Bajrasokah",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528437",
+    "nama": "UPTD SDN BAJRASOKAH 3",
+    "alamat": "Bajrasokah, Desa Bajrasokah",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528413",
+    "nama": "UPTD SDN BANJAR 1",
+    "alamat": "Ds Banjar, Desa Banjar",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528412",
+    "nama": "UPTD SDN BANJAR 2",
+    "alamat": "Dsn Nyaromot, Desa Banjar",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528411",
+    "nama": "UPTD SDN BANJAR 3",
+    "alamat": "Desa Banjar, Desa Banjar",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528428",
+    "nama": "UPTD SDN BANYUKAPAH 1",
+    "alamat": "Banyukapah, Desa Banyukapah",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528427",
+    "nama": "UPTD SDN BANYUKAPAH 2",
+    "alamat": "Desa Banyukapah, Desa Banyukapah",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528426",
+    "nama": "UPTD SDN BANYUKAPAH 3",
+    "alamat": "DUSUN KALAJANG, Desa Banyukapah",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528369",
+    "nama": "UPTD SDN BATOPORO BARAT 1",
+    "alamat": "Dusun Batoporo, Desa Batoporo Barat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528368",
+    "nama": "UPTD SDN BATOPORO BARAT 2",
+    "alamat": "Banbalang, Desa Batoporo Barat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528367",
+    "nama": "UPTD SDN BATOPORO BARAT 3",
+    "alamat": "Dsn. Gunung Eden, Desa Batoporo Barat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528366",
+    "nama": "UPTD SDN BATOPORO BARAT 4",
+    "alamat": "Dsn. Gunung Edden, Desa Batoporo Barat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528365",
+    "nama": "UPTD SDN BATOPORO TIMUR 1",
+    "alamat": "Dusun Pandian, Desa Batoporo Timur",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528381",
+    "nama": "UPTD SDN BATOPORO TIMUR 3",
+    "alamat": "Dusun Kolla, Desa Batoporo Timur",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528512",
+    "nama": "UPTD SDN DALEMAN 1",
+    "alamat": "DSN. DALEMAN, Desa Daleman",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528447",
+    "nama": "UPTD SDN GUNUNG ELEH 1",
+    "alamat": "Gunong Eleh, Desa Gunung Eleh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528446",
+    "nama": "UPTD SDN GUNUNG ELEH 2",
+    "alamat": "Jl.Raya Gunung Eleh, Desa Gunung Eleh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528218",
+    "nama": "UPTD SDN KEDUNGDUNG 1",
+    "alamat": "Kedungdung, Desa Kedungdung",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528211",
+    "nama": "UPTD SDN KEDUNGDUNG 3",
+    "alamat": "Desa Kedungdung, Desa Kedungdung",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528235",
+    "nama": "UPTD SDN KOMIS 1",
+    "alamat": "Jl Raya Kedungdung, Desa Komis",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528233",
+    "nama": "UPTD SDN KOMIS 2",
+    "alamat": "Komis, Desa Komis",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528340",
+    "nama": "UPTD SDN KRAMAT 1",
+    "alamat": "Desa Kramat, Desa Kramat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528339",
+    "nama": "UPTD SDN KRAMAT 2",
+    "alamat": "Dsn Serean, Desa Kramat",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528297",
+    "nama": "UPTD SDN MOKTESAREH 1",
+    "alamat": "Jl Raya Kedungdung, Desa Moktesareh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554540",
+    "nama": "UPTD SDN MOKTESAREH 2",
+    "alamat": "Dsn Lenteng, Desa Moktesareh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528296",
+    "nama": "UPTD SDN MOKTESAREH 3",
+    "alamat": "Moktesareh, Desa Moktesareh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528313",
+    "nama": "UPTD SDN NYELOH 1",
+    "alamat": "DSN. TAROMAN, Desa Nyeloh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528312",
+    "nama": "UPTD SDN NYELOH 2",
+    "alamat": "Desa Nyeloh, Desa Nyeloh",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528287",
+    "nama": "UPTD SDN OMBUL 1",
+    "alamat": "Desa Ombul, Desa Ombul",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528514",
+    "nama": "UPTD SDN OMBUL 2",
+    "alamat": "Ds.ombul, Desa Ombul",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528710",
+    "nama": "UPTD SDN PAJERUAN 1",
+    "alamat": "Dsn Galis, Desa Pajeruan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528709",
+    "nama": "UPTD SDN PAJERUAN 2",
+    "alamat": "Desa Pajeruan, Desa Pajeruan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528708",
+    "nama": "UPTD SDN PAJERUAN 3",
+    "alamat": "Desa Tangkat Barat, Desa Pajeruan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528707",
+    "nama": "UPTD SDN PAJERUAN 4",
+    "alamat": "Pajeruan, Desa Pajeruan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528724",
+    "nama": "UPTD SDN PALENGGIYAN 1",
+    "alamat": "Palenggiyan, Desa Palenggiyan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528740",
+    "nama": "UPTD SDN PALENGGIYAN 2",
+    "alamat": "Palenggiyan, Desa Palenggiyan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528739",
+    "nama": "UPTD SDN PALENGGIYAN 3",
+    "alamat": "Dsn Batulebar, Desa Palenggiyan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528692",
+    "nama": "UPTD SDN PASARENAN 2",
+    "alamat": "Pasarenan, Desa Pasarenan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554501",
+    "nama": "UPTD SDN RABASAN 1 KEDUNGDUNG",
+    "alamat": "Jl Raya Rabasan, Desa Rabasan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554502",
+    "nama": "UPTD SDN RABASAN 2 KEDUNGDUNG",
+    "alamat": "Dusun Mandala, Desa Rabasan, Desa Rabasan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554503",
+    "nama": "UPTD SDN RABASAN 3 KEDUNGDUNG",
+    "alamat": "Dusun Gendang Desa Rabasan, Desa Rabasan",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528803",
+    "nama": "UPTD SDN RAHAYU 1",
+    "alamat": "Desa Rahayu, Desa Rahayu",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528802",
+    "nama": "UPTD SDN RAHAYU 2",
+    "alamat": "Dusun Tengginah, Desa Rahayu",
+    "kecamatan": "Kedungdung",
+    "isLocked": false
+  },
+  {
+    "npsn": "70047046",
+    "nama": "SDS ISLAM TAHFIDZ NURUN NAFSI",
+    "alamat": "Dusun Bates, Desa Bancelok",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529245",
+    "nama": "UPTD SDN ASEMNONGGAL 1",
+    "alamat": "Dusun Topak Desa Asemnonggal Kecamatan Jrengik Kabupaten Sampang, Desa Asem Nonggal",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529244",
+    "nama": "UPTD SDN ASEMNONGGAL 2",
+    "alamat": "Asemnonggal, Desa Asem Nonggal",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529242",
+    "nama": "UPTD SDN ASEMRAJA 1",
+    "alamat": "Asemraja, Desa Asem Raja",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529241",
+    "nama": "UPTD SDN ASEMRAJA 2",
+    "alamat": "Desa Asem Raja, Desa Asem Raja",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528417",
+    "nama": "UPTD SDN BANCELOK 1",
+    "alamat": "Bancelok, Desa Bancelok",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528416",
+    "nama": "UPTD SDN BANCELOK 2",
+    "alamat": "Dusun Masjid, Desa Bancelok",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528415",
+    "nama": "UPTD SDN BANCELOK 3",
+    "alamat": "Dusun Bulabuh, Desa Bancelok",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528488",
+    "nama": "UPTD SDN BUKER 1",
+    "alamat": "Dusun Galisan, Desa Buker",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528486",
+    "nama": "UPTD SDN BUKER 3",
+    "alamat": "Dusun Kapasan, Desa Buker",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528485",
+    "nama": "UPTD SDN BUKER 4",
+    "alamat": "Dusun Tarogan, Desa Buker",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528461",
+    "nama": "UPTD SDN JRENGIK 1",
+    "alamat": "Jl Raya Jrengik, Desa Jrengik",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528460",
+    "nama": "UPTD SDN JRENGIK 2",
+    "alamat": "Dusun Nongkoan Desa Jrengik Kecamatan Kabupaten Sampang, Desa Jrengik",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528363",
+    "nama": "UPTD SDN JRENGIK 4",
+    "alamat": "DUSUN SOMBER, Desa Jrengik",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528286",
+    "nama": "UPTD SDN JUNGKARANG 1",
+    "alamat": "Desa Jungkarang, Desa Jungkarang",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528265",
+    "nama": "UPTD SDN JUNGKARANG 3",
+    "alamat": "Tengkar, Desa Jungkarang",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528264",
+    "nama": "UPTD SDN JUNGKARANG 4",
+    "alamat": "Dusun Air Mata, Desa Jungkarang",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528262",
+    "nama": "UPTD SDN KALANGAN PRAOH 1",
+    "alamat": "Jl. Kalangan Prao, Desa Kalangan Prao",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528261",
+    "nama": "UPTD SDN KALANGAN PRAOH 2",
+    "alamat": "Dusun Kalangan Prao Dejeh, Desa Kalangan Prao",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528362",
+    "nama": "UPTD SDN KOTAH 2",
+    "alamat": "Dusun Gindajah, Desa Kotah",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528341",
+    "nama": "UPTD SDN KOTAH 3",
+    "alamat": "Jl. Raya Kotah, Desa Kotah",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528356",
+    "nama": "UPTD SDN MAJANGAN 1",
+    "alamat": "Dsn. Lembung, Desa Majangan",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528354",
+    "nama": "UPTD SDN MALAKA 1",
+    "alamat": "desa mlaka dusun durin, Desa Mlaka",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528353",
+    "nama": "UPTD SDN MALAKA 2",
+    "alamat": "Dusun Lembung, Desa Mlaka",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528348",
+    "nama": "UPTD SDN MARGANTOKO 1",
+    "alamat": "Margantoko, Desa Margantoko",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528347",
+    "nama": "UPTD SDN MARGANTOKO 2",
+    "alamat": "Desa Margantoko, Desa Margantoko",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528346",
+    "nama": "UPTD SDN MARGANTOKO 3",
+    "alamat": "Dusun SALLOK, Desa Margantoko",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528670",
+    "nama": "UPTD SDN PANYEPEN 1",
+    "alamat": "Desa Panyepen, Desa Panyepen",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528668",
+    "nama": "UPTD SDN PANYEPEN 3",
+    "alamat": "Dusun Takban, Desa Panyepen",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528685",
+    "nama": "UPTD SDN PANYEPEN 4",
+    "alamat": "Dusun Talian, Desa Panyepen",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528797",
+    "nama": "UPTD SDN PLAKARAN 1",
+    "alamat": "Dusun nangger, Desa Plakaran",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528554",
+    "nama": "UPTD SDN TAMAN 1 JRENGIK",
+    "alamat": "Dusun Jiken, Desa Taman, Kec. Jrengik, Desa Taman",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554504",
+    "nama": "UPTD SDN TAMAN 2 JRENGIK",
+    "alamat": "Dusun Taman, Desa Taman",
+    "kecamatan": "Jrengik",
+    "isLocked": false
+  },
+  {
+    "npsn": "69786985",
+    "nama": "SDS ISLAM AL - FALAH",
+    "alamat": "Jl. Besabe Desa Bringin, Desa Beringin",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20551691",
+    "nama": "SDS ISLAM AL - ISMAILIYAH",
+    "alamat": "Mokos, Desa Banjar Billah",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "69773542",
+    "nama": "SDS ISLAM AL FAJR",
+    "alamat": "Dusun Burnang, Desa Mambulu Barat",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "60726474",
+    "nama": "SDS ISLAM AR ROHMANIYAH",
+    "alamat": "Ds. Barung Gagah, Desa Barung Gagah",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "70047211",
+    "nama": "SDS ISLAM AS-SYAKUR",
+    "alamat": "Dusun Sabian, Desa Banjar Billah",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20551692",
+    "nama": "SDS ISLAM MIFTAHUL ULUM TAMBELANGAN",
+    "alamat": "Batorasang, Desa Batorasang",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "69991105",
+    "nama": "SDS ISLAM RAUDLATUL MUBTADIIN",
+    "alamat": "Dusun Birem, Desa Birem",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554584",
+    "nama": "SDS ISLAM TANFIDZIS SYARIAH",
+    "alamat": "Penggiran Barunggagah, Desa Barung Gagah",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "69883482",
+    "nama": "SDS ISLAM TERPADU AL-ITTIHAD",
+    "alamat": "Jl. Desa Tambelangan, Desa Tambelangan",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "69755336",
+    "nama": "SDS SUNAN KALIJAGA",
+    "alamat": "Jl. Raya Sumber Taruna, Desa Birem",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528410",
+    "nama": "UPTD SDN BANJAR BILLAH 1",
+    "alamat": "Banjar Billah, Desa Banjar Billah",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528409",
+    "nama": "UPTD SDN BANJAR BILLAH 2",
+    "alamat": "Banjar Billah, Desa Banjar Billah",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528379",
+    "nama": "UPTD SDN BARUNGGAGAH 1",
+    "alamat": "Dusun Bangeran - Desa Barunggagah, Desa Barung Gagah",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528378",
+    "nama": "UPTD SDN BARUNGGAGAH 3",
+    "alamat": "Barunggagah, Desa Barung Gagah",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528373",
+    "nama": "UPTD SDN BATORASANG 1",
+    "alamat": "Jl Raya Bungkak, Desa Batorasang",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528372",
+    "nama": "UPTD SDN BATORASANG 2",
+    "alamat": "Ds Batorasang, Desa Batorasang",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528371",
+    "nama": "UPTD SDN BATORASANG 3",
+    "alamat": "Dsn. Kebun, Desa Batorasang",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528370",
+    "nama": "UPTD SDN BATORASANG 4",
+    "alamat": "Batorasang, Desa Batorasang",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20551690",
+    "nama": "UPTD SDN BIREM 1",
+    "alamat": "Dsn Sloros, Desa Birem",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528385",
+    "nama": "UPTD SDN BIREM 2",
+    "alamat": "Dusun Plasah, Desa Birem",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554538",
+    "nama": "UPTD SDN BIREM 3",
+    "alamat": "Dusun Pangilen, Desa Birem",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528384",
+    "nama": "UPTD SDN BIREM 4",
+    "alamat": "Desa Birem, Desa Birem",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528492",
+    "nama": "UPTD SDN BRINGIN 1",
+    "alamat": "Jln. Masaran, Desa Beringin",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528491",
+    "nama": "UPTD SDN BRINGIN 2",
+    "alamat": "Kmp Mambulu Timur, Desa Beringin",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554506",
+    "nama": "UPTD SDN KARANGANYAR 1 TAMBELANGAN",
+    "alamat": "DS. KARANGANYAR, Desa Karang Anyar",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20554507",
+    "nama": "UPTD SDN KARANGANYAR 2 TAMBELANGAN",
+    "alamat": "Dusun Blaluh, Desa Karang Anyar",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528283",
+    "nama": "UPTD SDN KARANGANYAR 3 TAMBELANGAN",
+    "alamat": "DS. KARANGANYAR, Desa Karang Anyar",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528282",
+    "nama": "UPTD SDN KARANGANYAR 4 TAMBELANGAN",
+    "alamat": "Dusun Buker Desa Karanganyar, Desa Karang Anyar",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528281",
+    "nama": "UPTD SDN KARANGANYAR 5 TAMBELANGAN",
+    "alamat": "Dsn Paksen, Desa Karang Anyar",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528352",
+    "nama": "UPTD SDN MAMBULU BARAT 1",
+    "alamat": "Dsn Burajah, Desa Mambulu Barat",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528351",
+    "nama": "UPTD SDN MAMBULU BARAT 2",
+    "alamat": "Jl. Panji, Desa Mambulu Barat",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528350",
+    "nama": "UPTD SDN MAMBULU BARAT 3",
+    "alamat": "Mambulu Barat, Desa Mambulu Barat",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528349",
+    "nama": "UPTD SDN MAMBULU BARAT 4",
+    "alamat": "Kmp Burajah, Desa Mambulu Barat",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528746",
+    "nama": "UPTD SDN SAMARAN 1",
+    "alamat": "Samaran, Desa Samaran",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528745",
+    "nama": "UPTD SDN SAMARAN 2",
+    "alamat": "Jl. Raya Samaran Barat, Desa Samaran",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528744",
+    "nama": "UPTD SDN SAMARAN 3",
+    "alamat": "Kp Lonjukong, Dusun Bicabbih, Desa Samaran",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528564",
+    "nama": "UPTD SDN SOMBER 1",
+    "alamat": "Somber, Desa Somber",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528563",
+    "nama": "UPTD SDN SOMBER 3",
+    "alamat": "Jamgalis, Desa Somber",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528562",
+    "nama": "UPTD SDN SOMBER 4",
+    "alamat": "Dsn Pelan, Desa Somber",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528561",
+    "nama": "UPTD SDN SOMBER 5",
+    "alamat": "Dusun Labang, Desa Somber",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528580",
+    "nama": "UPTD SDN TAMBELANGAN 1",
+    "alamat": "Tambelangan, Desa Tambelangan",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528579",
+    "nama": "UPTD SDN TAMBELANGAN 2",
+    "alamat": "Tambelangan, Desa Tambelangan",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528578",
+    "nama": "UPTD SDN TAMBELANGAN 3",
+    "alamat": "Tambelangan, Desa Tambelangan",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528577",
+    "nama": "UPTD SDN TAMBELANGAN 4",
+    "alamat": "Jl. K.H. Alinuruddin Paobawang, Desa Tambelangan",
+    "kecamatan": "Tambelangan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20574837",
+    "nama": "SDS ISLAM AL - QORNAIN",
+    "alamat": "Desa Olor, Desa Olor",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "70049937",
+    "nama": "SDS ISLAM AS-SIRAJUL MUNIR",
+    "alamat": "Dusun Seneng, Desa Nepa",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549100",
+    "nama": "SDS ISLAM DARUL AMIN",
+    "alamat": "Jl. Kayu Abu Laok Desa Lar Lar, Desa Larlar",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20577789",
+    "nama": "SDS ISLAM DARUL ULUM AL - HASANY",
+    "alamat": "Desa Tlagah, Desa Tlagah",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "69947655",
+    "nama": "SDS ISLAM HIDAYATUL ULUM",
+    "alamat": "Jl. Sompor, Desa Tolang",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "70060819",
+    "nama": "SDS ISLAM IBNU ALY",
+    "alamat": "DUSUN JUAMPET TIMUR, Desa Planggaran Timur",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "69948174",
+    "nama": "SDS ISLAM MIFTAHUL HUDA DZUN NURAIN",
+    "alamat": "Dusun Kertaker, Desa Planggaran Timur",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "69755335",
+    "nama": "SDS ISLAM MIFTAHUL ULUM BANYUATES",
+    "alamat": "Dsn. Olor, Desa Olor",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20572085",
+    "nama": "SDS ISLAM MIFTAHUT THULLAB",
+    "alamat": "Desa Planggaran Barat, Desa Planggaran Barat",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "69773544",
+    "nama": "SDS ISLAM NURUD DHOLAM",
+    "alamat": "Dusun Mor Songai, Desa Nagasareh",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529248",
+    "nama": "UPTD SDN ASEMJARAN 2",
+    "alamat": "Ds.asemjaran, Desa Asemjaran",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529247",
+    "nama": "UPTD SDN ASEMJARAN 3",
+    "alamat": "dusun pangga, Desa Asemjaran",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529246",
+    "nama": "UPTD SDN ASEMJARAN 4",
+    "alamat": "Ds.asemjaran, Desa Asemjaran",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528434",
+    "nama": "UPTD SDN BANYUATES 1",
+    "alamat": "Jalan Pramuka No.81, Desa Banyuates",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528433",
+    "nama": "UPTD SDN BANYUATES 2",
+    "alamat": "Jl. Garuda Dsn Mandeman Daya, Desa Banyuates",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528432",
+    "nama": "UPTD SDN BANYUATES 3",
+    "alamat": "Dusun Mandeman, Desa Banyuates",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528431",
+    "nama": "UPTD SDN BANYUATES 4",
+    "alamat": "Jl. Merak, Desa Banyuates",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528430",
+    "nama": "UPTD SDN BANYUATES 5",
+    "alamat": "JL GARUDA No. 66, Desa Banyuates",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528429",
+    "nama": "UPTD SDN BANYUATES 6",
+    "alamat": "Ds. BANYUATES, Desa Banyuates",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528377",
+    "nama": "UPTD SDN BATIOH 1",
+    "alamat": "Ds. Batioh, Desa Batioh",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528376",
+    "nama": "UPTD SDN BATIOH 2",
+    "alamat": "Jln. Raya Batioh, Desa Batioh",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549109",
+    "nama": "UPTD SDN JATRA TIMUR 1",
+    "alamat": "Ds.jatra Timur, Desa Jatra Timur",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528213",
+    "nama": "UPTD SDN KEMBANG JERUK 1",
+    "alamat": "Jl.Raya Kembang Jeruk, Desa Kembang Jeruk",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528214",
+    "nama": "UPTD SDN KEMBANG JERUK 2",
+    "alamat": "Dsn. krojah, Desa Kembang Jeruk",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528327",
+    "nama": "UPTD SDN LARLAR 1",
+    "alamat": "DESA LARLAR, Desa Larlar",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528326",
+    "nama": "UPTD SDN LARLAR 2",
+    "alamat": "KAJU ABU LAOK, Desa Larlar",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528325",
+    "nama": "UPTD SDN LARLAR 3",
+    "alamat": "Jl. Gandringan, Desa Larlar",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528342",
+    "nama": "UPTD SDN LARLAR 4",
+    "alamat": "Dusun Durbugan, Desa Larlar",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528323",
+    "nama": "UPTD SDN MASARAN 1",
+    "alamat": "Ds.masaran, Desa Masaran",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528303",
+    "nama": "UPTD SDN MASARAN 2",
+    "alamat": "Ds.masaran, Desa Masaran",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528295",
+    "nama": "UPTD SDN MONTOR 1",
+    "alamat": "Jalan Waduk Nipah, Desa Montor",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528294",
+    "nama": "UPTD SDN MONTOR 2",
+    "alamat": "Jln.Waduk Nipah, Desa Montor",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528293",
+    "nama": "UPTD SDN MORBATOH 1",
+    "alamat": "Dsn. Morbatoh, Desa Morbatoh",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549113",
+    "nama": "UPTD SDN MORBATOH 2",
+    "alamat": "Ds. Morbatoh, Desa Morbatoh",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528292",
+    "nama": "UPTD SDN MORBATOH 3",
+    "alamat": "JL RAYA MORBATOH, Desa Morbatoh",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528291",
+    "nama": "UPTD SDN NAGASAREH 1",
+    "alamat": "Ds Nagasareh, Desa Nagasareh",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528290",
+    "nama": "UPTD SDN NAGASAREH 2",
+    "alamat": "Ds Nagasareh, Desa Nagasareh",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528305",
+    "nama": "UPTD SDN NEPA 1",
+    "alamat": "Ds.nepa, Desa Nepa",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528306",
+    "nama": "UPTD SDN NEPA 2",
+    "alamat": "JL.RAYA NEPA, Desa Nepa",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528322",
+    "nama": "UPTD SDN NEPA 3",
+    "alamat": "Jl. Potre Koneng Desa Nepa - Banyuates, Desa Nepa",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528311",
+    "nama": "UPTD SDN OLOR 1",
+    "alamat": "Dusun Baih, Desa Olor",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528310",
+    "nama": "UPTD SDN OLOR 2",
+    "alamat": "Ds.Olor, Desa Olor",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528792",
+    "nama": "UPTD SDN PLANGGARAN BARAT",
+    "alamat": "Ds. Planggaran Barat, Kec. Banyuates - Sampang, Desa Planggaran Barat",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528791",
+    "nama": "UPTD SDN PLANGGARAN TIMUR 1",
+    "alamat": "PLANGGARAN TIMUR, Desa Planggaran Timur",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528790",
+    "nama": "UPTD SDN PLANGGARAN TIMUR 2",
+    "alamat": "Desa Planggaran Timur, Desa Planggaran Timur",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528788",
+    "nama": "UPTD SDN PLANGGARAN TIMUR 3",
+    "alamat": "Ds.planggaran Timur, Desa Planggaran Timur",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528532",
+    "nama": "UPTD SDN TAPAAN",
+    "alamat": "Jalan Koperasi No.10, Desa Tapaan",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528533",
+    "nama": "UPTD SDN TEBANAH 1",
+    "alamat": "Ds.tebanah, Desa Tebanah",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528534",
+    "nama": "UPTD SDN TEBANAH 2",
+    "alamat": "Dusun Murombuk Barat, Desa Tebanah",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528548",
+    "nama": "UPTD SDN TEROSAN 1",
+    "alamat": "dsn aeng nyonok, Desa Terosan",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528547",
+    "nama": "UPTD SDN TEROSAN 2",
+    "alamat": "Dusun Tearah Desa Terosan, Desa Terosan",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528546",
+    "nama": "UPTD SDN TEROSAN 3",
+    "alamat": "Ds.terosan, Desa Terosan",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528545",
+    "nama": "UPTD SDN TEROSAN 4",
+    "alamat": "DSN SENDANG, Desa Terosan",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528544",
+    "nama": "UPTD SDN TEROSAN 5",
+    "alamat": "Dusun Selbat, Desa Terosan",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528543",
+    "nama": "UPTD SDN TLAGAH 1",
+    "alamat": "Jl. Raya Bringkoneng, Desa Tlagah",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528541",
+    "nama": "UPTD SDN TLAGAH 3",
+    "alamat": "Ds.tlagah, Desa Tlagah",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528540",
+    "nama": "UPTD SDN TLAGAH 4",
+    "alamat": "Ds.tlagah, Desa Tlagah",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528640",
+    "nama": "UPTD SDN TOLANG 1",
+    "alamat": "Ds.tolang, Desa Tolang",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528639",
+    "nama": "UPTD SDN TOLANG 2",
+    "alamat": "Ds.tolang, Desa Tolang",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528629",
+    "nama": "UPTD SDN TRAPANG",
+    "alamat": "JALAN SOEKARNO HATTA, Desa Trapang",
+    "kecamatan": "Banyuates",
+    "isLocked": false
+  },
+  {
+    "npsn": "70025688",
+    "nama": "SDI DARUL MAULANA",
+    "alamat": "Dsn Ngor Bungor, Desa Tragih",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "70054563",
+    "nama": "SDI MIFTAHUL ULUM ATTAUFIQ",
+    "alamat": "Dusun Sumber, Desa Sumber, Kecamatan Robatal, Desa Robatal",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529224",
+    "nama": "SDS BUSTANUT TALIBIN",
+    "alamat": "Pandiyangan, Desa Pandiyangan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20577515",
+    "nama": "SDS ISLAM AL - MUDHARIYAH",
+    "alamat": "Desa Pandiyangan, Desa Pandiyangan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "70037583",
+    "nama": "SDS ISLAM NURUL HUDA",
+    "alamat": "Dusun Bancelot, Desa Pandiyangan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "69883483",
+    "nama": "SDS MAHARDIKA",
+    "alamat": "Dsn.Patapan, Desa Robatal",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528422",
+    "nama": "UPTD SDN BAPELLE 1",
+    "alamat": "Dusun Billeen, Desa Bapelle",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528457",
+    "nama": "UPTD SDN GUNUNG RANCAK 1",
+    "alamat": "Dusun Kasangkah Barat, Desa Gunung Rancak",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528458",
+    "nama": "UPTD SDN GUNUNG RANCAK 2",
+    "alamat": "Dusun Gunung Tinggi, Desa Gunung Rancak",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528459",
+    "nama": "UPTD SDN GUNUNG RANCAK 3",
+    "alamat": "Dusun Arnih Timur, Desa Gunung Rancak",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528468",
+    "nama": "UPTD SDN JELGUNG 1",
+    "alamat": "Jelgung, Desa Jelgung",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528467",
+    "nama": "UPTD SDN JELGUNG 2",
+    "alamat": "Jelgung, Desa Jelgung",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528466",
+    "nama": "UPTD SDN JELGUNG 3",
+    "alamat": "Jelgung, Desa Jelgung",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528465",
+    "nama": "UPTD SDN JELGUNG 4",
+    "alamat": "Jelgung, Desa Jelgung",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528343",
+    "nama": "UPTD SDN LEPELLE 1",
+    "alamat": "Dsn. Lepelle, Desa Lepelle",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528344",
+    "nama": "UPTD SDN LEPELLE 2",
+    "alamat": "Dusun Lepelle, Desa Lepelle",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528361",
+    "nama": "UPTD SDN LEPELLE 3",
+    "alamat": "Dusun Probungan, Desa Lepelle",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528728",
+    "nama": "UPTD SDN PANDIYANGAN 1",
+    "alamat": "Pandiyangan, Desa Pandiyangan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528727",
+    "nama": "UPTD SDN PANDIYANGAN 2",
+    "alamat": "Dsn. Sumber Lantong, Desa Pandiyangan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528726",
+    "nama": "UPTD SDN PANDIYANGAN 3",
+    "alamat": "Ds Pandiyangan, Desa Pandiyangan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528757",
+    "nama": "UPTD SDN ROBATAL 1",
+    "alamat": "Robatal, Desa Robatal",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528756",
+    "nama": "UPTD SDN ROBATAL 2",
+    "alamat": "Robatal, Desa Robatal",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528755",
+    "nama": "UPTD SDN ROBATAL 3",
+    "alamat": "Dusun Mungging, Desa Robatal",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528743",
+    "nama": "UPTD SDN SAWAH TENGAH 1",
+    "alamat": "Jln. Raya Sawah Tengah, Desa Sawah Tengah",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528759",
+    "nama": "UPTD SDN SAWAH TENGAH 2",
+    "alamat": "Jalan Raya Sawah Tengah, Desa Sawah Tengah",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528760",
+    "nama": "UPTD SDN SAWAH TENGAH 3",
+    "alamat": "Dsn Banrokem, Desa Sawah Tengah",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528634",
+    "nama": "UPTD SDN TORJUNAN 1",
+    "alamat": "Torjunan, Desa Torjunan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528633",
+    "nama": "UPTD SDN TORJUNAN 2",
+    "alamat": "Jln. Raya Robatal Sampang, Desa Torjunan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528632",
+    "nama": "UPTD SDN TORJUNAN 3",
+    "alamat": "Torjunan, Desa Torjunan",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528631",
+    "nama": "UPTD SDN TRAGIH 1",
+    "alamat": "Tragih, Desa Tragih",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528630",
+    "nama": "UPTD SDN TRAGIH 2",
+    "alamat": "Dusun Gilpanggil, Desa Tragih",
+    "kecamatan": "Robatal",
+    "isLocked": false
+  },
+  {
+    "npsn": "20529227",
+    "nama": "SDS ISLAM AL - FALAH",
+    "alamat": "Ds.bunten Timur, Desa Bunten Timur",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549096",
+    "nama": "SDS ISLAM AL - ULUM",
+    "alamat": "DS. BUNTEN BARAT, Desa Bunten Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70055152",
+    "nama": "SDS ISLAM AL FADHIL",
+    "alamat": "Dusun Panubun Barat Desa Pangareman, Desa Pangereman",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70012953",
+    "nama": "SDS ISLAM AL-MANSYURIYAH",
+    "alamat": "Dusun Tambak, Desa Paopale Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69775750",
+    "nama": "SDS ISLAM AS - SAHIDIN",
+    "alamat": "DSN. GUNUNG ANGAK, Desa Pancor",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20577457",
+    "nama": "SDS ISLAM AS - SALIM",
+    "alamat": "DS. PANCOR, Desa Pancor",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70040170",
+    "nama": "SDS ISLAM ATTHOYYIBIN",
+    "alamat": "Dusun Kaju Abu Daya, Desa Ketapang Timur",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69960456",
+    "nama": "SDS ISLAM BABUT TAQWA",
+    "alamat": "Dusun Manju Timur, Desa Paopale Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549101",
+    "nama": "SDS ISLAM DARUL HIDAYAH",
+    "alamat": "Ds.ketapang Laok, Desa Ketapang Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549102",
+    "nama": "SDS ISLAM DARUSSALAM KETAPANG",
+    "alamat": "Dusun Panapporan, Desa Ketapang Timur",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549099",
+    "nama": "SDS ISLAM DARUT TAUHID",
+    "alamat": "Dusun Gunung Anyar, Desa Ketapang Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70012419",
+    "nama": "SDS ISLAM JAUHIRUL FURQON",
+    "alamat": "Dusun Sumber Langgar, Desa Pancor",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70032680",
+    "nama": "SDS ISLAM MAMBAUL ULUM",
+    "alamat": "Dusun Loncantok, Desa Ketapang Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549104",
+    "nama": "SDS ISLAM MARWANATUL ULUM",
+    "alamat": "Dsn. panubun Timur, Desa Pangereman",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549105",
+    "nama": "SDS ISLAM MIFTAHUL ULUM KETAPANG",
+    "alamat": "Ds. Blumbang, Desa Bira Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70028708",
+    "nama": "SDS ISLAM NAHDLATUT THULLAB",
+    "alamat": "Dusun Onjur, Desa Bunten Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20577795",
+    "nama": "SDS ISLAM NURUL HAROMAIN",
+    "alamat": "DSN. TAMAN, Desa Ketapang Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70047230",
+    "nama": "SDS ISLAM SIROJUT THOLIBIN",
+    "alamat": "Dusun Gunung Kesan Timur, Desa Paopale Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528424",
+    "nama": "UPTD SDN BANYUSOKAH 1",
+    "alamat": "Ds Banyusokah, Desa Banyusokah",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528423",
+    "nama": "UPTD SDN BANYUSOKAH 2",
+    "alamat": "Dsn Masaran, Desa Banyusokah",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528382",
+    "nama": "UPTD SDN BIRA BARAT 1",
+    "alamat": "Bira Barat, Desa Bira Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528383",
+    "nama": "UPTD SDN BIRA BARAT 2",
+    "alamat": "Jl Raya Bira Barat, Desa Bira Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528399",
+    "nama": "UPTD SDN BIRA BARAT 3",
+    "alamat": "Bira Barat, Desa Bira Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528481",
+    "nama": "UPTD SDN BUNTEN BARAT 1",
+    "alamat": "Jln Raya Lempong, Desa Bunten Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528480",
+    "nama": "UPTD SDN BUNTEN BARAT 2",
+    "alamat": "Desa Bunten Barat, Desa Bunten Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528479",
+    "nama": "UPTD SDN BUNTEN BARAT 3",
+    "alamat": "Desa Bunten Barat, Desa Bunten Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528478",
+    "nama": "UPTD SDN BUNTEN BARAT 4",
+    "alamat": "Desa Bunten Barat, Desa Bunten Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528496",
+    "nama": "UPTD SDN BUNTEN TIMUR 3",
+    "alamat": "Bunten Timur, Desa Bunten Timur",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528268",
+    "nama": "UPTD SDN KARANGANYAR 1 KETAPANG",
+    "alamat": "Dsn. Kor Cekor, Desa Karang Anyar",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528285",
+    "nama": "UPTD SDN KARANGANYAR 2 KETAPANG",
+    "alamat": "Dsn. Kor Cekor II, Desa Karang Anyar",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528215",
+    "nama": "UPTD SDN KETAPANG BARAT 1",
+    "alamat": "Jln. Merdeka Timur No.28, Desa Ketapang Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528216",
+    "nama": "UPTD SDN KETAPANG BARAT 2",
+    "alamat": "Jl Raya Ketapang Barat, Desa Ketapang Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528217",
+    "nama": "UPTD SDN KETAPANG BARAT 3",
+    "alamat": "Desa Ketapang Barat, Desa Ketapang Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528229",
+    "nama": "UPTD SDN KETAPANG BARAT 4",
+    "alamat": "Desa Ketapang Barat, Desa Ketapang Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549110",
+    "nama": "UPTD SDN KETAPANG BARAT 5",
+    "alamat": "Jurojuh, Desa Ketapang Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549112",
+    "nama": "UPTD SDN KETAPANG BARAT 6",
+    "alamat": "Desa Ketapang Barat, Desa Ketapang Barat",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528230",
+    "nama": "UPTD SDN KETAPANG DAYA 1",
+    "alamat": "Jl. Masjid Al-Karomah, Desa Ketapang Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528231",
+    "nama": "UPTD SDN KETAPANG DAYA 2",
+    "alamat": "Jl Raya Ketapang Sumenep, Desa Ketapang Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528248",
+    "nama": "UPTD SDN KETAPANG DAYA 4",
+    "alamat": "Dsn. Duk Timur, Desa Ketapang Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528247",
+    "nama": "UPTD SDN KETAPANG DAYA 5",
+    "alamat": "Dsn Pangambaan, Desa Ketapang Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528239",
+    "nama": "UPTD SDN KETAPANG DAYA 6",
+    "alamat": "Ketapang Daya, Desa Ketapang Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528246",
+    "nama": "UPTD SDN KETAPANG LAOK 1",
+    "alamat": "Ketapang Laok, Desa Ketapang Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528245",
+    "nama": "UPTD SDN KETAPANG LAOK 2",
+    "alamat": "Ds. Ketapang Laok, Desa Ketapang Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528244",
+    "nama": "UPTD SDN KETAPANG LAOK 3",
+    "alamat": "Jl. Raya Ketapang Laok, Desa Ketapang Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528243",
+    "nama": "UPTD SDN KETAPANG LAOK 4",
+    "alamat": "Dsn Taman, Desa Ketapang Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528242",
+    "nama": "UPTD SDN KETAPANG TIMUR 1",
+    "alamat": "Dsn Gilin, Desa Ketapang Timur",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528240",
+    "nama": "UPTD SDN KETAPANG TIMUR 4",
+    "alamat": "Dusun Bulanjang, Desa Ketapang Timur",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528734",
+    "nama": "UPTD SDN PANCOR 1",
+    "alamat": "Pancor, Desa Pancor",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528732",
+    "nama": "UPTD SDN PANCOR 3",
+    "alamat": "Jln. Ponpes Derbing, Desa Pancor",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528684",
+    "nama": "UPTD SDN PANGEREMAN 1",
+    "alamat": "Pangereman, Desa Pangereman",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528683",
+    "nama": "UPTD SDN PANGEREMAN 2",
+    "alamat": "Pangereman, Desa Pangereman",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528682",
+    "nama": "UPTD SDN PANGEREMAN 3",
+    "alamat": "Jl Pangereman, Desa Pangereman",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528702",
+    "nama": "UPTD SDN PAOPALE DAYA 1",
+    "alamat": "Desa Paopale Daya, Desa Paopale Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528701",
+    "nama": "UPTD SDN PAOPALE DAYA 2",
+    "alamat": "Sorren, Desa Paopale Daya",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528699",
+    "nama": "UPTD SDN PAOPALE LAOK 2",
+    "alamat": "Jalan Desa Paopale Laok, Desa Paopale Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528698",
+    "nama": "UPTD SDN PAOPALE LAOK 3",
+    "alamat": "Desa Paopale Laok, Desa Paopale Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528697",
+    "nama": "UPTD SDN PAOPALE LAOK 4",
+    "alamat": "Dsn Gunung Konyik, Desa Paopale Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528696",
+    "nama": "UPTD SDN PAOPALE LAOK 5",
+    "alamat": "Dsn Gunung Kesan Timur, Desa Paopale Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528695",
+    "nama": "UPTD SDN PAOPALE LAOK 6",
+    "alamat": "Dsn Manju Barat, Desa Paopale Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528694",
+    "nama": "UPTD SDN PAOPALE LAOK 7",
+    "alamat": "Dusun Gunung Kesan Barat, Desa Paopale Laok",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528808",
+    "nama": "UPTD SDN RABIYAN 2",
+    "alamat": "Jl.Raya Ketapang Banyuates, Desa Rabiyan",
+    "kecamatan": "Ketapang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69980877",
+    "nama": "SDS ISLAM AL - BASYIR",
+    "alamat": "Dusun Panjalin, Desa Sokobanah Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20177912",
+    "nama": "SDS ISLAM AL - MUKHTAR",
+    "alamat": "Ds. Bira Tengah, Desa Bira Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "70026593",
+    "nama": "SDS ISLAM AL-ABROR",
+    "alamat": "Dusun Duwek Rajeh, Desa Bira Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "69986957",
+    "nama": "SDS ISLAM AL-IKHLAS",
+    "alamat": "Dusun Crecet, Desa Tobai Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "70051748",
+    "nama": "SDS ISLAM AL-ISHLAH GABOL",
+    "alamat": "Dusun Plerenan Desa Tobai Timur, Desa Tobai Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "70048026",
+    "nama": "SDS ISLAM AS-SANUSI",
+    "alamat": "Dusun Butmuning, Desa Tobai Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "69901945",
+    "nama": "SDS ISLAM ASSYARIFAH",
+    "alamat": "Dusun Gua Lorong Daya, Desa Bira Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549098",
+    "nama": "SDS ISLAM BAHRUL ULUM",
+    "alamat": "Dsn Cerecet, Desa Tobai Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "70031894",
+    "nama": "SDS ISLAM DARUL IMAN LENGKONG TEMOR",
+    "alamat": "Dusun Mandala, Desa Tobai Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549103",
+    "nama": "SDS ISLAM IBROHIMIYAH",
+    "alamat": "Tobai Barat, Desa Tobai Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20573204",
+    "nama": "SDS ISLAM MIFTAHUL ULUM SOKOBANAH",
+    "alamat": "Desa Tobai Barat, Desa Tobai Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "70040172",
+    "nama": "SDS ISLAM TERPADU AN-NAJAH",
+    "alamat": "Dusun Leke Dalam, Desa Tobai Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "69953359",
+    "nama": "SDS ISLAM ULIL ALBAB",
+    "alamat": "Dusun Maserreng, Desa Tamberu Laok",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528396",
+    "nama": "UPTD SDN BIRA TENGAH 1",
+    "alamat": "DUSUN BATU LENGIR TMUR, Desa Bira Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528395",
+    "nama": "UPTD SDN BIRA TENGAH 2",
+    "alamat": "Bita Tengah, Desa Bira Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528394",
+    "nama": "UPTD SDN BIRA TENGAH 3",
+    "alamat": "Polay Daya, Desa Bira Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528393",
+    "nama": "UPTD SDN BIRA TENGAH 4",
+    "alamat": "Bira Tengah, Desa Bira Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528392",
+    "nama": "UPTD SDN BIRA TENGAH 5",
+    "alamat": "Dsn. Polai Barat, Desa Bira Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528390",
+    "nama": "UPTD SDN BIRA TIMUR 1",
+    "alamat": "Jl. Taman Pahlawan Dusun Bira, Desa Bira Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528389",
+    "nama": "UPTD SDN BIRA TIMUR 2",
+    "alamat": "Marenget, Desa Bira Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528388",
+    "nama": "UPTD SDN BIRA TIMUR 3",
+    "alamat": "Bira Timur, Desa Bira Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528386",
+    "nama": "UPTD SDN BIRA TIMUR 5",
+    "alamat": "Desa Bira Timur, Desa Bira Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528768",
+    "nama": "UPTD SDN SOKOBANAH DAYA 1",
+    "alamat": "Sokobanah Daya, Desa Sokobanah Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528767",
+    "nama": "UPTD SDN SOKOBANAH DAYA 2",
+    "alamat": "Ds. Sokobanah Daya, Desa Sokobanah Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528766",
+    "nama": "UPTD SDN SOKOBANAH DAYA 3",
+    "alamat": "Dusun Panjalin, Desa Sokobanah Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528765",
+    "nama": "UPTD SDN SOKOBANAH DAYA 4",
+    "alamat": "Dusun Lembung, Desa Sokobanah Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528764",
+    "nama": "UPTD SDN SOKOBANAH DAYA 5",
+    "alamat": "Jalan Raya Sokobanah, Desa Sokobanah Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528763",
+    "nama": "UPTD SDN SOKOBANAH LAOK 1",
+    "alamat": "Dsn Taman Sareh, Desa Sokobanah Laok",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528762",
+    "nama": "UPTD SDN SOKOBANAH LAOK 2",
+    "alamat": "Dsn Gimbuk, Desa Sokobanah Laok",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528590",
+    "nama": "UPTD SDN SOKOBANAH TENGAH 2",
+    "alamat": "DUSUN DANGLEBAR, Desa Sokobanah Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528570",
+    "nama": "UPTD SDN SOKOBANAH TENGAH 3",
+    "alamat": "Dsn Lenteyan, Desa Sokobanah Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528569",
+    "nama": "UPTD SDN SOKOBANAH TENGAH 4",
+    "alamat": "Desa Sokobanah Tengah, Desa Sokobanah Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528568",
+    "nama": "UPTD SDN SOKOBANAH TENGAH 5",
+    "alamat": "DUSUN PANGTANGIS LAOK, Desa Sokobanah Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528566",
+    "nama": "UPTD SDN SOKOBANAH TENGAH 6",
+    "alamat": "Dusun Pangtangis Daya, Desa Sokobanah Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528576",
+    "nama": "UPTD SDN TAMBERU BARAT 1",
+    "alamat": "Jl. Raya Tamberu Barat, Desa Tamberu Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528575",
+    "nama": "UPTD SDN TAMBERU BARAT 2",
+    "alamat": "Dusun Cangak, Desa Tamberu Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528574",
+    "nama": "UPTD SDN TAMBERU BARAT 3",
+    "alamat": "Dusun Ropo Laok, Desa Tamberu Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528552",
+    "nama": "UPTD SDN TAMBERU BARAT 4",
+    "alamat": "Dusun Panasan Laok, Desa Tamberu Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528551",
+    "nama": "UPTD SDN TAMBERU DAYA 1",
+    "alamat": "Jl Raya Temberu Daya, Desa Tamberu Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528531",
+    "nama": "UPTD SDN TAMBERU DAYA 3",
+    "alamat": "Dusun Rojing Desa Tamberu Daya Kec. Sokobanah, Desa Tamberu Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528530",
+    "nama": "UPTD SDN TAMBERU DAYA 4",
+    "alamat": "Dusun Bliker, Desa Tamberu Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528529",
+    "nama": "UPTD SDN TAMBERU DAYA 6",
+    "alamat": "Dsn Turbuk, Desa Tamberu Daya",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528528",
+    "nama": "UPTD SDN TAMBERU LAOK 1",
+    "alamat": "Ds. Tamberu Laok, Desa Tamberu Laok",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549116",
+    "nama": "UPTD SDN TAMBERU LAOK 3",
+    "alamat": "Dusun Bates, Desa Tamberu Laok",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528526",
+    "nama": "UPTD SDN TAMBERU LAOK 4",
+    "alamat": "Dusun Maserreng, Desa Tamberu Laok",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528525",
+    "nama": "UPTD SDN TAMBERU LAOK 5",
+    "alamat": "Dusun Duwak Rajeh, Desa Tamberu Laok",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528524",
+    "nama": "UPTD SDN TAMBERU TIMUR",
+    "alamat": "Jl. Raya Tamberu, Desa Tamberu Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528536",
+    "nama": "UPTD SDN TOBAI BARAT 1",
+    "alamat": "Dsn. Sen Asen, Desa Tobai Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528535",
+    "nama": "UPTD SDN TOBAI BARAT 2",
+    "alamat": "Tobai Barat, Desa Tobai Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549117",
+    "nama": "UPTD SDN TOBAI BARAT 3",
+    "alamat": "Dusun Mandala, Desa Tobai Barat",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528515",
+    "nama": "UPTD SDN TOBAI TENGAH 1",
+    "alamat": "Dusun Bung Beduk, Desa Tobai Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549118",
+    "nama": "UPTD SDN TOBAI TENGAH 2",
+    "alamat": "Dsn Genbillah, Desa Tobai Tengah",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528664",
+    "nama": "UPTD SDN TOBAI TIMUR 1",
+    "alamat": "Dsn. Palerenan, Desa Tobai Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528644",
+    "nama": "UPTD SDN TOBAI TIMUR 2",
+    "alamat": "DUSUN TOSANGAH, Desa Tobai Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528641",
+    "nama": "UPTD SDN TOBAI TIMUR 4",
+    "alamat": "Ds. Tobai Timur, Desa Tobai Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528642",
+    "nama": "UPTD SDN TOBAI TIMUR 5",
+    "alamat": "Dusun Potat, Desa Tobai Timur",
+    "kecamatan": "Sokobanah",
+    "isLocked": false
+  },
+  {
+    "npsn": "70051573",
+    "nama": "SDI AL-MADANI",
+    "alamat": "Dusun Panatat Desa Gunung Kesan, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69786797",
+    "nama": "SDS ISLAM AL - AMIEN",
+    "alamat": "Jl. Bates Dusun, Desa Karang Penang Onjur",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20579340",
+    "nama": "SDS ISLAM AL - HIKMAH",
+    "alamat": "Desa Tlambah, Desa Tlambah",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69973643",
+    "nama": "SDS ISLAM AL - HUDA",
+    "alamat": "Jl. Benglandek Gunungkesan, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70033738",
+    "nama": "SDS ISLAM AL-IKHLAS",
+    "alamat": "Dusun Pereng Serajeh, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69989418",
+    "nama": "SDS ISLAM AL-ISLAMIYAH",
+    "alamat": "Dusun Banglandek, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20579350",
+    "nama": "SDS ISLAM BULMATET",
+    "alamat": "Ds. Bulmatet, Desa Bulmatet",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20579349",
+    "nama": "SDS ISLAM DARUL ULUM",
+    "alamat": "Ds. Gunung Kesan, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70041313",
+    "nama": "SDS ISLAM DARUS SALAM SUMBER BARU",
+    "alamat": "Jl. Desa Poreh, Desa Poreh",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20579479",
+    "nama": "SDS ISLAM NURUL HIDAYAH KARANGPENANG",
+    "alamat": "Desa Karangpenang Oloh, Desa Karang Penang Oloh",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "70041598",
+    "nama": "SDS ISLAM NURUL HUDA",
+    "alamat": "Dusun Kombangan Timur, Desa Bulmatet",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "69925212",
+    "nama": "SDS ISLAM SUNAN GIRI",
+    "alamat": "Dusun Dubaja, Desa Karang Penang Onjur",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20579485",
+    "nama": "SDS ISLAM TAMBAKSARI",
+    "alamat": "TAMBAK SARI, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528364",
+    "nama": "UPTD SDN BLUURAN 1",
+    "alamat": "Jl Raya Bluuran, Desa Bluuran",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528513",
+    "nama": "UPTD SDN BLUURAN 2",
+    "alamat": "Dsn Nagasari Timur, Desa Bluuran",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528493",
+    "nama": "UPTD SDN BLUURAN 3",
+    "alamat": "Bluuran, Desa Bluuran",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528484",
+    "nama": "UPTD SDN BULMATET 1",
+    "alamat": "Dusun Grunggungan Timur, Desa Bulmatet",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528483",
+    "nama": "UPTD SDN BULMATET 2",
+    "alamat": "Bulmatet, Desa Bulmatet",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528452",
+    "nama": "UPTD SDN GUNUNG KESAN 1",
+    "alamat": "Jl Raya Gunung Kesan, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528451",
+    "nama": "UPTD SDN GUNUNG KESAN 2",
+    "alamat": "Desa Gunung Kesan, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528450",
+    "nama": "UPTD SDN GUNUNG KESAN 3",
+    "alamat": "Jln. Kayu Biru Gunung Kesan, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528449",
+    "nama": "UPTD SDN GUNUNG KESAN 4",
+    "alamat": "Gunung Kesan, Desa Gunung Kesan",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528228",
+    "nama": "UPTD SDN KARANGPENANG OLOH 1",
+    "alamat": "Karangpenang Oloh, Desa Karang Penang Oloh",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528227",
+    "nama": "UPTD SDN KARANGPENANG OLOH 2",
+    "alamat": "Karangpenang Oloh, Desa Karang Penang Oloh",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528225",
+    "nama": "UPTD SDN KARANGPENANG OLOH 4",
+    "alamat": "Karang Penang Oloh, Desa Karang Penang Oloh",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528223",
+    "nama": "UPTD SDN KARANGPENANG ONJUR 1",
+    "alamat": "Jl Raya Karangpenang, Desa Karang Penang Onjur",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528221",
+    "nama": "UPTD SDN KARANGPENANG ONJUR 2",
+    "alamat": "Jl. Ds. Karangpenang Onjur, Desa Karang Penang Onjur",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528798",
+    "nama": "UPTD SDN POREH 1",
+    "alamat": "Poreh, Desa Poreh",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528799",
+    "nama": "UPTD SDN POREH 2",
+    "alamat": "Poreh, Desa Poreh",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528539",
+    "nama": "UPTD SDN TLAMBAH 1",
+    "alamat": "Jl Raya Tlambah, Desa Tlambah",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528538",
+    "nama": "UPTD SDN TLAMBAH 2",
+    "alamat": "Tlambah, Desa Tlambah",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528537",
+    "nama": "UPTD SDN TLAMBAH 3",
+    "alamat": "Tlambah, Desa Tlambah",
+    "kecamatan": "Karangpenang",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549106",
+    "nama": "UPTD SDN APAAN 1",
+    "alamat": "Jl Raya Apaan, Desa Apaan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20549107",
+    "nama": "UPTD SDN APAAN 2",
+    "alamat": "Desa Apaan, Desa Apaan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528476",
+    "nama": "UPTD SDN GULBUNG 1",
+    "alamat": "Jl Raya Gulbung, Desa Gulbung",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528454",
+    "nama": "UPTD SDN GULBUNG 3",
+    "alamat": "Dsn Srapong, Desa Gulbung",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528453",
+    "nama": "UPTD SDN GULBUNG 4",
+    "alamat": "Kampung Rabasan, Desa Gulbung",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528711",
+    "nama": "UPTD SDN PACANGGAAN 1",
+    "alamat": "Jl Raya Pacanggaan, Desa Pacanggaan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528712",
+    "nama": "UPTD SDN PACANGGAAN 2",
+    "alamat": "Dusun Semkerrep, Desa Pacanggaan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528725",
+    "nama": "UPTD SDN PANGARENGAN 1",
+    "alamat": "Jl Raya Pangarengan No. 50, Desa Pangarengan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528705",
+    "nama": "UPTD SDN PANGARENGAN 2",
+    "alamat": "Ds Pangarengan, Desa Pangarengan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528704",
+    "nama": "UPTD SDN PANGARENGAN 3",
+    "alamat": "Dsn Plasah, Desa Pangarengan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528686",
+    "nama": "UPTD SDN PANYERANGAN 1",
+    "alamat": "Dsn Pranggasan, Desa Panyerangan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528687",
+    "nama": "UPTD SDN PANYERANGAN 2",
+    "alamat": "Dusun Gubbu, Desa Panyerangan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528703",
+    "nama": "UPTD SDN PANYERANGAN 3",
+    "alamat": "Dsn Anyer, Desa Panyerangan",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528807",
+    "nama": "UPTD SDN RAGUNG 1",
+    "alamat": "Jl Raya Ragung, Desa Ragung",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528806",
+    "nama": "UPTD SDN RAGUNG 2",
+    "alamat": "Jl Raya Ragung, Desa Ragung",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528805",
+    "nama": "UPTD SDN RAGUNG 3",
+    "alamat": "Gubbu Timur, Desa Ragung",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  },
+  {
+    "npsn": "20528804",
+    "nama": "UPTD SDN RAGUNG 4",
+    "alamat": "Dusun Taman, Desa Ragung",
+    "kecamatan": "Pangarengan",
+    "isLocked": false
+  }
+]
