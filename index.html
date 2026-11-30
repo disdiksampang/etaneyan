@@ -3889,6 +3889,180 @@ service cloud.firestore {
         }
 
         // =========================================================================
+        // 8C. KATALOG 108 AUTO-LOADER & FAST AUTOCOMPLETE ENGINE (./katalog108.json)
+        // =========================================================================
+        let katalog108Items = [];
+        let katalog108Status = 'loading'; // loading | ready | offline-cache | fallback
+
+        function mapKatalog108ToKib(id) {
+            const s = String(id || '').trim();
+            if (s.startsWith('1.3.1')) return 'KIB A';
+            if (s.startsWith('1.3.2')) return 'KIB B';
+            if (s.startsWith('1.3.3')) return 'KIB C';
+            if (s.startsWith('1.3.4')) return 'KIB D';
+            if (s.startsWith('1.3.5')) return 'KIB E';
+            if (s.startsWith('1.3.6')) return 'KIB F';
+            return '';
+        }
+
+        function normalizeKatalog108(rawArr) {
+            if (!Array.isArray(rawArr)) return [];
+            const detailOnly = [];
+            const allValid = [];
+            for (const row of rawArr) {
+                const id = String(row?.id || '').trim();
+                const nama = String(row?.nama || '').trim();
+                if (!id || !nama) continue;
+                const kib = mapKatalog108ToKib(id);
+                const segs = id.split('.').length;
+                const entry = {
+                    id,
+                    nama,
+                    jenis: String(row?.jenis || '').trim(),
+                    kib,
+                    isDetail: segs >= 7,
+                    searchKey: `${id} ${nama} ${kib}`.toLowerCase()
+                };
+                allValid.push(entry);
+                if (entry.isDetail) detailOnly.push(entry);
+            }
+            // Prioritaskan kode detail (7 segmen), jika file kustom tidak punya 7 segmen pakai semua
+            return detailOnly.length ? detailOnly : allValid;
+        }
+
+        async function loadKatalog108() {
+            // 1. Coba muat dari cache IndexedDB lebih dulu agar instan & siap offline
+            try {
+                const dbInst = await openIdb();
+                if (dbInst) {
+                    const cached = await new Promise((resolve) => {
+                        const tx = dbInst.transaction(IDB_STORE, 'readonly');
+                        const req = tx.objectStore(IDB_STORE).get('__katalog108_cache');
+                        req.onsuccess = () => resolve(req.result || null);
+                        req.onerror = () => resolve(null);
+                    });
+                    if (cached && Array.isArray(cached.items) && cached.items.length) {
+                        katalog108Items = cached.items;
+                        katalog108Status = 'offline-cache';
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Tarik otomatis ./katalog108.json dari repositori GitHub / server yang sama
+            try {
+                const res = await fetch('./katalog108.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const json = await res.json();
+                const normalized = normalizeKatalog108(json);
+                if (normalized.length) {
+                    katalog108Items = normalized;
+                    katalog108Status = 'ready';
+                    idbSet('__katalog108_cache', { updatedAt: Date.now(), items: normalized });
+                }
+            } catch (err) {
+                if (!katalog108Items.length) {
+                    katalog108Status = 'fallback';
+                }
+                console.warn('katalog108.json fetch skipped (fallback manual/cache):', err.message);
+            }
+        }
+
+        function attachKatalog108Picker(mode = 'kib') {
+            const fieldsBox = document.getElementById('crudModalFields');
+            if (!fieldsBox) return;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'sm:col-span-2 p-3.5 rounded-2xl bg-[#eaf1fb]/70 border border-blue-200/80 space-y-2';
+            const statusBadgeHtml = katalog108Items.length
+                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">${katalog108Items.length.toLocaleString('id-ID')} Kode Aktif</span>`
+                : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">Mode Manual (taruh katalog108.json di repo)</span>`;
+
+            wrap.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label class="text-xs font-extrabold text-[#154284] flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>Cari Referensi Permendagri 108 (katalog108.json)
+                    </label>
+                    ${statusBadgeHtml}
+                </div>
+                <div class="relative">
+                    <input id="katalog108SearchInput" type="text" autocomplete="off" placeholder="Ketik kode (mis. 1.3.2.05) atau nama barang (mis. Meja, Laptop, Tanah)..." class="w-full rounded-xl border border-blue-300 bg-white px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#154284]">
+                    <div id="katalog108Dropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-white rounded-xl border border-slate-200 shadow-elevated max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
+                </div>
+                <div class="text-[10px] text-slate-500">Pilih dari hasil pencarian untuk mengisi otomatis <strong>${mode === 'kib' ? 'Kategori KIB, Kode Barang, dan Nama Aset' : 'Kode Barang dan Nama Aset'}</strong>.</div>
+            `;
+            fieldsBox.prepend(wrap);
+            refreshIcons();
+
+            const inp = document.getElementById('katalog108SearchInput');
+            const drop = document.getElementById('katalog108Dropdown');
+            if (!inp || !drop) return;
+
+            const renderMatches = (query) => {
+                const q = query.trim().toLowerCase();
+                if (!q) { drop.classList.add('hidden'); return; }
+                if (!katalog108Items.length) {
+                    drop.innerHTML = `<div class="p-3 text-[11px] text-amber-700">File <code>katalog108.json</code> belum termuat. Anda tetap dapat mengetik kode &amp; nama barang secara manual di bawah.</div>`;
+                    drop.classList.remove('hidden');
+                    return;
+                }
+
+                const tokens = q.split(/\s+/).filter(Boolean);
+                const matches = [];
+                for (let i = 0; i < katalog108Items.length; i++) {
+                    const item = katalog108Items[i];
+                    if (tokens.every(tk => item.searchKey.includes(tk))) {
+                        matches.push(item);
+                        if (matches.length >= 30) break;
+                    }
+                }
+
+                if (!matches.length) {
+                    drop.innerHTML = `<div class="p-3 text-[11px] text-slate-400 text-center">Tidak ditemukan kode/nama barang yang cocok untuk "${esc(query)}".</div>`;
+                    drop.classList.remove('hidden');
+                    return;
+                }
+
+                drop.innerHTML = matches.map((m, idx) => `
+                    <button type="button" data-k108-idx="${idx}" class="w-full text-left px-3 py-2 hover:bg-[#eaf1fb] flex items-center justify-between gap-2 transition-colors">
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs text-slate-900 truncate">${esc(m.nama)}</div>
+                            <div class="font-mono text-[10px] text-[#154284]">${esc(m.id)}</div>
+                        </div>
+                        ${m.kib ? `<span class="shrink-0 px-2 py-0.5 rounded-md bg-blue-50 text-[#154284] font-bold text-[10px]">${esc(m.kib)}</span>` : `<span class="shrink-0 px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 font-semibold text-[10px]">Non-KIB</span>`}
+                    </button>
+                `).join('');
+                drop._matches = matches;
+                drop.classList.remove('hidden');
+            };
+
+            inp.addEventListener('input', () => renderMatches(inp.value));
+            drop.addEventListener('click', (ev) => {
+                const btn = ev.target.closest('[data-k108-idx]');
+                if (!btn || !drop._matches) return;
+                const picked = drop._matches[Number(btn.dataset.k108Idx)];
+                if (!picked) return;
+
+                const formEl = document.getElementById('crudModalForm');
+                if (mode === 'kib') {
+                    const catEl = formEl?.querySelector('[name="category"]');
+                    const codeEl = formEl?.querySelector('[name="code"]');
+                    const nameEl = formEl?.querySelector('[name="name"]');
+                    if (catEl && picked.kib) catEl.value = picked.kib;
+                    if (codeEl) codeEl.value = picked.id;
+                    if (nameEl) nameEl.value = picked.nama;
+                } else {
+                    const codeEl = formEl?.querySelector('[name="assetCode"]');
+                    const nameEl = formEl?.querySelector('[name="assetName"]');
+                    if (codeEl) codeEl.value = picked.id;
+                    if (nameEl) nameEl.value = picked.nama;
+                }
+                inp.value = `${picked.id} — ${picked.nama}`;
+                drop.classList.add('hidden');
+                showToast(`Kode ${picked.id} (${picked.nama}) diterapkan.`, 'success');
+            });
+        }
+
+        // =========================================================================
         // 9. SINGLE DYNAMIC CRUD MODAL ENGINE
         // =========================================================================
         function schoolSelectField(val = '') {
@@ -4016,6 +4190,7 @@ service cloud.firestore {
                     await saveRecord('kibAssets', id, { ...fd, year: Number(fd.year), value: Number(fd.value), verificationStatus: isAdmin() ? 'Terverifikasi' : 'Menunggu' }, id ? 'UBAH' : 'TAMBAH', 'Buku Induk KIB', `${id ? 'Ubah' : 'Tambah'} ${fd.category} "${fd.name}".`);
                     showToast('Data Buku Induk KIB tersimpan.', 'success');
                 });
+                attachKatalog108Picker('kib');
             } else if (action === 'modal-mutasi-kib') {
                 const it = state.kibAssets.find(x => x.id === id);
                 if (!it) return;
@@ -4059,6 +4234,7 @@ service cloud.firestore {
                     await saveRecord('disposals', null, { ...fd, bookValue: Number(fd.bookValue), status: 'Menunggu', date: new Date().toISOString().slice(0, 10) }, 'USULAN', 'Eliminasi Aset', `Pengajuan eliminasi "${fd.assetName}".`);
                     showToast('Pengajuan eliminasi dikirim.', 'success');
                 });
+                attachKatalog108Picker('eliminasi');
             } else if (action === 'modal-approve-eliminasi') {
                 const it = state.disposals.find(x => x.id === id);
                 if (!it) return;
@@ -4618,6 +4794,7 @@ service cloud.firestore {
             refreshIcons();
             initPwaSupport();
             checkLoginLockout();
+            loadKatalog108();
             await initFirebaseBackground();
             checkPublicQrRoute();
         });
