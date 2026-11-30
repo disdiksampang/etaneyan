@@ -101,7 +101,7 @@
         /* Print styles for Rekapitulasi Cetak, Label QR KIB & BAP TTD Digital */
         @media print {
             body { background: #ffffff !important; }
-            #loginScreen, #publicVerifyScreen, #sidebar, #sidebarOverlay, #topHeader, #rbacNoticeBar, .no-print, #toastContainer, #crudModal, #confirmModal, #lightboxModal, #globalSearchModal, #syncQueueModal, #notifModal, #qrScannerModal, #budgetSimModal { display: none !important; }
+            #loginScreen, #publicVerifyScreen, #sidebar, #sidebarOverlay, #topHeader, #rbacNoticeBar, .no-print, #toastContainer, #crudModal, #confirmModal, #lightboxModal, #globalSearchModal, #syncQueueModal, #notifModal, #qrScannerModal, #budgetSimModal, #devInfoModal { display: none !important; }
             #appShell, #mainWrapper, #mainContent { padding: 0 !important; margin: 0 !important; max-width: 100% !important; display: block !important; }
             #printableReportArea { box-shadow: none !important; border: none !important; padding: 0 !important; }
 
@@ -195,6 +195,24 @@
                         <div class="text-xl sm:text-2xl font-extrabold text-white">RBAC</div>
                         <div class="text-[11px] text-blue-200 font-medium mt-0.5">Isolasi NPSN</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Developer Credit Card -->
+            <div class="relative z-10 mt-6 mb-4 p-3.5 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 text-xs space-y-1.5 max-w-lg">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Pengembang Aplikasi</span>
+                    <button type="button" data-action="open-dev-info" class="text-[10px] font-bold text-white/90 hover:text-white underline">Detail Kontak</button>
+                </div>
+                <div class="font-bold text-white leading-snug">Yoyon Sugiyono, S.Pd., M.Pd., Gr.</div>
+                <div class="text-[11px] text-blue-100/90">Kepala UPTD SDN Margantoko 2</div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] text-sky-200">
+                    <a href="https://wa.me/6282331769605" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-white transition-colors">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>082331769605</span>
+                    </a>
+                    <a href="mailto:sugiyonoyoyon@gmail.com" class="inline-flex items-center gap-1 hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>sugiyonoyoyon@gmail.com</span>
+                    </a>
                 </div>
             </div>
 
@@ -384,8 +402,13 @@
 
             <!-- Subtle Footer -->
             <footer class="no-print px-6 py-3.5 border-t border-slate-200/70 bg-white/60 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
-                <span><strong class="text-slate-600">e-TANEYAN</strong> — Elektronik Tata Aset Negeri, Evaluasi Yang Akuntabel &amp; Nyata</span>
-                <span>&copy; 2026 Dinas Pendidikan Kabupaten Sampang</span>
+                <span><strong class="text-slate-600">e-TANEYAN</strong> — &copy; 2026 Dinas Pendidikan Kabupaten Sampang</span>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>Pengembang: <strong class="text-slate-600">Yoyon Sugiyono, S.Pd., M.Pd., Gr.</strong> (Kepala UPTD SDN Margantoko 2)</span>
+                    <button type="button" data-action="open-dev-info" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#eaf1fb] hover:bg-blue-100 text-[#154284] font-bold transition-colors">
+                        <i data-lucide="info" class="w-3 h-3"></i><span>Info &amp; Kontak</span>
+                    </button>
+                </div>
             </footer>
         </div>
     </div>
@@ -544,6 +567,48 @@
                     <button type="button" data-action="run-budget-sim" class="px-5 py-2.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold">Hitung Alokasi</button>
                 </div>
                 <div id="budgetSimResult" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL INFORMASI PENGEMBANG ==================== -->
+    <div id="devInfoModal" data-close-backdrop="devInfoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl shadow-elevated max-w-md w-full overflow-hidden border border-slate-200 animate-view">
+            <div class="px-5 py-4 bg-[#154284] text-white flex items-center justify-between">
+                <div class="font-bold text-sm flex items-center gap-2"><i data-lucide="code-2" class="w-4 h-4 text-sky-300"></i>Informasi Pengembang Aplikasi</div>
+                <button type="button" data-close-modal="devInfoModal" class="text-blue-200 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="p-6 space-y-4 text-xs text-slate-700">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-[#eaf1fb] text-[#154284] font-extrabold text-base flex items-center justify-center shrink-0 border border-blue-200">YS</div>
+                    <div>
+                        <div class="font-extrabold text-sm text-slate-900">Yoyon Sugiyono, S.Pd., M.Pd., Gr.</div>
+                        <div class="text-xs font-semibold text-[#154284] mt-0.5">Kepala UPTD SDN Margantoko 2</div>
+                        <div class="text-[11px] text-slate-500">Kec. Jrengik, Kabupaten Sampang</div>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-500">Aplikasi</span>
+                        <strong class="text-slate-800">e-TANEYAN v6.0 Enterprise</strong>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-500">No. WhatsApp</span>
+                        <a href="https://wa.me/6282331769605" target="_blank" rel="noopener" class="font-bold text-emerald-700 hover:underline">082331769605</a>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-slate-500">Email</span>
+                        <a href="mailto:sugiyonoyoyon@gmail.com" class="font-bold text-[#154284] hover:underline">sugiyonoyoyon@gmail.com</a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <a href="https://wa.me/6282331769605" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>WhatsApp</span>
+                    </a>
+                    <a href="mailto:sugiyonoyoyon@gmail.com" class="py-2.5 px-3 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                        <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Kirim Email</span>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -4811,6 +4876,8 @@ service cloud.firestore {
                     deferredPwaPrompt = null;
                     document.getElementById('pwaInstallBtn')?.classList.add('hidden');
                 }
+            } else if (act === 'open-dev-info') {
+                openModal('devInfoModal');
             } else if (act.startsWith('modal-')) {
                 openModalByAction(act, actBtn.dataset.id || null);
             }
@@ -4873,7 +4940,7 @@ service cloud.firestore {
                 if (inp) { inp.value = ''; inp.focus(); }
                 renderGlobalSearch('');
             } else if (e.key === 'Escape') {
-                ['globalSearchModal', 'notifModal', 'syncQueueModal'].forEach(closeModal);
+                ['globalSearchModal', 'notifModal', 'syncQueueModal', 'devInfoModal'].forEach(closeModal);
             }
         });
 
