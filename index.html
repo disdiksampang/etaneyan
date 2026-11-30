@@ -261,7 +261,7 @@
 
                     <!-- 4 Quick Demo Buttons (1-Click Fill & Login) -->
                     <div class="pt-5 border-t border-slate-100 space-y-2.5">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Akses Demo Cepat (1-Klik Isi &amp; Masuk)</div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Akses Demo Cepat (Mode Anonymous · 1-Klik Masuk)</div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <button type="button" data-action="demo-login" data-role="Admin Disdik" data-email="admin@disdik.sampangkab.go.id" data-pass="admin123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 transition-colors group">
                                 <div class="text-[11px] font-bold text-slate-800 group-hover:text-[#154284]">1. Admin Disdik</div>
@@ -554,7 +554,7 @@
     <!-- ==================== APPLICATION MODULE SCRIPT ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, signOut, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
@@ -771,7 +771,7 @@
         const SCHOOL_DATA_KEYS = ['lands', 'buildings', 'rooms', 'assessments', 'kibAssets', 'disposals', 'proposals', 'projects'];
         const ALL_BACKUP_KEYS = ['users', 'schools', 'regions', 'lands', 'buildings', 'rooms', 'assessments', 'galleries', 'kibAssets', 'disposals', 'proposals', 'projects', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
 
-        let db = null, auth = null, fbUser = null, useCloud = false;
+        let db = null, auth = null, fbUser = null, useCloud = false, activeFirebaseConfig = null, manifestUnsub = null, secondaryAuth = null;
         let localShardsMeta = {}; // { shardKey: { ver, chunks } }
         let remoteShardsMeta = {};
         let syncTimers = {};
@@ -1119,6 +1119,73 @@
             }
         });
 
+        function detachCloudSync() {
+            if (typeof manifestUnsub === 'function') {
+                try { manifestUnsub(); } catch (e) {}
+                manifestUnsub = null;
+            }
+        }
+
+        async function attachCloudSync() {
+            if (!db || !fbUser) return;
+            useCloud = true;
+            updateCloudBadge();
+
+            // 1. Cek manifest; jika belum ada di Firestore, seed terpecah per shard NPSN
+            try {
+                const mSnap = await getDoc(manifestDoc());
+                if (!mSnap.exists() || !mSnap.data().shards) {
+                    await pushAllShards();
+                } else {
+                    remoteShardsMeta = mSnap.data().shards || {};
+                    await syncAllowedShardsFromManifest();
+                }
+            } catch (err) {
+                console.warn('Initial manifest sync warning:', err.message);
+            }
+
+            // 2. Pasang HANYA 1 listener ringan pada dokumen manifest (hindari duplikasi)
+            detachCloudSync();
+            manifestUnsub = onSnapshot(manifestDoc(), async (snap) => {
+                if (!snap.exists()) return;
+                remoteShardsMeta = snap.data().shards || {};
+                await syncAllowedShardsFromManifest();
+            }, (err) => console.warn('Manifest listener fallback:', err.message));
+        }
+
+        // Buat akun Firebase Auth (Email/Password) via secondary app agar Admin tidak ter-logout
+        async function provisionFirebaseEmailUser(email, password) {
+            if (!activeFirebaseConfig || !isOnline) return { ok: false, skipped: true };
+            try {
+                if (!secondaryAuth) {
+                    const secApp = initializeApp(activeFirebaseConfig, 'etaneyan-provisioner');
+                    secondaryAuth = getAuth(secApp);
+                }
+                await createUserWithEmailAndPassword(secondaryAuth, email.trim(), password);
+                await signOut(secondaryAuth);
+                return { ok: true };
+            } catch (err) {
+                if (err?.code === 'auth/email-already-in-use') {
+                    return { ok: true, existed: true };
+                }
+                return { ok: false, code: err?.code || 'unknown', message: err?.message || String(err) };
+            }
+        }
+
+        function mapFirebaseAuthError(code) {
+            const m = {
+                'auth/invalid-credential': 'Email atau kata sandi salah (Firebase Auth).',
+                'auth/wrong-password': 'Kata sandi yang Anda masukkan salah.',
+                'auth/user-not-found': 'Akun email belum terdaftar di Firebase Authentication.',
+                'auth/invalid-email': 'Format alamat email tidak valid.',
+                'auth/user-disabled': 'Akun ini telah dinonaktifkan di Firebase Authentication.',
+                'auth/too-many-requests': 'Terlalu banyak percobaan login. Silakan tunggu beberapa saat.',
+                'auth/network-request-failed': 'Gagal terhubung ke server Firebase. Periksa koneksi internet.',
+                'auth/operation-not-allowed': 'Metode login belum diaktifkan di Firebase Console (Authentication → Sign-in method).'
+            };
+            return m[code] || `Autentikasi gagal (${code || 'unknown'}).`;
+        }
+
         async function initFirebaseBackground() {
             const loginBadge = document.getElementById('loginDbStatus');
 
@@ -1134,21 +1201,23 @@
                 }
             }
 
-            // Pulihkan sesi login dari localStorage
-            try {
-                const savedSess = JSON.parse(localStorage.getItem(`${CACHE_KEY_PREFIX}session`) || 'null');
-                if (savedSess && !state.sessionUser) {
-                    const matched = state.users.find(u => u.email.toLowerCase() === String(savedSess.email || '').toLowerCase() && u.role === savedSess.role);
-                    if (matched) enterApp(matched, false);
-                }
-            } catch (e) { /* ignore */ }
+            const firebaseConfig = {
+                apiKey: "AIzaSyC0_CTyiOCxFuoTUdGl64uQgsCHE1AlN3M",
+                authDomain: "etaneyan-b4eba.firebaseapp.com",
+                projectId: "etaneyan-b4eba",
+                storageBucket: "etaneyan-b4eba.firebasestorage.app",
+                messagingSenderId: "25818469329",
+                appId: "1:25818469329:web:bcc8e8edf8081323fe46f0"
+            };
 
-            let cfg = null;
+            let cfg = firebaseConfig;
             try {
                 if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                     cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
                 }
             } catch (e) { console.warn('Firebase config parse skipped:', e); }
+
+            activeFirebaseConfig = cfg;
 
             if (!cfg || !cfg.apiKey) {
                 if (loginBadge) loginBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Mode Lokal + IndexedDB`;
@@ -1163,28 +1232,55 @@
 
                 const token = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
                 if (token) await signInWithCustomToken(auth, token);
-                else await signInAnonymously(auth);
 
-                fbUser = auth.currentUser;
-                if (!fbUser) return;
-                useCloud = true;
-
-                if (loginBadge) loginBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sharding NPSN + LZ Aktif`;
+                if (loginBadge) loginBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Firebase Auth Siap (Email/Password)`;
                 updateCloudBadge();
 
-                // 2. Cek manifest; jika belum ada, seed terpecah per shard NPSN
-                const mSnap = await getDoc(manifestDoc());
-                if (!mSnap.exists() || !mSnap.data().shards) {
-                    await pushAllShards();
-                }
+                // Pantau sesi Firebase Auth (TIDAK otomatis anonymous sebelum pengguna klik Demo)
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        fbUser = user;
+                        useCloud = true;
+                        if (loginBadge) {
+                            loginBadge.innerHTML = user.isAnonymous
+                                ? `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Mode Demo (Anonymous)`
+                                : `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Firebase Email Auth Aktif`;
+                        }
+                        await attachCloudSync();
 
-                // 3. Pasang HANYA 1 listener ringan pada dokumen manifest
-                onSnapshot(manifestDoc(), async (snap) => {
-                    if (!snap.exists()) return;
-                    remoteShardsMeta = snap.data().shards || {};
-                    await syncAllowedShardsFromManifest();
-                }, (err) => console.warn('Manifest listener fallback:', err.message));
+                        // Pulihkan sesi UI secara otomatis jika refresh browser
+                        if (!state.sessionUser) {
+                            let matched = null;
+                            if (!user.isAnonymous && user.email) {
+                                matched = state.users.find(u => String(u.email || '').toLowerCase() === user.email.toLowerCase() && u.status !== 'Nonaktif');
+                            } else {
+                                try {
+                                    const savedSess = JSON.parse(localStorage.getItem(`${CACHE_KEY_PREFIX}session`) || 'null');
+                                    if (savedSess) {
+                                        matched = state.users.find(u => String(u.email || '').toLowerCase() === String(savedSess.email || '').toLowerCase() && u.role === savedSess.role);
+                                    }
+                                } catch (e) {}
+                            }
+                            if (matched) enterApp(matched, false);
+                        }
+                    } else {
+                        fbUser = null;
+                        useCloud = false;
+                        detachCloudSync();
+                        updateCloudBadge();
 
+                        // Jika benar-benar offline, tetap izinkan pemulihan sesi dari cache lokal
+                        if (!isOnline && !state.sessionUser) {
+                            try {
+                                const savedSess = JSON.parse(localStorage.getItem(`${CACHE_KEY_PREFIX}session`) || 'null');
+                                if (savedSess) {
+                                    const matched = state.users.find(u => String(u.email || '').toLowerCase() === String(savedSess.email || '').toLowerCase() && u.role === savedSess.role);
+                                    if (matched) enterApp(matched, false);
+                                }
+                            } catch (e) {}
+                        }
+                    }
+                });
             } catch (err) {
                 console.warn('Firebase connection failed, running resilient memory layer:', err.message);
                 useCloud = false;
@@ -1479,34 +1575,116 @@
             return false;
         }
 
-        async function performLogin(role, email, password) {
+        async function performLogin(role, email, password, isDemo = false) {
             const errBox = document.getElementById('loginErrorBox');
             const errTxt = document.getElementById('loginErrorText');
             errBox.classList.add('hidden');
 
-            if (checkLoginLockout()) return;
+            if (!isDemo && checkLoginLockout()) return;
 
-            const inputHash = await sha256(password);
-            const found = state.users.find(u =>
-                String(u.email || '').toLowerCase() === email.trim().toLowerCase() &&
-                (u.passwordHash ? u.passwordHash === inputHash : u.password === password) &&
-                u.role === role
-            );
+            const cleanEmail = email.trim();
+            let found = null;
 
-            if (!found) {
-                const fails = Number(localStorage.getItem(`${CACHE_KEY_PREFIX}fails`) || 0) + 1;
-                localStorage.setItem(`${CACHE_KEY_PREFIX}fails`, String(fails));
-                if (fails >= 5) {
-                    localStorage.setItem(`${CACHE_KEY_PREFIX}lockout`, String(Date.now() + 30000));
-                    checkLoginLockout();
-                } else {
-                    errTxt.textContent = `Kombinasi Role, Email, dan Kata Sandi tidak cocok (${fails}/5 percobaan).`;
-                    errBox.classList.remove('hidden');
+            if (isDemo) {
+                // === AKSES DEMO CEPAT: MENGGUNAKAN ANONYMOUS SIGN-IN ===
+                if (auth && isOnline) {
+                    try {
+                        if (auth.currentUser && !auth.currentUser.isAnonymous) {
+                            await signOut(auth);
+                        }
+                        if (!auth.currentUser) {
+                            await signInAnonymously(auth);
+                        }
+                        fbUser = auth.currentUser;
+                        await attachCloudSync();
+                    } catch (err) {
+                        console.warn('Demo anonymous sign-in fallback to local:', err?.code || err?.message);
+                        if (err?.code === 'auth/operation-not-allowed') {
+                            showToast('Anonymous Sign-in belum aktif di Firebase Console. Mode Demo berjalan lokal.', 'info');
+                        }
+                    }
                 }
-                return;
+                const inputHash = await sha256(password);
+                found = state.users.find(u =>
+                    String(u.email || '').toLowerCase() === cleanEmail.toLowerCase() &&
+                    (u.passwordHash ? u.passwordHash === inputHash : u.password === password) &&
+                    u.role === role
+                );
+                if (!found) {
+                    errTxt.textContent = 'Akun demo tidak ditemukan.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+            } else {
+                // === LOGIN UTAMA: WAJIB FIREBASE EMAIL & PASSWORD ===
+                if (auth && isOnline) {
+                    try {
+                        const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
+                        fbUser = cred.user;
+                        await attachCloudSync();
+
+                        // Cocokkan profil RBAC di shard auth (berdasarkan email Firebase Auth)
+                        const profile = state.users.find(u => String(u.email || '').toLowerCase() === cleanEmail.toLowerCase());
+                        if (profile) {
+                            if (profile.status === 'Nonaktif') {
+                                await signOut(auth);
+                                errTxt.textContent = 'Akun Anda sedang dinonaktifkan oleh Admin Disdik.';
+                                errBox.classList.remove('hidden');
+                                return;
+                            }
+                            if (profile.role !== role) {
+                                await signOut(auth);
+                                errTxt.textContent = `Akun ini terdaftar sebagai "${profile.role}". Silakan pilih Role yang sesuai.`;
+                                errBox.classList.remove('hidden');
+                                return;
+                            }
+                            found = profile;
+                        } else {
+                            // Jika akun dibuat langsung dari Firebase Console dan belum ada profil di shard auth
+                            const autoProfile = {
+                                id: 'usr-' + cred.user.uid.slice(0, 10),
+                                name: cred.user.displayName || cleanEmail.split('@')[0],
+                                email: cred.user.email || cleanEmail,
+                                passwordHash: await sha256(password),
+                                role,
+                                schoolId: role === 'Operator Sekolah' ? (state.schools[0]?.id || '') : '',
+                                status: 'Aktif'
+                            };
+                            state.users.unshift(autoProfile);
+                            scheduleShardSync('auth');
+                            found = autoProfile;
+                        }
+                    } catch (err) {
+                        const fails = Number(localStorage.getItem(`${CACHE_KEY_PREFIX}fails`) || 0) + 1;
+                        localStorage.setItem(`${CACHE_KEY_PREFIX}fails`, String(fails));
+                        if (fails >= 5) {
+                            localStorage.setItem(`${CACHE_KEY_PREFIX}lockout`, String(Date.now() + 30000));
+                            checkLoginLockout();
+                        } else {
+                            errTxt.textContent = `${mapFirebaseAuthError(err?.code)} (${fails}/5 percobaan)`;
+                            errBox.classList.remove('hidden');
+                        }
+                        return;
+                    }
+                } else {
+                    // Fallback Offline (jika perangkat tidak ada sinyal sama sekali)
+                    const inputHash = await sha256(password);
+                    found = state.users.find(u =>
+                        String(u.email || '').toLowerCase() === cleanEmail.toLowerCase() &&
+                        (u.passwordHash ? u.passwordHash === inputHash : u.password === password) &&
+                        u.role === role
+                    );
+                    if (!found) {
+                        errTxt.textContent = 'Mode Offline: Email, Role, atau Kata Sandi tidak cocok dengan cache lokal.';
+                        errBox.classList.remove('hidden');
+                        return;
+                    }
+                }
             }
+
             localStorage.removeItem(`${CACHE_KEY_PREFIX}fails`);
             localStorage.removeItem(`${CACHE_KEY_PREFIX}lockout`);
+
             if (found.status === 'Nonaktif') {
                 errTxt.textContent = 'Akun Anda sedang dinonaktifkan oleh Admin Disdik.';
                 errBox.classList.remove('hidden');
@@ -1514,10 +1692,15 @@
             }
 
             try {
-                localStorage.setItem(`${CACHE_KEY_PREFIX}session`, JSON.stringify({ email: found.email, role: found.role, at: new Date().toISOString() }));
+                localStorage.setItem(`${CACHE_KEY_PREFIX}session`, JSON.stringify({
+                    email: found.email,
+                    role: found.role,
+                    isDemo,
+                    at: new Date().toISOString()
+                }));
             } catch (e) { /* ignore */ }
 
-            await logAudit('LOGIN', 'Autentikasi', `Pengguna ${found.name} (${found.role}) masuk ke portal e-TANEYAN.`, found);
+            await logAudit('LOGIN', 'Autentikasi', `Pengguna ${found.name} (${found.role}) masuk via ${isDemo ? 'Akses Demo (Anonymous)' : 'Firebase Email/Password'}.`, found);
             enterApp(found, true);
         }
 
@@ -2789,7 +2972,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Aturan khusus arsitektur Sharding e-TANEYAN (${appId})
     match /artifacts/${appId}/public/data/bundles/{docId} {
-      // Wajib terautentikasi (Anonymous / Email-Password Firebase Auth)
+      // Wajib terautentikasi (Email/Password untuk akun resmi, Anonymous khusus Akses Demo)
+      // Tips Produksi: tambahkan && request.auth.token.firebase.sign_in_provider == 'password' jika ingin menutup Mode Demo
       allow read: if request.auth != null;
       // Validasi ukuran dokumen & struktur dasar saat write
       allow create, update: if request.auth != null
@@ -2822,7 +3006,7 @@ service cloud.firestore {
                             <div><label class="block font-bold text-slate-700 mb-1">Peran (Role)</label><input value="${esc(u.role)}" disabled class="w-full rounded-xl bg-slate-100 border border-slate-200 px-3 py-2 text-slate-500"></div>
                             <div><label class="block font-bold text-slate-700 mb-1">Nama Lengkap</label><input name="name" value="${esc(u.name)}" required class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
                             <div><label class="block font-bold text-slate-700 mb-1">Alamat Email</label><input name="email" type="email" value="${esc(u.email)}" required class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
-                            <div><label class="block font-bold text-slate-700 mb-1">Kata Sandi Baru (Kosongkan jika tidak diubah)</label><input name="password" type="password" placeholder="Minimal 4 karakter" class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
+                            <div><label class="block font-bold text-slate-700 mb-1">Kata Sandi Baru (Kosongkan jika tidak diubah)</label><input name="password" type="password" placeholder="Minimal 6 karakter" class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
                             <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold">Simpan Perubahan Akun</button>
                         </form>
                     </div>
@@ -3968,10 +4152,10 @@ service cloud.firestore {
                 initSchoolMapPicker(it.lat || -7.187, it.lng || 113.239);
             } else if (action === 'modal-user') {
                 const it = id ? state.users.find(x => x.id === id) : {};
-                openCrudModal(id ? 'Edit Akun Pengguna' : 'Buat Akun Pengguna Baru', [
+                openCrudModal(id ? 'Edit Akun Pengguna' : 'Buat Akun Pengguna Baru (Firebase Email Auth)', [
                     { name: 'name', label: 'Nama Lengkap', value: it.name || '', req: true },
                     { name: 'email', label: 'Email Login', type: 'email', value: it.email || '', req: true },
-                    { name: 'password', label: id ? 'Kata Sandi Baru (Kosongkan jika tetap)' : 'Kata Sandi (Terenkripsi SHA-256)', type: 'password', value: '', req: !id },
+                    { name: 'password', label: id ? 'Kata Sandi Baru (Min. 6 karakter, kosongkan jika tetap)' : 'Kata Sandi Firebase Auth (Min. 6 karakter)', type: 'password', value: '', req: !id },
                     { name: 'role', label: 'Role Akses', type: 'select', options: ['Admin Disdik', 'Verifikator', 'Operator Sekolah'], value: it.role || 'Operator Sekolah' },
                     { name: 'schoolId', label: 'Sekolah (Khusus Operator)', type: 'select', options: [{ value: '', label: '-- Lintas Kabupaten --' }, ...state.schools.map(s => ({ value: s.id, label: `${s.name} (${s.npsn})` }))], value: it.schoolId || '' },
                     { name: 'status', label: 'Status', type: 'select', options: ['Aktif', 'Nonaktif'], value: it.status || 'Aktif' }
@@ -3979,13 +4163,20 @@ service cloud.firestore {
                     if (fd.role === 'Operator Sekolah' && !fd.schoolId) return showToast('Operator Sekolah wajib memilih sekolah terikat.', 'error');
                     const { password, ...rest } = fd;
                     if (password) {
-                        if (password.length < 4) return showToast('Kata sandi minimal 4 karakter.', 'error');
+                        if (password.length < 6) return showToast('Kata sandi Firebase Auth minimal 6 karakter.', 'error');
                         rest.passwordHash = await sha256(password);
                     } else if (it.passwordHash) {
                         rest.passwordHash = it.passwordHash;
                     }
+                    let fbNote = '';
+                    if (!id && password) {
+                        const prov = await provisionFirebaseEmailUser(rest.email, password);
+                        if (prov.ok && !prov.existed) fbNote = ' + terdaftar di Firebase Auth';
+                        else if (prov.existed) fbNote = ' (email sudah ada di Firebase Auth)';
+                        else if (!prov.skipped) showToast('Profil tersimpan, namun gagal daftar ke Firebase Auth: ' + mapFirebaseAuthError(prov.code), 'error');
+                    }
                     await saveRecord('users', id, rest, id ? 'UBAH' : 'TAMBAH', 'Otoritas Pengguna', `${id ? 'Ubah' : 'Buat'} akun ${rest.email} (${rest.role}).`);
-                    showToast('Akun tersimpan aman (SHA-256) & siap dipakai login.', 'success');
+                    showToast(`Akun tersimpan${fbNote} & siap dipakai login.`, 'success');
                 });
             }
         }
@@ -4032,7 +4223,7 @@ service cloud.firestore {
                 document.getElementById('loginRole').value = actBtn.dataset.role;
                 document.getElementById('loginEmail').value = actBtn.dataset.email;
                 document.getElementById('loginPassword').value = actBtn.dataset.pass;
-                await performLogin(actBtn.dataset.role, actBtn.dataset.email, actBtn.dataset.pass);
+                await performLogin(actBtn.dataset.role, actBtn.dataset.email, actBtn.dataset.pass, true);
             } else if (act === 'open-sidebar') {
                 document.getElementById('sidebar').classList.remove('-translate-x-full');
                 document.getElementById('sidebarOverlay').classList.remove('hidden');
@@ -4043,6 +4234,10 @@ service cloud.firestore {
                 openConfirm('Keluar dari e-TANEYAN?', 'Sesi Anda akan diakhiri dan kembali ke halaman Login.', async () => {
                     if (state.sessionUser) await logAudit('LOGOUT', 'Autentikasi', `Pengguna ${state.sessionUser.name} keluar.`);
                     await flushPendingSyncs();
+                    detachCloudSync();
+                    if (auth) { try { await signOut(auth); } catch (err) { /* ignore */ } }
+                    fbUser = null;
+                    useCloud = false;
                     try { localStorage.removeItem(`${CACHE_KEY_PREFIX}session`); } catch (err) { /* ignore */ }
                     state.sessionUser = null;
                     document.getElementById('appShell').classList.add('hidden');
@@ -4268,7 +4463,7 @@ service cloud.firestore {
                 const role = document.getElementById('loginRole').value;
                 const email = document.getElementById('loginEmail').value;
                 const pass = document.getElementById('loginPassword').value;
-                await performLogin(role, email, pass);
+                await performLogin(role, email, pass, false);
             } else if (type === 'crud') {
                 try {
                     if (activeCrudHandler) await activeCrudHandler(form);
@@ -4287,7 +4482,17 @@ service cloud.firestore {
                 const fd = Object.fromEntries(new FormData(form).entries());
                 const upd = { name: fd.name.trim(), email: fd.email.trim() };
                 if (fd.password) {
-                    if (fd.password.length < 4) return showToast('Kata sandi minimal 4 karakter.', 'error');
+                    if (fd.password.length < 6) return showToast('Kata sandi minimal 6 karakter (standar Firebase Auth).', 'error');
+                    if (fbUser && !fbUser.isAnonymous && isOnline) {
+                        try {
+                            await updatePassword(fbUser, fd.password);
+                        } catch (err) {
+                            const msg = err?.code === 'auth/requires-recent-login'
+                                ? 'Demi keamanan Firebase, silakan Keluar lalu Masuk ulang sebelum mengubah kata sandi.'
+                                : mapFirebaseAuthError(err?.code);
+                            return showToast(msg, 'error');
+                        }
+                    }
                     upd.passwordHash = await sha256(fd.password);
                 }
                 await saveRecord('users', state.sessionUser.id, upd, 'UBAH', 'Akun & Keamanan', `Memperbarui profil${fd.password ? ' & sandi' : ''} akun pribadi.`);
