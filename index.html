@@ -1758,11 +1758,19 @@
                     }
                 }
                 const inputHash = await sha256(password);
-                found = state.users.find(u =>
+                const matchUser = (arr) => arr.find(u =>
                     String(u.email || '').toLowerCase() === cleanEmail.toLowerCase() &&
                     (u.passwordHash ? u.passwordHash === inputHash : u.password === password) &&
                     u.role === role
                 );
+                found = matchUser(state.users);
+                if (!found) {
+                    const seedMatch = matchUser(SEED.users);
+                    if (seedMatch) {
+                        found = clone(seedMatch);
+                        if (!state.users.some(u => u.id === found.id)) state.users.push(found);
+                    }
+                }
                 if (!found) {
                     errTxt.textContent = 'Akun demo tidak ditemukan.';
                     errBox.classList.remove('hidden');
@@ -1809,6 +1817,16 @@
                             found = autoProfile;
                         }
                     } catch (err) {
+                        // Jika kredensial yang diketik adalah akun Demo bawaan (belum terdaftar di Firebase Email/Password), otomatis alihkan ke Mode Demo
+                        const inputHash = await sha256(password);
+                        const seedDemo = SEED.users.find(u =>
+                            String(u.email || '').toLowerCase() === cleanEmail.toLowerCase() &&
+                            u.passwordHash === inputHash &&
+                            u.role === role
+                        );
+                        if (seedDemo) {
+                            return await performLogin(role, cleanEmail, password, true);
+                        }
                         const fails = Number(localStorage.getItem(`${CACHE_KEY_PREFIX}fails`) || 0) + 1;
                         localStorage.setItem(`${CACHE_KEY_PREFIX}fails`, String(fails));
                         if (fails >= 5) {
