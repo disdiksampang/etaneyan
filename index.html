@@ -251,7 +251,8 @@
                                 <i data-lucide="shield-check" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                                 <select id="loginRole" required class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#154284]">
                                     <option value="Admin Disdik">Admin Disdik</option>
-                                    <option value="Verifikator">Verifikator</option>
+                                    <option value="Verifikator">Verifikator Utama (Kabupaten)</option>
+                                    <option value="Verifikator Kecamatan">Verifikator Kecamatan (PIC Kecamatan)</option>
                                     <option value="Operator Sekolah">Operator Sekolah</option>
                                 </select>
                             </div>
@@ -297,16 +298,20 @@
                                 <div class="text-[10px] text-slate-500 truncate">admin@disdik.sampangkab.go.id</div>
                             </button>
                             <button type="button" data-action="demo-login" data-role="Verifikator" data-email="verifikator@disdik.sampangkab.go.id" data-pass="verif123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition-colors group">
-                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-emerald-800">2. Verifikator</div>
-                                <div class="text-[10px] text-slate-500 truncate">verifikator@disdik.sampangkab.go.id</div>
+                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-emerald-800">2. Verifikator Utama</div>
+                                <div class="text-[10px] text-slate-500 truncate">Lintas Kabupaten · Tahap 2</div>
+                            </button>
+                            <button type="button" data-action="demo-login" data-role="Verifikator Kecamatan" data-email="verif.jrengik@disdik.sampangkab.go.id" data-pass="verif123" class="sm:col-span-2 text-left p-2.5 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200/80 hover:border-sky-400 transition-colors group">
+                                <div class="text-[11px] font-bold text-sky-900 group-hover:text-[#154284]">3. Verifikator Kecamatan Jrengik (PIC Kecamatan)</div>
+                                <div class="text-[10px] text-sky-700/80 truncate">verif.jrengik@disdik.sampangkab.go.id · Isolasi Kec. Jrengik · Tahap 1</div>
                             </button>
                             <button type="button" data-action="demo-login" data-role="Operator Sekolah" data-email="op.margantoko2@sdn.sampang.id" data-pass="op123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition-colors group">
-                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800">3. Op. SDN Margantoko 2</div>
-                                <div class="text-[10px] text-slate-500 truncate">NPSN 20528347 · Isolasi Data</div>
+                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800">4. Op. SDN Margantoko 2</div>
+                                <div class="text-[10px] text-slate-500 truncate">NPSN 20528347 · Kec. Jrengik</div>
                             </button>
                             <button type="button" data-action="demo-login" data-role="Operator Sekolah" data-email="op.smpn1@smp.sampang.id" data-pass="op123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition-colors group">
-                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800">4. Op. SMPN 1 Sampang</div>
-                                <div class="text-[10px] text-slate-500 truncate">NPSN 20528650 · Isolasi Data</div>
+                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800">5. Op. SMPN 1 Sampang</div>
+                                <div class="text-[10px] text-slate-500 truncate">NPSN 20528650 · Kec. Sampang</div>
                             </button>
                         </div>
                     </div>
@@ -639,7 +644,8 @@
         const SEED = {
             users: [
                 { id: 'usr-admin', name: 'Drs. Ahmad Syafi’i, M.Pd.', email: 'admin@disdik.sampangkab.go.id', passwordHash: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', role: 'Admin Disdik', schoolId: '', status: 'Aktif' },
-                { id: 'usr-verif', name: 'Ir. H. Subairi, M.T.', email: 'verifikator@disdik.sampangkab.go.id', passwordHash: '05164caf75b0b33fc1f4a3186fc85778d3b9eafa1892314c4853c8db652edffa', role: 'Verifikator', schoolId: '', status: 'Aktif' },
+                { id: 'usr-verif', name: 'Ir. H. Subairi, M.T.', email: 'verifikator@disdik.sampangkab.go.id', passwordHash: '05164caf75b0b33fc1f4a3186fc85778d3b9eafa1892314c4853c8db652edffa', role: 'Verifikator', schoolId: '', kecamatan: '', status: 'Aktif' },
+                { id: 'usr-verif-kec', name: 'H. Moh. Holili, S.Pd., M.M.', email: 'verif.jrengik@disdik.sampangkab.go.id', passwordHash: '05164caf75b0b33fc1f4a3186fc85778d3b9eafa1892314c4853c8db652edffa', role: 'Verifikator Kecamatan', schoolId: '', kecamatan: 'Jrengik', status: 'Aktif' },
                 { id: 'usr-op1', name: 'Moh. Zainal Arifin, S.Pd.', email: 'op.margantoko2@sdn.sampang.id', passwordHash: '6a3ef924cb19135103c1e5697a04a926209911a8cd45734773fac25454e691a0', role: 'Operator Sekolah', schoolId: 'sch-20528347', status: 'Aktif' },
                 { id: 'usr-op2', name: 'Siti Nurhaliza, S.Kom.', email: 'op.smpn1@smp.sampang.id', passwordHash: '6a3ef924cb19135103c1e5697a04a926209911a8cd45734773fac25454e691a0', role: 'Operator Sekolah', schoolId: 'sch-20528650', status: 'Aktif' }
             ],
@@ -653,20 +659,20 @@
                 { id: 'sch-20528638', npsn: '20528638', name: 'UPTD SDN Torjun 1', jenjang: 'SD', kecamatan: 'Torjun', principal: 'H. Moh. Rasid, S.Pd.', students: 240, lat: -7.1760, lng: 113.2140, address: 'Jl. Raya Torjun No. 4, Kec. Torjun' }
             ],
             regions: [
-                { id: 'reg-1', kode: '35.27.01', kecamatan: 'Sreseh', desaCount: 12, koordinator: 'Korwilbidik Kec. Sreseh', wilayah: 'Sreseh, Noreh, Labuhan, Plasah, Taman' },
-                { id: 'reg-2', kode: '35.27.02', kecamatan: 'Torjun', desaCount: 12, koordinator: 'Korwilbidik Kec. Torjun', wilayah: 'Torjun, Pangongsean, Patarongan, Dulang' },
-                { id: 'reg-3', kode: '35.27.03', kecamatan: 'Sampang', desaCount: 18, koordinator: 'Korwilbidik Kec. Sampang', wilayah: 'Rongtengah, Dalpenang, Gunung Sekar, Karang Dalem' },
-                { id: 'reg-4', kode: '35.27.04', kecamatan: 'Camplong', desaCount: 14, koordinator: 'Korwilbidik Kec. Camplong', wilayah: 'Taddan, Tambaan, Dharma Camplong, Prajjan' },
-                { id: 'reg-5', kode: '35.27.05', kecamatan: 'Omben', desaCount: 20, koordinator: 'Korwilbidik Kec. Omben', wilayah: 'Omben, Rapa Laok, Tambak, Sogiyan' },
-                { id: 'reg-6', kode: '35.27.06', kecamatan: 'Kedungdung', desaCount: 18, koordinator: 'Korwilbidik Kec. Kedungdung', wilayah: 'Kedungdung, Moktesareh, Banjar, Nyeloh' },
-                { id: 'reg-7', kode: '35.27.07', kecamatan: 'Jrengik', desaCount: 14, koordinator: 'Korwilbidik Kec. Jrengik', wilayah: 'Margantoko, Jrengik, Kotah, Kalangan Prao' },
-                { id: 'reg-8', kode: '35.27.08', kecamatan: 'Tambelangan', desaCount: 10, koordinator: 'Korwilbidik Kec. Tambelangan', wilayah: 'Tambelangan, Birem, Batorasang, Samaran' },
-                { id: 'reg-9', kode: '35.27.09', kecamatan: 'Banyuates', desaCount: 20, koordinator: 'Korwilbidik Kec. Banyuates', wilayah: 'Banyuates, Masaran, Trapang, Montor' },
-                { id: 'reg-10', kode: '35.27.10', kecamatan: 'Robatal', desaCount: 9, koordinator: 'Korwilbidik Kec. Robatal', wilayah: 'Robatal, Jelgung, Gunung Rancak, Pandiyangan' },
-                { id: 'reg-11', kode: '35.27.11', kecamatan: 'Sokobanah', desaCount: 12, koordinator: 'Korwilbidik Kec. Sokobanah', wilayah: 'Sokobanah Daya, Tamberu, Bira Tengah, Tobai' },
-                { id: 'reg-12', kode: '35.27.12', kecamatan: 'Ketapang', desaCount: 14, koordinator: 'Korwilbidik Kec. Ketapang', wilayah: 'Ketapang Barat, Ketapang Timur, Bunten Barat' },
-                { id: 'reg-13', kode: '35.27.13', kecamatan: 'Pangarengan', desaCount: 6, koordinator: 'Korwilbidik Kec. Pangarengan', wilayah: 'Pangarengan, Gulbung, Pacanggaan, Ragung' },
-                { id: 'reg-14', kode: '35.27.14', kecamatan: 'Karangpenang', desaCount: 7, koordinator: 'Korwilbidik Kec. Karangpenang', wilayah: 'Karangpenang Oloh, Bluuran, Bulmatet, Tlambah' }
+                { id: 'reg-1', kode: '35.27.01', kecamatan: 'Sreseh', desaCount: 12, koordinator: 'PIC Kec. Sreseh', wilayah: 'Sreseh, Noreh, Labuhan, Plasah, Taman' },
+                { id: 'reg-2', kode: '35.27.02', kecamatan: 'Torjun', desaCount: 12, koordinator: 'PIC Kec. Torjun', wilayah: 'Torjun, Pangongsean, Patarongan, Dulang' },
+                { id: 'reg-3', kode: '35.27.03', kecamatan: 'Sampang', desaCount: 18, koordinator: 'PIC Kec. Sampang', wilayah: 'Rongtengah, Dalpenang, Gunung Sekar, Karang Dalem' },
+                { id: 'reg-4', kode: '35.27.04', kecamatan: 'Camplong', desaCount: 14, koordinator: 'PIC Kec. Camplong', wilayah: 'Taddan, Tambaan, Dharma Camplong, Prajjan' },
+                { id: 'reg-5', kode: '35.27.05', kecamatan: 'Omben', desaCount: 20, koordinator: 'PIC Kec. Omben', wilayah: 'Omben, Rapa Laok, Tambak, Sogiyan' },
+                { id: 'reg-6', kode: '35.27.06', kecamatan: 'Kedungdung', desaCount: 18, koordinator: 'PIC Kec. Kedungdung', wilayah: 'Kedungdung, Moktesareh, Banjar, Nyeloh' },
+                { id: 'reg-7', kode: '35.27.07', kecamatan: 'Jrengik', desaCount: 14, koordinator: 'PIC Kec. Jrengik', wilayah: 'Margantoko, Jrengik, Kotah, Kalangan Prao' },
+                { id: 'reg-8', kode: '35.27.08', kecamatan: 'Tambelangan', desaCount: 10, koordinator: 'PIC Kec. Tambelangan', wilayah: 'Tambelangan, Birem, Batorasang, Samaran' },
+                { id: 'reg-9', kode: '35.27.09', kecamatan: 'Banyuates', desaCount: 20, koordinator: 'PIC Kec. Banyuates', wilayah: 'Banyuates, Masaran, Trapang, Montor' },
+                { id: 'reg-10', kode: '35.27.10', kecamatan: 'Robatal', desaCount: 9, koordinator: 'PIC Kec. Robatal', wilayah: 'Robatal, Jelgung, Gunung Rancak, Pandiyangan' },
+                { id: 'reg-11', kode: '35.27.11', kecamatan: 'Sokobanah', desaCount: 12, koordinator: 'PIC Kec. Sokobanah', wilayah: 'Sokobanah Daya, Tamberu, Bira Tengah, Tobai' },
+                { id: 'reg-12', kode: '35.27.12', kecamatan: 'Ketapang', desaCount: 14, koordinator: 'PIC Kec. Ketapang', wilayah: 'Ketapang Barat, Ketapang Timur, Bunten Barat' },
+                { id: 'reg-13', kode: '35.27.13', kecamatan: 'Pangarengan', desaCount: 6, koordinator: 'PIC Kec. Pangarengan', wilayah: 'Pangarengan, Gulbung, Pacanggaan, Ragung' },
+                { id: 'reg-14', kode: '35.27.14', kecamatan: 'Karangpenang', desaCount: 7, koordinator: 'PIC Kec. Karangpenang', wilayah: 'Karangpenang Oloh, Bluuran, Bulmatet, Tlambah' }
             ],
             lands: [
                 { id: 'lnd-1', schoolId: 'sch-20528347', name: 'Lahan Utama SDN Margantoko 2', area: 2150, certNo: 'SHP-35270601-0014', ownership: 'Hak Pakai Pemkab', value: 645000000 },
@@ -746,14 +752,14 @@
         // =========================================================================
         const MENU_GROUPS = [
             {
-                id: 'g1', label: 'UTAMA', roles: ['Admin Disdik', 'Verifikator', 'Operator Sekolah'],
+                id: 'g1', label: 'UTAMA', roles: ['Admin Disdik', 'Verifikator', 'Verifikator Kecamatan', 'Operator Sekolah'],
                 items: [
                     { id: 'beranda', label: 'Beranda Analitik', icon: 'layout-grid', subtitle: 'Ringkasan eksekutif kondisi sarana prasarana & nilai aset' },
                     { id: 'peta', label: 'Peta Sebaran GIS', icon: 'compass', subtitle: 'Pemetaan geospasial satuan pendidikan Kabupaten Sampang' }
                 ]
             },
             {
-                id: 'g2', label: 'DATA SARPRAS', roles: ['Admin Disdik', 'Verifikator', 'Operator Sekolah'],
+                id: 'g2', label: 'DATA SARPRAS', roles: ['Admin Disdik', 'Verifikator', 'Verifikator Kecamatan', 'Operator Sekolah'],
                 items: [
                     { id: 'ikhtisar', label: 'Ikhtisar Fasilitas', icon: 'clipboard-list', subtitle: 'Ringkasan lahan, gedung, ruang, KIB, dan skor kelayakan per sekolah' },
                     { id: 'lahan', label: 'Bidang & Lahan', icon: 'land-plot', subtitle: 'Pendataan luas tanah, nomor sertifikat, status hak, dan nilai aset' },
@@ -764,7 +770,7 @@
                 ]
             },
             {
-                id: 'g3', label: 'INVENTARIS & USULAN', roles: ['Admin Disdik', 'Verifikator', 'Operator Sekolah'],
+                id: 'g3', label: 'INVENTARIS & USULAN', roles: ['Admin Disdik', 'Verifikator', 'Verifikator Kecamatan', 'Operator Sekolah'],
                 items: [
                     { id: 'kib', label: 'Buku Induk KIB', icon: 'archive', subtitle: 'Kartu Inventaris Barang (KIB A–F), verifikasi, dan ekspor CSV' },
                     { id: 'eliminasi', label: 'Eliminasi Aset', icon: 'file-x-2', subtitle: 'Pengajuan dan persetujuan penghapusan aset rusak berat / usang' },
@@ -772,7 +778,7 @@
                 ]
             },
             {
-                id: 'g4', label: 'PROGRAM & LAPORAN', roles: ['Admin Disdik', 'Verifikator', 'Operator Sekolah'],
+                id: 'g4', label: 'PROGRAM & LAPORAN', roles: ['Admin Disdik', 'Verifikator', 'Verifikator Kecamatan', 'Operator Sekolah'],
                 items: [
                     { id: 'anggaran', label: 'Pagu & Konstruksi', icon: 'hard-hat', subtitle: 'Monitoring pagu DAK/APBD & progres fisik proyek lapangan' },
                     { id: 'laporan', label: 'Rekapitulasi Cetak', icon: 'printer', subtitle: 'Dokumen laporan resmi siap cetak dengan Kop Surat Dinas Pendidikan' }
@@ -788,7 +794,7 @@
                 ]
             },
             {
-                id: 'g6', label: 'TATA KELOLA SISTEM', roles: ['Admin Disdik', 'Verifikator', 'Operator Sekolah'],
+                id: 'g6', label: 'TATA KELOLA SISTEM', roles: ['Admin Disdik', 'Verifikator', 'Verifikator Kecamatan', 'Operator Sekolah'],
                 items: [
                     { id: 'aktivitas', label: 'Jejak Aktivitas', icon: 'history', subtitle: 'Log audit otomatis seluruh aktivitas pengguna di sistem' },
                     { id: 'konfigurasi', label: 'Konfigurasi Dinas', icon: 'sliders-horizontal', subtitle: 'Identitas instansi, kop surat, kepala dinas, dan tahun anggaran', adminOnly: true },
@@ -1066,7 +1072,12 @@
                 const mySid = state.sessionUser.schoolId;
                 return shardKey === `sch_${mySid}` || shardKey === `gal_${mySid}`;
             }
-            return true; // Admin Disdik & Verifikator baca lintas kabupaten
+            if (isVerifKec()) {
+                const myIds = new Set(scopedSchools().map(s => s.id));
+                const sid = shardKey.startsWith('sch_') ? shardKey.slice(4) : shardKey.startsWith('gal_') ? shardKey.slice(4) : '';
+                return myIds.has(sid);
+            }
+            return true; // Admin Disdik & Verifikator Utama baca lintas kabupaten
         }
 
         let isOnline = navigator.onLine;
@@ -1480,12 +1491,28 @@
         // =========================================================================
         const isAdmin = () => state.sessionUser?.role === 'Admin Disdik';
         const isVerif = () => state.sessionUser?.role === 'Verifikator';
+        const isVerifKec = () => state.sessionUser?.role === 'Verifikator Kecamatan';
+        const isAnyVerif = () => isVerif() || isVerifKec();
         const isOp = () => state.sessionUser?.role === 'Operator Sekolah';
         const isMySchoolLocked = () => isOp() && Boolean(getSchool(state.sessionUser?.schoolId)?.isLocked);
 
         const getSchool = (id) => state.schools.find(s => s.id === id) || null;
-        const scopedSchools = () => isOp() ? state.schools.filter(s => s.id === state.sessionUser.schoolId) : state.schools;
-        const scopedList = (arr) => isOp() ? arr.filter(x => x.schoolId === state.sessionUser.schoolId) : arr;
+        const scopedSchools = () => {
+            if (isOp()) return state.schools.filter(s => s.id === state.sessionUser.schoolId);
+            if (isVerifKec()) {
+                const kec = String(state.sessionUser?.kecamatan || '').toLowerCase();
+                return state.schools.filter(s => String(s.kecamatan || '').toLowerCase() === kec);
+            }
+            return state.schools;
+        };
+        const scopedList = (arr) => {
+            if (isOp()) return arr.filter(x => x.schoolId === state.sessionUser.schoolId);
+            if (isVerifKec()) {
+                const allowed = new Set(scopedSchools().map(s => s.id));
+                return arr.filter(x => allowed.has(x.schoolId));
+            }
+            return arr;
+        };
 
         const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
         const rp = (n) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
@@ -1520,6 +1547,7 @@
             const m = {
                 'Terverifikasi': 'bg-emerald-50 text-emerald-700', 'Disetujui': 'bg-emerald-50 text-emerald-700', 'Selesai': 'bg-emerald-50 text-emerald-700', 'Aktif': 'bg-emerald-50 text-emerald-700',
                 'Berjalan': 'bg-blue-50 text-[#154284]',
+                'Direkomendasikan Kec.': 'bg-sky-50 text-sky-700 border border-sky-200/80',
                 'Menunggu': 'bg-amber-50 text-amber-700',
                 'Ditolak': 'bg-rose-50 text-rose-700', 'Nonaktif': 'bg-rose-50 text-rose-700'
             };
@@ -1565,14 +1593,26 @@
         function getSystemAlerts() {
             const alerts = [];
             const now = new Date();
+            const kibStage2 = scopedList(state.kibAssets).filter(a => a.verificationStatus === 'Direkomendasikan Kec.').length;
             const pendingKib = scopedList(state.kibAssets).filter(a => a.verificationStatus === 'Menunggu').length;
-            if (pendingKib > 0) alerts.push({ type: 'amber', menu: 'kib', title: `${pendingKib} Aset KIB Menunggu Verifikasi`, desc: 'Periksa dan validasi status Buku Induk KIB.' });
+            if ((isAdmin() || isVerif()) && kibStage2 > 0) {
+                alerts.push({ type: 'blue', menu: 'kib', title: `${kibStage2} Aset KIB Siap Pengesahan Final`, desc: 'Sudah direkomendasikan Verifikator Kecamatan (Tahap 1).' });
+            }
+            if (pendingKib > 0) alerts.push({ type: 'amber', menu: 'kib', title: `${pendingKib} Aset KIB Menunggu Verifikasi${isVerifKec() ? ' Kec.' : ''}`, desc: isVerifKec() ? 'Perlu pemeriksaan Tahap 1 oleh Verifikator Kecamatan.' : 'Periksa dan validasi status Buku Induk KIB.' });
 
+            const rehabStage2 = scopedList(state.proposals).filter(p => p.status === 'Direkomendasikan Kec.').length;
             const pendingRehab = scopedList(state.proposals).filter(p => p.status === 'Menunggu').length;
-            if (pendingRehab > 0) alerts.push({ type: 'blue', menu: 'usulan', title: `${pendingRehab} Pengajuan Rehab Menunggu`, desc: 'Tinjau skor prioritas usulan rehabilitasi sekolah.' });
+            if ((isAdmin() || isVerif()) && rehabStage2 > 0) {
+                alerts.push({ type: 'blue', menu: 'usulan', title: `${rehabStage2} Usulan Rehab Siap Pengesahan Final`, desc: 'Sudah lolos verifikasi Tahap 1 Kecamatan.' });
+            }
+            if (pendingRehab > 0) alerts.push({ type: 'amber', menu: 'usulan', title: `${pendingRehab} Pengajuan Rehab Menunggu`, desc: isVerifKec() ? 'Tinjau & berikan rekomendasi Tahap 1 Kecamatan.' : 'Tinjau skor prioritas usulan rehabilitasi sekolah.' });
 
+            const dispStage2 = scopedList(state.disposals).filter(d => d.status === 'Direkomendasikan Kec.').length;
             const pendingDisp = scopedList(state.disposals).filter(d => d.status === 'Menunggu').length;
-            if (pendingDisp > 0) alerts.push({ type: 'amber', menu: 'eliminasi', title: `${pendingDisp} Usulan Eliminasi Aset`, desc: 'Menunggu persetujuan penghapusan aset rusak/usang.' });
+            if ((isAdmin() || isVerif()) && dispStage2 > 0) {
+                alerts.push({ type: 'blue', menu: 'eliminasi', title: `${dispStage2} Eliminasi Aset Siap Pengesahan Final`, desc: 'Sudah direkomendasikan Verifikator Kecamatan.' });
+            }
+            if (pendingDisp > 0) alerts.push({ type: 'amber', menu: 'eliminasi', title: `${pendingDisp} Usulan Eliminasi Aset Menunggu`, desc: 'Menunggu pemeriksaan & persetujuan penghapusan aset.' });
 
             scopedList(state.projects).forEach(p => {
                 if (p.status !== 'Selesai' && p.targetDate) {
@@ -1761,6 +1801,7 @@
                                 passwordHash: await sha256(password),
                                 role,
                                 schoolId: role === 'Operator Sekolah' ? (state.schools[0]?.id || '') : '',
+                                kecamatan: role === 'Verifikator Kecamatan' ? (state.regions[0]?.kecamatan || 'Sampang') : '',
                                 status: 'Aktif'
                             };
                             state.users.unshift(autoProfile);
@@ -1845,12 +1886,19 @@
             if (isOp() && sch) {
                 schEl.textContent = `${sch.name} (${sch.npsn})`;
                 schEl.classList.remove('hidden');
+            } else if (isVerifKec() && u.kecamatan) {
+                schEl.textContent = `Wilayah Kec. ${u.kecamatan}`;
+                schEl.classList.remove('hidden');
             } else {
                 schEl.classList.add('hidden');
             }
 
             document.getElementById('headerUserName').textContent = u.name;
-            document.getElementById('headerUserMeta').textContent = (isOp() && sch) ? `${u.role} · ${sch.name}` : u.role;
+            document.getElementById('headerUserMeta').textContent = (isOp() && sch)
+                ? `${u.role} · ${sch.name}`
+                : (isVerifKec() && u.kecamatan)
+                    ? `${u.role} · Kec. ${u.kecamatan}`
+                    : (isVerif() ? 'Verifikator Utama (Kabupaten)' : u.role);
         }
 
         function renderRbacBanner() {
@@ -1862,7 +1910,10 @@
                 bar.innerHTML = `<span class="px-2 py-0.5 rounded-md ${locked ? 'bg-rose-600' : 'bg-amber-500'} text-white font-bold text-[10px] uppercase">${locked ? 'Data Dikunci (Read-Only)' : 'Isolasi Data NPSN'}</span><span>Akses khusus <strong>${sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : 'Sekolah Terdaftar'}</strong>.${locked ? ' Status sekolah saat ini <strong>TERKUNCI</strong> oleh Admin Disdik (tidak dapat menambah/mengubah data).' : ' Data sekolah lain & menu Data Master disembunyikan.'}</span>`;
             } else if (isVerif()) {
                 bar.className = 'px-4 sm:px-6 py-2 text-xs font-medium border-b bg-emerald-50 border-emerald-200/80 text-emerald-950 flex flex-wrap items-center gap-2';
-                bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[10px] uppercase">Verifikator</span><span>Akses baca lintas Kabupaten Sampang, asesmen kerusakan, verifikasi KIB, serta persetujuan eliminasi & pengajuan rehab.</span>`;
+                bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[10px] uppercase">Verifikator Utama · Tahap 2</span><span>Akses lintas Kabupaten Sampang untuk pengesahan final KIB, eliminasi aset, pengajuan rehab (berjenjang dari Kecamatan), dan monitoring proyek.</span>`;
+            } else if (isVerifKec()) {
+                bar.className = 'px-4 sm:px-6 py-2 text-xs font-medium border-b bg-sky-50 border-sky-200/80 text-sky-950 flex flex-wrap items-center gap-2';
+                bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-sky-600 text-white font-bold text-[10px] uppercase">Verifikator Kec. ${esc(state.sessionUser.kecamatan || '-')} · Tahap 1</span><span>Isolasi wilayah khusus <strong>Kecamatan ${esc(state.sessionUser.kecamatan || '-')}</strong>. Berwenang melakukan asesmen lapangan, verifikasi &amp; rekomendasi Tahap 1 (<em>Direkomendasikan Kec.</em>) untuk diteruskan ke Verifikator Utama / Admin Disdik.</span>`;
             } else {
                 bar.className = 'hidden';
                 bar.innerHTML = '';
@@ -1887,7 +1938,7 @@
                             ${items.map(it => {
                                 const active = state.activeTab === it.id;
                                 const badge = it.id === 'usulan' ? (() => {
-                                    const n = scopedList(state.proposals).filter(p => p.status === 'Menunggu').length;
+                                    const n = scopedList(state.proposals).filter(p => isVerifKec() ? p.status === 'Menunggu' : (p.status === 'Menunggu' || p.status === 'Direkomendasikan Kec.')).length;
                                     return n ? `<span class="ml-auto mr-3 text-[10px] font-bold px-2 py-0.5 rounded-full ${active ? 'bg-[#154284] text-white' : 'bg-amber-400 text-slate-950'}">${n}</span>` : '';
                                 })() : '';
                                 return `
@@ -2173,10 +2224,10 @@
                                         <option value="">Semua Jenjang</option>
                                         ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.gisJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
                                     </select>
-                                    <select data-filter="gisKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                    ${!isVerifKec() ? `<select data-filter="gisKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                                         <option value="">Semua Kecamatan</option>
                                         ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.gisKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
-                                    </select>
+                                    </select>` : `<span class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold">Wilayah: Kec. ${esc(state.sessionUser.kecamatan || '-')}</span>`}
                                 ` : '<span class="text-xs font-semibold text-amber-800">Menampilkan lokasi titik sekolah Anda.</span>'}
                             </div>
                             <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/70">
@@ -2210,10 +2261,10 @@
                         ${!isOp() ? `<div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
                                 <input type="text" data-filter="ikhtisarSearch" value="${esc(state.filters.ikhtisarSearch)}" placeholder="Cari nama sekolah, NPSN, alamat..." class="flex-1 min-w-[180px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                                <select data-filter="ikhtisarKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                ${!isVerifKec() ? `<select data-filter="ikhtisarKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
                                     <option value="">Semua Kecamatan (${kecs.length})</option>
                                     ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.ikhtisarKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
-                                </select>
+                                </select>` : ''}
                             </div>
                             <div class="text-xs text-slate-500">Menampilkan <strong class="text-slate-900">${displayed.length}</strong> dari <strong>${totalMatched}</strong> sekolah</div>
                         </div>` : ''}
@@ -2442,7 +2493,7 @@
                             <div class="flex items-center gap-2">
                                 ${!isOp() ? `<select data-filter="arsipSchool" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                                     <option value="">Semua Sekolah</option>
-                                    ${state.schools.map(s => `<option value="${s.id}" ${state.filters.arsipSchool === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+                                    ${scopedSchools().map(s => `<option value="${s.id}" ${state.filters.arsipSchool === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
                                 </select>` : ''}
                                 <span class="text-xs text-slate-600">Total: <strong>${list.length} Foto</strong></span>
                             </div>
@@ -2481,7 +2532,7 @@
             kib() {
                 const list = getFilteredKib();
                 const canEdit = isAdmin() || isOp();
-                const canVerify = isAdmin() || isVerif();
+                const canVerify = isAdmin() || isAnyVerif();
                 const cats = ['ALL', 'KIB A', 'KIB B', 'KIB C', 'KIB D', 'KIB E', 'KIB F'];
 
                 document.getElementById('mainContent').innerHTML = `
@@ -2494,7 +2545,7 @@
                                 <input type="text" data-filter="kibSearch" value="${esc(state.filters.kibSearch)}" placeholder="Cari kode, nama aset, NPSN..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                                 ${!isOp() ? `<select data-filter="kibSchool" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold max-w-[190px]">
                                     <option value="">Semua Sekolah</option>
-                                    ${state.schools.map(s => `<option value="${s.id}" ${state.filters.kibSchool === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+                                    ${scopedSchools().map(s => `<option value="${s.id}" ${state.filters.kibSchool === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
                                 </select>` : ''}
                                 <select data-filter="kibCond" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
                                     <option value="">Semua Kondisi</option>
@@ -2548,7 +2599,7 @@
                             </div>
                         </div>
                         ${(() => {
-                            const muts = isOp() ? state.mutations.filter(m => m.fromSchoolId === state.sessionUser.schoolId || m.toSchoolId === state.sessionUser.schoolId) : state.mutations;
+                            const muts = isOp() ? state.mutations.filter(m => m.fromSchoolId === state.sessionUser.schoolId || m.toSchoolId === state.sessionUser.schoolId) : isVerifKec() ? (() => { const ids = new Set(scopedSchools().map(s => s.id)); return state.mutations.filter(m => ids.has(m.fromSchoolId) || ids.has(m.toSchoolId)); })() : state.mutations;
                             if (!muts.length) return '';
                             return `<div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft space-y-3">
                                 <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">Riwayat Mutasi Aset Antar-Sekolah (${muts.length})</h4>
@@ -2574,7 +2625,7 @@
             eliminasi() {
                 const list = scopedList(state.disposals);
                 const canAdd = isAdmin() || isOp();
-                const canApprove = isAdmin() || isVerif();
+                const canApprove = isAdmin() || isAnyVerif();
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
@@ -2595,7 +2646,7 @@
                                         <div class="text-xs">Nilai Buku: <strong>${rp(d.bookValue)}</strong></div>
                                         <div class="flex items-center gap-1.5">
                                             <button type="button" data-action="open-bap-eliminasi" data-id="${d.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">BAP + TTD</button>
-                                            ${canApprove ? `<button type="button" data-action="modal-approve-eliminasi" data-id="${d.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-[#154284] text-white text-xs font-semibold">Proses Keputusan</button>` : ''}
+                                            ${canApprove ? `<button type="button" data-action="modal-approve-eliminasi" data-id="${d.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-[#154284] text-white text-xs font-semibold">${isVerifKec() ? 'Verifikasi Tahap 1' : 'Pengesahan Final'}</button>` : ''}
                                         </div>
                                     </div>
                                 </div>`;
@@ -2609,7 +2660,7 @@
             usulan() {
                 const list = [...scopedList(state.proposals)].sort((a, b) => (b.priorityScore || 0) - (a.priorityScore || 0));
                 const canAdd = isAdmin() || isOp();
-                const canReview = isAdmin() || isVerif();
+                const canReview = isAdmin() || isAnyVerif();
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
@@ -2633,14 +2684,15 @@
                                             <div class="text-xs font-semibold text-[#154284] mt-0.5">${s ? esc(s.name) : '-'} · ${esc(p.type)} (${esc(p.damageLevel)})</div>
                                         </div>
                                         <div class="text-[11px] text-slate-500">Siswa Terdampak: <strong>${p.studentsImpacted || 0} Siswa</strong></div>
-                                        ${p.note ? `<div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700"><strong>Catatan:</strong> ${esc(p.note)}</div>` : ''}
+                                        ${p.noteKec ? `<div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs text-sky-950"><strong>Catatan Kec. (Tahap 1):</strong> ${esc(p.noteKec)}</div>` : ''}
+                                        ${p.note ? `<div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700"><strong>Catatan Dinas (Final):</strong> ${esc(p.note)}</div>` : ''}
                                     </div>
                                     <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                                         <div><div class="text-[10px] text-slate-400 uppercase font-semibold">Estimasi RAB</div><div class="font-extrabold text-sm text-slate-900">${rp(p.budget)}</div></div>
                                         <div class="flex items-center gap-2">
                                             ${(isAdmin() && p.status === 'Disetujui' && !p.projectId) ? `<button type="button" data-action="workflow-proyek-from-usulan" data-id="${p.id}" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Jadikan Proyek →</button>` : ''}
                                             ${p.projectId ? `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold">✓ Sudah Jadi Proyek</span>` : ''}
-                                            ${canReview ? `<button type="button" data-action="modal-review-usulan" data-id="${p.id}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-[#154284] text-white text-xs font-semibold">Ubah Status</button>` : ''}
+                                            ${canReview ? `<button type="button" data-action="modal-review-usulan" data-id="${p.id}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-[#154284] text-white text-xs font-semibold">${isVerifKec() ? 'Rekomendasi Kec.' : 'Pengesahan Final'}</button>` : ''}
                                         </div>
                                     </div>
                                 </div>`;
@@ -2654,7 +2706,7 @@
             anggaran() {
                 const list = scopedList(state.projects);
                 const totalBudget = list.reduce((s, p) => s + (Number(p.budget) || 0), 0);
-                const canUpdate = isAdmin() || isVerif();
+                const canUpdate = isAdmin() || isAnyVerif();
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <input type="file" id="projPhotoInput" accept="image/*" class="hidden">
@@ -2733,7 +2785,7 @@
                         <div class="no-print bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
                             <div class="text-xs text-slate-600">Pratinjau dokumen laporan resmi dengan Kop Surat &amp; <strong>QR Code Validasi Digital</strong>.</div>
                             <div class="flex items-center gap-2">
-                                ${!isOp() ? `<select data-filter="lapKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                ${(!isOp() && !isVerifKec()) ? `<select data-filter="lapKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
                                     <option value="">Semua Kecamatan</option>
                                     ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.lapKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
                                 </select>` : ''}
@@ -2847,7 +2899,7 @@
                 const qrBox = document.getElementById('reportQrCode');
                 if (qrBox && window.QRCode) {
                     qrBox.innerHTML = '';
-                    const scopeLbl = isOp() && schools[0] ? schools[0].npsn : 'KAB-SAMPANG';
+                    const scopeLbl = isOp() && schools[0] ? schools[0].npsn : isVerifKec() ? `KEC-${String(state.sessionUser.kecamatan || '').toUpperCase()}` : 'KAB-SAMPANG';
                     const qrText = `${getBaseVerifyUrl()}?verify=${encodeURIComponent(docCode)}&scope=${encodeURIComponent(scopeLbl)}&sch=${schools.length}&bld=${buildings.length}&val=${totalKibVal}`;
                     new QRCode(qrBox, { text: qrText, width: 74, height: 74, colorDark: '#154284', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
                 }
@@ -2864,7 +2916,7 @@
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
-                                    <th class="p-3.5">Kode BPS</th><th class="p-3.5">Kecamatan</th><th class="p-3.5">Jml Desa/Kel</th><th class="p-3.5">Sekolah Terdata</th><th class="p-3.5">Koordinator Wilayah</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
+                                    <th class="p-3.5">Kode BPS</th><th class="p-3.5">Kecamatan</th><th class="p-3.5">Jml Desa/Kel</th><th class="p-3.5">Sekolah Terdata</th><th class="p-3.5">PIC Kecamatan</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
                                     ${state.regions.map(r => {
@@ -3011,7 +3063,7 @@
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
-                                    <th class="p-3.5">Nama &amp; Email Login</th><th class="p-3.5">Role</th><th class="p-3.5">Isolasi Sekolah</th><th class="p-3.5">Status</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
+                                    <th class="p-3.5">Nama &amp; Email Login</th><th class="p-3.5">Role</th><th class="p-3.5">Cakupan Wilayah / Sekolah</th><th class="p-3.5">Status</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
                                     ${state.users.map(u => {
@@ -3019,7 +3071,7 @@
                                         return `<tr class="hover:bg-slate-50/70">
                                             <td class="p-3.5"><div class="font-bold text-slate-900">${esc(u.name)}</div><div class="font-mono text-[11px] text-[#154284]">${esc(u.email)}</div></td>
                                             <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-[#eaf1fb] text-[#154284] font-bold text-[11px]">${esc(u.role)}</span></td>
-                                            <td class="p-3.5">${s ? `${esc(s.name)} (${esc(s.npsn)})` : '<span class="text-slate-400">Lintas Kabupaten</span>'}</td>
+                                            <td class="p-3.5">${s ? `${esc(s.name)} (${esc(s.npsn)})` : u.role === 'Verifikator Kecamatan' ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 font-bold text-[11px]">Kec. ${esc(u.kecamatan || '-')}</span>` : '<span class="text-slate-400">Lintas Kabupaten</span>'}</td>
                                             <td class="p-3.5">${statusBadge(u.status || 'Aktif')}</td>
                                             ${isAdmin() ? `<td class="p-3.5 text-center whitespace-nowrap">
                                                 <button type="button" data-action="modal-user" data-id="${u.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
@@ -3035,13 +3087,13 @@
                             <h3 class="font-bold text-slate-900 text-sm mb-3">Matriks Kontrol Akses Berbasis Peran (RBAC)</h3>
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500">
-                                    <th class="p-3">Hak Akses</th><th class="p-3 text-center">Admin Disdik</th><th class="p-3 text-center">Verifikator</th><th class="p-3 text-center">Operator Sekolah</th>
+                                    <th class="p-3">Hak Akses</th><th class="p-3 text-center">Admin Disdik</th><th class="p-3 text-center">Verifikator Utama</th><th class="p-3 text-center">Verifikator Kec.</th><th class="p-3 text-center">Operator Sekolah</th>
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    <tr><td class="p-3 font-semibold">Cakupan Data</td><td class="p-3 text-center text-emerald-700 font-bold">Seluruh Kabupaten</td><td class="p-3 text-center text-emerald-700 font-bold">Seluruh Kabupaten</td><td class="p-3 text-center text-amber-700 font-bold">Isolasi 1 NPSN</td></tr>
-                                    <tr><td class="p-3 font-semibold">CRUD Data Sarpras &amp; KIB</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Penuh</td><td class="p-3 text-center text-slate-500">Baca &amp; Verifikasi</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Sekolah Sendiri</td></tr>
-                                    <tr><td class="p-3 font-semibold">Verifikasi KIB &amp; Persetujuan Rehab</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Ya</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Ya</td><td class="p-3 text-center text-rose-500">✕ Tidak</td></tr>
-                                    <tr><td class="p-3 font-semibold">Data Master &amp; Konfigurasi Dinas</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Penuh</td><td class="p-3 text-center text-slate-500">Baca Data Master</td><td class="p-3 text-center text-rose-500">✕ Tersembunyi</td></tr>
+                                    <tr><td class="p-3 font-semibold">Cakupan Data</td><td class="p-3 text-center text-emerald-700 font-bold">Seluruh Kabupaten</td><td class="p-3 text-center text-emerald-700 font-bold">Seluruh Kabupaten</td><td class="p-3 text-center text-sky-700 font-bold">Isolasi 1 Kecamatan</td><td class="p-3 text-center text-amber-700 font-bold">Isolasi 1 NPSN</td></tr>
+                                    <tr><td class="p-3 font-semibold">CRUD Data Sarpras &amp; KIB</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Penuh</td><td class="p-3 text-center text-slate-500">Baca &amp; Sahkan</td><td class="p-3 text-center text-slate-500">Baca &amp; Periksa</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Sekolah Sendiri</td></tr>
+                                    <tr><td class="p-3 font-semibold">Verifikasi KIB, Eliminasi &amp; Rehab (2 Tahap)</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Pengesahan Final</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Pengesahan Final</td><td class="p-3 text-center text-sky-700 font-bold">✓ Tahap 1 (Rekomendasi)</td><td class="p-3 text-center text-rose-500">✕ Tidak</td></tr>
+                                    <tr><td class="p-3 font-semibold">Data Master &amp; Konfigurasi Dinas</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Penuh</td><td class="p-3 text-center text-slate-500">Baca Data Master</td><td class="p-3 text-center text-rose-500">✕ Tersembunyi</td><td class="p-3 text-center text-rose-500">✕ Tersembunyi</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -3051,7 +3103,7 @@
 
             // 18. JEJAK AKTIVITAS (AUDIT TRAIL + SEARCH)
             aktivitas() {
-                let logs = isOp() ? state.auditLogs.filter(l => l.actor === state.sessionUser.name) : state.auditLogs;
+                let logs = (isOp() || isVerifKec()) ? state.auditLogs.filter(l => l.actor === state.sessionUser.name) : state.auditLogs;
                 if (state.filters.auditSearch.trim()) {
                     const q = state.filters.auditSearch.toLowerCase();
                     logs = logs.filter(l => `${l.actor} ${l.role} ${l.action} ${l.module} ${l.detail}`.toLowerCase().includes(q));
@@ -4471,12 +4523,24 @@ service cloud.firestore {
             } else if (action === 'modal-verify-kib') {
                 const it = state.kibAssets.find(x => x.id === id);
                 if (!it) return;
-                openCrudModal(`Verifikasi KIB: ${it.name}`, [
-                    { name: 'verificationStatus', label: 'Status Verifikasi', type: 'select', options: ['Terverifikasi', 'Menunggu', 'Ditolak'], value: it.verificationStatus || 'Menunggu' },
-                    { name: 'condition', label: 'Validasi Kondisi', type: 'select', options: ['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'], value: it.condition || 'Baik' }
+                if (isVerifKec() && it.verificationStatus === 'Terverifikasi') {
+                    return showToast('Aset KIB ini sudah disahkan Final (Terverifikasi) oleh Dinas Pendidikan.', 'info');
+                }
+                const statusOpts = isVerifKec()
+                    ? ['Menunggu', 'Direkomendasikan Kec.', 'Ditolak']
+                    : ['Terverifikasi', 'Direkomendasikan Kec.', 'Menunggu', 'Ditolak'];
+                const modalTitle = isVerifKec()
+                    ? `Verifikasi Tahap 1 (Kec. ${state.sessionUser.kecamatan || '-'}): ${it.name}`
+                    : `Pengesahan Final KIB (Tahap 2): ${it.name}`;
+                openCrudModal(modalTitle, [
+                    { name: 'verificationStatus', label: isVerifKec() ? 'Status Verifikasi Tahap 1 (Kecamatan)' : 'Status Pengesahan Final (Kabupaten)', type: 'select', options: statusOpts, value: statusOpts.includes(it.verificationStatus) ? it.verificationStatus : 'Menunggu' },
+                    { name: 'condition', label: 'Validasi Kondisi Fisik', type: 'select', options: ['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'], value: it.condition || 'Baik' }
                 ], async (fd) => {
-                    await saveRecord('kibAssets', id, fd, 'VERIFIKASI', 'Buku Induk KIB', `Verifikasi "${it.name}": ${fd.verificationStatus}.`);
-                    showToast('Status verifikasi KIB diperbarui.', 'success');
+                    const extra = isVerifKec()
+                        ? { verifiedByKec: state.sessionUser.name, verifiedKecAt: new Date().toISOString().slice(0, 10) }
+                        : { verifiedByKab: state.sessionUser.name, verifiedKabAt: new Date().toISOString().slice(0, 10) };
+                    await saveRecord('kibAssets', id, { ...fd, ...extra }, isVerifKec() ? 'VERIFIKASI_KEC' : 'VERIFIKASI_FINAL', 'Buku Induk KIB', `${isVerifKec() ? 'Tahap 1 Kec.' : 'Final Kab.'} "${it.name}": ${fd.verificationStatus}.`);
+                    showToast(isVerifKec() ? `Tahap 1 tersimpan (${fd.verificationStatus}).` : `Pengesahan KIB tersimpan (${fd.verificationStatus}).`, 'success');
                 });
             } else if (action === 'modal-eliminasi') {
                 openCrudModal('Ajukan Eliminasi / Penghapusan Aset', [
@@ -4494,11 +4558,17 @@ service cloud.firestore {
             } else if (action === 'modal-approve-eliminasi') {
                 const it = state.disposals.find(x => x.id === id);
                 if (!it) return;
-                openCrudModal(`Keputusan Eliminasi: ${it.assetName}`, [
-                    { name: 'status', label: 'Status Persetujuan', type: 'select', options: ['Menunggu', 'Disetujui', 'Ditolak'], value: it.status, full: true }
+                if (isVerifKec() && it.status === 'Disetujui') {
+                    return showToast('Usulan eliminasi ini sudah disetujui Final oleh Dinas Pendidikan.', 'info');
+                }
+                const statusOpts = isVerifKec()
+                    ? ['Menunggu', 'Direkomendasikan Kec.', 'Ditolak']
+                    : ['Menunggu', 'Direkomendasikan Kec.', 'Disetujui', 'Ditolak'];
+                openCrudModal(isVerifKec() ? `Verifikasi Tahap 1 Eliminasi (Kec.): ${it.assetName}` : `Pengesahan Final Eliminasi: ${it.assetName}`, [
+                    { name: 'status', label: isVerifKec() ? 'Keputusan Tahap 1 (Kecamatan)' : 'Keputusan Final (Kabupaten)', type: 'select', options: statusOpts, value: statusOpts.includes(it.status) ? it.status : 'Menunggu', full: true }
                 ], async (fd) => {
-                    await saveRecord('disposals', id, fd, 'KEPUTUSAN', 'Eliminasi Aset', `Keputusan eliminasi "${it.assetName}": ${fd.status}.`);
-                    showToast('Keputusan eliminasi tersimpan.', 'success');
+                    await saveRecord('disposals', id, fd, isVerifKec() ? 'REKOMENDASI_KEC' : 'KEPUTUSAN_FINAL', 'Eliminasi Aset', `${isVerifKec() ? 'Tahap 1 Kec.' : 'Final Kab.'} eliminasi "${it.assetName}": ${fd.status}.`);
+                    showToast('Status eliminasi aset diperbarui.', 'success');
                 });
             } else if (action === 'modal-usulan') {
                 const pre = (id && typeof id === 'object') ? id : {};
@@ -4517,12 +4587,20 @@ service cloud.firestore {
             } else if (action === 'modal-review-usulan') {
                 const it = state.proposals.find(x => x.id === id);
                 if (!it) return;
-                openCrudModal(`Tinjau Usulan: ${it.title}`, [
-                    { name: 'status', label: 'Status Usulan', type: 'select', options: ['Menunggu', 'Disetujui', 'Ditolak'], value: it.status, full: true },
-                    { name: 'note', label: 'Catatan Keputusan', type: 'textarea', value: it.note || '', req: true, full: true }
+                if (isVerifKec() && it.status === 'Disetujui') {
+                    return showToast('Usulan ini sudah disetujui Final oleh Dinas Pendidikan.', 'info');
+                }
+                const statusOpts = isVerifKec()
+                    ? ['Menunggu', 'Direkomendasikan Kec.', 'Ditolak']
+                    : ['Menunggu', 'Direkomendasikan Kec.', 'Disetujui', 'Ditolak'];
+                const noteFieldName = isVerifKec() ? 'noteKec' : 'note';
+                const noteLabel = isVerifKec() ? 'Catatan Pemeriksaan Kecamatan (Tahap 1)' : 'Catatan Keputusan Final Dinas (Tahap 2)';
+                openCrudModal(isVerifKec() ? `Verifikasi Tahap 1 (Kec. ${state.sessionUser.kecamatan || '-'}): ${it.title}` : `Pengesahan Final Usulan: ${it.title}`, [
+                    { name: 'status', label: isVerifKec() ? 'Status Rekomendasi Kecamatan' : 'Status Pengesahan Final', type: 'select', options: statusOpts, value: statusOpts.includes(it.status) ? it.status : 'Menunggu', full: true },
+                    { name: noteFieldName, label: noteLabel, type: 'textarea', value: it[noteFieldName] || '', req: true, full: true }
                 ], async (fd) => {
-                    await saveRecord('proposals', id, fd, 'KEPUTUSAN', 'Pengajuan Rehab', `Usulan "${it.title}" ditetapkan: ${fd.status}.`);
-                    showToast('Status pengajuan rehab diperbarui.', 'success');
+                    await saveRecord('proposals', id, fd, isVerifKec() ? 'REKOMENDASI_KEC' : 'KEPUTUSAN_FINAL', 'Pengajuan Rehab', `${isVerifKec() ? 'Tahap 1 Kec.' : 'Final Kab.'} usulan "${it.title}": ${fd.status}.`);
+                    showToast(isVerifKec() ? `Rekomendasi Tahap 1 tersimpan (${fd.status}).` : `Keputusan final tersimpan (${fd.status}).`, 'success');
                 });
             } else if (action === 'modal-proyek') {
                 const pre = (id && typeof id === 'object') ? id : {};
@@ -4547,7 +4625,7 @@ service cloud.firestore {
                     { name: 'kode', label: 'Kode BPS', value: it.kode || '35.27.', req: true },
                     { name: 'kecamatan', label: 'Nama Kecamatan', value: it.kecamatan || '', req: true },
                     { name: 'desaCount', label: 'Jumlah Desa/Kelurahan', type: 'number', value: it.desaCount || 12, req: true },
-                    { name: 'koordinator', label: 'Koordinator Wilayah', value: it.koordinator || 'Korwilbidik Kec. ', req: true },
+                    { name: 'koordinator', label: 'PIC Kecamatan', value: it.koordinator || 'PIC Kec. ', req: true },
                     { name: 'wilayah', label: 'Daftar Desa Utama', type: 'textarea', value: it.wilayah || '', full: true }
                 ], async (fd) => {
                     await saveRecord('regions', id, { ...fd, desaCount: Number(fd.desaCount) }, id ? 'UBAH' : 'TAMBAH', 'Peta Administrasi', `${id ? 'Ubah' : 'Tambah'} Kec. ${fd.kecamatan}.`);
@@ -4589,11 +4667,20 @@ service cloud.firestore {
                     { name: 'name', label: 'Nama Lengkap', value: it.name || '', req: true },
                     { name: 'email', label: 'Email Login', type: 'email', value: it.email || '', req: true },
                     { name: 'password', label: id ? 'Kata Sandi Baru (Min. 6 karakter, kosongkan jika tetap)' : 'Kata Sandi Firebase Auth (Min. 6 karakter)', type: 'password', value: '', req: !id },
-                    { name: 'role', label: 'Role Akses', type: 'select', options: ['Admin Disdik', 'Verifikator', 'Operator Sekolah'], value: it.role || 'Operator Sekolah' },
-                    { name: 'schoolId', label: 'Sekolah (Khusus Operator)', type: 'select', options: [{ value: '', label: '-- Lintas Kabupaten --' }, ...state.schools.map(s => ({ value: s.id, label: `${s.name} (${s.npsn})` }))], value: it.schoolId || '' },
+                    { name: 'role', label: 'Role Akses', type: 'select', options: [
+                        { value: 'Admin Disdik', label: 'Admin Disdik' },
+                        { value: 'Verifikator', label: 'Verifikator Utama (Kabupaten)' },
+                        { value: 'Verifikator Kecamatan', label: 'Verifikator Kecamatan (PIC Kecamatan)' },
+                        { value: 'Operator Sekolah', label: 'Operator Sekolah' }
+                    ], value: it.role || 'Operator Sekolah' },
+                    { name: 'kecamatan', label: 'Wilayah Kecamatan (Khusus Verifikator Kec.)', type: 'select', options: [{ value: '', label: '-- Bukan Verifikator Kec. --' }, ...state.regions.map(r => ({ value: r.kecamatan, label: `Kec. ${r.kecamatan}` }))], value: it.kecamatan || '' },
+                    { name: 'schoolId', label: 'Sekolah (Khusus Operator)', type: 'select', options: [{ value: '', label: '-- Lintas Kabupaten / Kecamatan --' }, ...state.schools.map(s => ({ value: s.id, label: `${s.name} (${s.npsn})` }))], value: it.schoolId || '' },
                     { name: 'status', label: 'Status', type: 'select', options: ['Aktif', 'Nonaktif'], value: it.status || 'Aktif' }
                 ], async (fd) => {
                     if (fd.role === 'Operator Sekolah' && !fd.schoolId) return showToast('Operator Sekolah wajib memilih sekolah terikat.', 'error');
+                    if (fd.role === 'Verifikator Kecamatan' && !fd.kecamatan) return showToast('Verifikator Kecamatan wajib memilih wilayah kecamatan.', 'error');
+                    if (fd.role !== 'Operator Sekolah') fd.schoolId = '';
+                    if (fd.role !== 'Verifikator Kecamatan') fd.kecamatan = '';
                     const { password, ...rest } = fd;
                     if (password) {
                         if (password.length < 6) return showToast('Kata sandi Firebase Auth minimal 6 karakter.', 'error');
