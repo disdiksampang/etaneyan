@@ -59,7 +59,12 @@
     <!-- Html5-QRCode untuk Pemindai QR Bawaan (Stock Opname Sensus Aset) -->
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <meta name="theme-color" content="#154284">
-    <link id="pwaManifestLink" rel="manifest" href="">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="e-TANEYAN">
+    <link id="pwaManifestLink" rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
     <style id="printPageStyle">@page { size: A4 portrait; margin: 14mm; }</style>
 
     <style>
@@ -276,6 +281,12 @@
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
                     </form>
+
+                    <!-- Tombol Install PWA di Layar Login (muncul otomatis jika browser mendukung) -->
+                    <button type="button" id="loginPwaInstallBtn" data-action="install-pwa" class="hidden w-full py-2.5 px-4 rounded-xl bg-[#eaf1fb] hover:bg-blue-100 text-[#154284] border border-blue-200 font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        <span>Install Aplikasi e-TANEYAN (PWA)</span>
+                    </button>
 
                     <!-- 4 Quick Demo Buttons (1-Click Fill & Login) -->
                     <div class="pt-5 border-t border-slate-100 space-y-2.5">
@@ -3711,46 +3722,40 @@ service cloud.firestore {
             showToast(`Tutup Buku Tahun ${yr} tersimpan! Grafik tren multi-tahun diperbarui.`, 'success');
         }
 
-        // --- PWA Dynamic Manifest & Service Worker (Offline-First) ---
+        // --- PWA Static Manifest (./manifest.json) & Service Worker (./sw.js) ---
         let deferredPwaPrompt = null;
+        function setPwaInstallVisible(visible) {
+            ['pwaInstallBtn', 'loginPwaInstallBtn'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (visible) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+        }
+
         function initPwaSupport() {
             try {
-                const manifest = {
-                    name: 'e-TANEYAN — Satu Data Sarpras Pendidikan Sampang',
-                    short_name: 'e-TANEYAN',
-                    start_url: '.',
-                    display: 'standalone',
-                    background_color: '#f8fafc',
-                    theme_color: '#154284',
-                    icons: [{
-                        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154284'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%2393c5fd' stroke-width='3.5'/%3E%3C/svg%3E",
-                        sizes: '192x192', type: 'image/svg+xml'
-                    }]
-                };
-                const mLink = document.getElementById('pwaManifestLink');
-                if (mLink) mLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                if (isStandalone) setPwaInstallVisible(false);
 
                 window.addEventListener('beforeinstallprompt', (e) => {
                     e.preventDefault();
                     deferredPwaPrompt = e;
-                    document.getElementById('pwaInstallBtn')?.classList.remove('hidden');
+                    setPwaInstallVisible(true);
                 });
 
-                if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-                    const swCode = `
-                        const CACHE = 'etaneyan-v6-cache';
-                        self.addEventListener('install', () => self.skipWaiting());
-                        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-                        self.addEventListener('fetch', (e) => {
-                            if (e.request.method !== 'GET') return;
-                            e.respondWith(fetch(e.request).then(r => {
-                                const cl = r.clone();
-                                caches.open(CACHE).then(c => c.put(e.request, cl)).catch(()=>{});
-                                return r;
-                            }).catch(() => caches.match(e.request)));
-                        });
-                    `;
-                    navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {});
+                window.addEventListener('appinstalled', () => {
+                    deferredPwaPrompt = null;
+                    setPwaInstallVisible(false);
+                    showToast('Aplikasi e-TANEYAN berhasil terpasang di perangkat Anda!', 'success');
+                });
+
+                if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+                    navigator.serviceWorker.register('./sw.js', { scope: './' })
+                        .then((reg) => {
+                            if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                        })
+                        .catch((err) => console.warn('Service Worker registration skipped:', err.message));
                 }
             } catch (e) { /* safe ignore on file:// */ }
         }
@@ -4873,8 +4878,16 @@ service cloud.firestore {
             } else if (act === 'install-pwa') {
                 if (deferredPwaPrompt) {
                     deferredPwaPrompt.prompt();
+                    try {
+                        const choice = await deferredPwaPrompt.userChoice;
+                        if (choice?.outcome === 'accepted') {
+                            showToast('Menginstal aplikasi e-TANEYAN...', 'info');
+                            setPwaInstallVisible(false);
+                        }
+                    } catch (err) {}
                     deferredPwaPrompt = null;
-                    document.getElementById('pwaInstallBtn')?.classList.add('hidden');
+                } else {
+                    showToast('Aplikasi sudah terpasang atau gunakan menu browser → Tambahkan ke Layar Utama.', 'info');
                 }
             } else if (act === 'open-dev-info') {
                 openModal('devInfoModal');
