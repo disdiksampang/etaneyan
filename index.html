@@ -679,10 +679,10 @@
                 { id: 'reg-14', kode: '35.27.14', kecamatan: 'Karangpenang', desaCount: 7, koordinator: 'PIC Kec. Karangpenang', wilayah: 'Karangpenang Oloh, Bluuran, Bulmatet, Tlambah' }
             ],
             lands: [
-                { id: 'lnd-1', schoolId: 'sch-20528347', name: 'Lahan Utama SDN Margantoko 2', area: 2150, certNo: 'SHP-35270601-0014', ownership: 'Hak Pakai Pemkab', value: 645000000 },
+                { id: 'lnd-1', schoolId: 'sch-20528347', name: 'Lahan Utama SDN Margantoko 2', area: 2150, certNo: 'SHP-35270601-0014', ownership: 'Hak Pakai Pemkab', legalStatus: 'Aman / Bersertifikat', value: 645000000 },
                 { id: 'lnd-2', schoolId: 'sch-20528650', name: 'Kompleks Lahan SMPN 1 Sampang', area: 7800, certNo: 'SHP-35270301-0002', ownership: 'Hak Pakai Pemkab', value: 4680000000 },
                 { id: 'lnd-3', schoolId: 'sch-20528752', name: 'Tanah Bangunan SDN Rongtengah 1', area: 3100, certNo: 'SHP-35270301-0088', ownership: 'Hak Pakai Pemkab', value: 1860000000 },
-                { id: 'lnd-4', schoolId: 'sch-20528664', name: 'Lahan Gedung & Lapangan SMPN 2 Camplong', area: 5400, certNo: 'PROSES-BPN-2026', ownership: 'Hibah Desa', value: 1620000000 },
+                { id: 'lnd-4', schoolId: 'sch-20528664', name: 'Lahan Gedung & Lapangan SMPN 2 Camplong', area: 5400, certNo: 'PROSES-BPN-2026', ownership: 'Hibah Desa', legalStatus: 'Proses BPN', value: 1620000000 },
                 { id: 'lnd-5', schoolId: 'sch-20528434', name: 'Lahan Utama SDN Banyuates 1', area: 2600, certNo: 'SHP-35271101-0041', ownership: 'Hak Pakai Pemkab', value: 780000000 }
             ],
             buildings: [
@@ -749,7 +749,14 @@
                 { year: '2025', schools: 7, buildings: 9, baik: 3, ringan: 1, sedang: 2, berat: 3, totalKibVal: 9240000000, closedAt: '2025-12-31T16:00:00.000Z' }
             ],
             mutations: [],
-            bapArchives: []
+            bapArchives: [],
+            emergencies: [
+                { id: 'emg-1', schoolId: 'sch-20528347', title: 'Atap Ruang Kelas 1 Bocor Parah Pasca Hujan Angin', incidentType: 'Angin Kencang / Puting Beliung', severity: 'Kritis', affectedRooms: 'Ruang Kelas 1 & Teras Utara', description: 'Beberapa lembar genteng dan plafon jatuh saat hujan deras malam hari. Aktivitas belajar dialihkan sementara ke perpustakaan.', status: 'Dilaporkan', actionNote: '', date: '2026-12-01', gpsLabel: '-7.14520, 113.19240 (GIS Sekolah)', imageUrl: 'https://placehold.co/800x500/be123c/ffffff?text=Laporan+Darurat+Atap+SDN+Margantoko+2' }
+            ],
+            maintenances: [
+                { id: 'mnt-1', schoolId: 'sch-20528650', buildingName: 'Gedung Induk Ruang Kelas Blok A', workType: 'Pengecatan & Perbaikan Plafon', fundSource: 'BOS Reguler', cost: 14500000, date: '2026-10-15', notes: 'Pengecatan ulang 6 ruang kelas dan penggantian 8 lembar plafon rusak ringan.' },
+                { id: 'mnt-2', schoolId: 'sch-20528347', buildingName: 'Gedung Kelas 4–6 & Ruang Guru', workType: 'Perbaikan Atap Bocor & Talang', fundSource: 'BOS Reguler', cost: 6250000, date: '2026-11-05', notes: 'Penggantian talang seng dan genteng pecah menjelang musim hujan.' }
+            ]
         };
 
         // =========================================================================
@@ -771,7 +778,8 @@
                     { id: 'gedung', label: 'Gedung & Fisik', icon: 'building-2', subtitle: 'Inventaris bangunan gedung, lantai, tahun bangun, dan kondisi' },
                     { id: 'ruang', label: 'Unit Ruang', icon: 'door-open', subtitle: 'Daftar ruang kelas, perpustakaan, lab, toilet, dan UKS' },
                     { id: 'asesmen', label: 'Asesmen Kerusakan', icon: 'gauge', subtitle: 'Kalkulator interaktif persentase tingkat kerusakan bangunan' },
-                    { id: 'arsip', label: 'Arsip Visual', icon: 'images', subtitle: 'Galeri dokumentasi foto kondisi sarana prasarana sekolah' }
+                    { id: 'arsip', label: 'Arsip Visual', icon: 'images', subtitle: 'Galeri dokumentasi foto kondisi sarana prasarana sekolah' },
+                    { id: 'pemeliharaan', label: 'Pemeliharaan BOS', icon: 'wrench', subtitle: 'Log pemeliharaan rutin & perbaikan ringan sarpras berbasis Dana BOS' }
                 ]
             },
             {
@@ -779,7 +787,8 @@
                 items: [
                     { id: 'kib', label: 'Buku Induk KIB', icon: 'archive', subtitle: 'Kartu Inventaris Barang (KIB A–F), verifikasi, dan ekspor CSV' },
                     { id: 'eliminasi', label: 'Eliminasi Aset', icon: 'file-x-2', subtitle: 'Pengajuan dan persetujuan penghapusan aset rusak berat / usang' },
-                    { id: 'usulan', label: 'Pengajuan Rehab', icon: 'file-plus-2', subtitle: 'Usulan rehabilitasi dengan skoring prioritas otomatis' }
+                    { id: 'usulan', label: 'Pengajuan Rehab', icon: 'file-plus-2', subtitle: 'Usulan rehabilitasi dengan skoring prioritas otomatis' },
+                    { id: 'darurat', label: 'Laporan Darurat', icon: 'siren', subtitle: 'Pelaporan cepat kerusakan mendadak & kebencanaan dengan foto GPS wajib' }
                 ]
             },
             {
@@ -849,6 +858,8 @@
             yearSnapshots: clone(SEED.yearSnapshots),
             mutations: clone(SEED.mutations),
             bapArchives: clone(SEED.bapArchives),
+            emergencies: clone(SEED.emergencies),
+            maintenances: clone(SEED.maintenances),
             sessionMode: 'prod',
             settings: {
                 pemda: 'PEMERINTAH KABUPATEN SAMPANG',
@@ -873,8 +884,8 @@
         const CHUNK_SIZE = 650000; // Maks ~650 KB per dokumen (batas aman Firestore 1 MiB)
         const MAX_AUDIT_LOGS = 200;
         const MASTER_KEYS = ['schools', 'regions', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
-        const SCHOOL_DATA_KEYS = ['lands', 'buildings', 'rooms', 'assessments', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives'];
-        const ALL_BACKUP_KEYS = ['users', 'schools', 'regions', 'lands', 'buildings', 'rooms', 'assessments', 'galleries', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
+        const SCHOOL_DATA_KEYS = ['lands', 'buildings', 'rooms', 'assessments', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives', 'emergencies', 'maintenances'];
+        const ALL_BACKUP_KEYS = ['users', 'schools', 'regions', 'lands', 'buildings', 'rooms', 'assessments', 'galleries', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives', 'emergencies', 'maintenances', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
 
         let db = null, auth = null, fbUser = null, useCloud = false, activeFirebaseConfig = null, manifestUnsub = null, secondaryAuth = null;
         let localShardsMeta = {}; // { shardKey: { ver, chunks } }
@@ -1696,6 +1707,7 @@
                 'Berjalan': 'bg-blue-50 text-[#154284]',
                 'Direkomendasikan Kec.': 'bg-sky-50 text-sky-700 border border-sky-200/80',
                 'Menunggu': 'bg-amber-50 text-amber-700',
+                'Dilaporkan': 'bg-rose-600 text-white', 'Ditinjau': 'bg-amber-500 text-white', 'Tertangani': 'bg-emerald-600 text-white',
                 'Ditolak': 'bg-rose-50 text-rose-700', 'Nonaktif': 'bg-rose-50 text-rose-700'
             };
             return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${m[s] || 'bg-slate-100 text-slate-700'}">${esc(s)}</span>`;
@@ -1707,6 +1719,15 @@
             if (blds.some(b => b.condition === 'Rusak Sedang')) return 'Rusak Sedang';
             if (blds.some(b => b.condition === 'Rusak Ringan')) return 'Rusak Ringan';
             return 'Baik';
+        }
+
+        function openWhatsAppNotify(phoneRaw, messageText) {
+            let num = String(phoneRaw || '').replace(/[^\d]/g, '');
+            if (num.startsWith('0')) num = '62' + num.slice(1);
+            const url = num
+                ? `https://wa.me/${num}?text=${encodeURIComponent(messageText)}`
+                : `https://wa.me/?text=${encodeURIComponent(messageText)}`;
+            window.open(url, '_blank', 'noopener');
         }
 
         // --- Analisis Kebutuhan RKB & Sanitasi Otomatis (Standar Permendikbud) ---
@@ -1740,6 +1761,16 @@
         function getSystemAlerts() {
             const alerts = [];
             const now = new Date();
+            const openEmg = scopedList(state.emergencies || []).filter(e => e.status !== 'Tertangani');
+            openEmg.forEach(em => {
+                const s = getSchool(em.schoolId);
+                alerts.push({
+                    type: 'rose',
+                    menu: 'darurat',
+                    title: `DARURAT (${em.severity}): ${em.title}`,
+                    desc: `${s ? s.name : '-'} · ${em.incidentType} · Status: ${em.status}`
+                });
+            });
             const kibStage2 = scopedList(state.kibAssets).filter(a => a.verificationStatus === 'Direkomendasikan Kec.').length;
             const pendingKib = scopedList(state.kibAssets).filter(a => a.verificationStatus === 'Menunggu').length;
             if ((isAdmin() || isVerif()) && kibStage2 > 0) {
@@ -1774,6 +1805,11 @@
                     }
                 }
             });
+
+            const disputedLands = scopedList(state.lands).filter(l => l.legalStatus === 'Sengketa / Bermasalah');
+            if (disputedLands.length > 0) {
+                alerts.push({ type: 'rose', menu: 'lahan', title: `${disputedLands.length} Bidang Lahan Berstatus Sengketa`, desc: 'Segera tindak lanjuti pengamanan legalitas aset tanah daerah.' });
+            }
 
             const totalRkbGap = scopedSchools().reduce((s, sch) => s + calcSchoolGap(sch).rkbGap, 0);
             if (totalRkbGap > 0) {
@@ -2125,6 +2161,9 @@
                                 const badge = it.id === 'usulan' ? (() => {
                                     const n = scopedList(state.proposals).filter(p => isVerifKec() ? p.status === 'Menunggu' : (p.status === 'Menunggu' || p.status === 'Direkomendasikan Kec.')).length;
                                     return n ? `<span class="ml-auto mr-3 text-[10px] font-bold px-2 py-0.5 rounded-full ${active ? 'bg-[#154284] text-white' : 'bg-amber-400 text-slate-950'}">${n}</span>` : '';
+                                })() : it.id === 'darurat' ? (() => {
+                                    const n = scopedList(state.emergencies || []).filter(e => e.status !== 'Tertangani').length;
+                                    return n ? `<span class="ml-auto mr-3 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500 text-white animate-pulse">${n}</span>` : '';
                                 })() : '';
                                 return `
                                     <button type="button" data-menu="${it.id}" class="w-full flex items-center gap-3 pl-3.5 pr-2 py-2.5 text-[13px] transition-all ${active ? 'nav-pill-active' : 'nav-pill-idle'}">
@@ -2219,8 +2258,24 @@
                 const critical = cond['Rusak Sedang'] + cond['Rusak Berat'];
                 const critPct = buildings.length ? Math.round((critical / buildings.length) * 100) : 0;
 
+                const openEmergencies = scopedList(state.emergencies || []).filter(e => e.status !== 'Tertangani');
+                const emergencyBannerHtml = openEmergencies.length ? `
+                    <div class="p-4 rounded-2xl bg-rose-600 text-white shadow-elevated flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0 animate-pulse"><i data-lucide="siren" class="w-5 h-5 text-white"></i></div>
+                            <div>
+                                <div class="text-xs font-extrabold uppercase tracking-wider text-rose-100">Peringatan Darurat / Kebencanaan Aktif (${openEmergencies.length} Laporan)</div>
+                                <div class="text-sm font-bold mt-0.5">${esc(openEmergencies[0].title)} — ${esc(getSchool(openEmergencies[0].schoolId)?.name || '-')}</div>
+                                <div class="text-[11px] text-rose-100 mt-0.5">${esc(openEmergencies[0].incidentType)} · Tingkat: <strong>${esc(openEmergencies[0].severity)}</strong> · Status: ${esc(openEmergencies[0].status)}</div>
+                            </div>
+                        </div>
+                        <button type="button" data-menu="darurat" class="px-4 py-2 rounded-xl bg-white text-rose-700 hover:bg-rose-50 text-xs font-extrabold shrink-0 shadow-xs">Tinjau Laporan Darurat →</button>
+                    </div>
+                ` : '';
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-6 animate-view">
+                        ${emergencyBannerHtml}
                         <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft">
                             <div>
                                 <div class="text-xs font-extrabold text-slate-900">Ringkasan Eksekutif Tahun Anggaran ${esc(state.settings.tahunAnggaran)}</div>
@@ -2736,30 +2791,47 @@
                 `;
             },
 
-            // 4. BIDANG & LAHAN
+            // 4. BIDANG & LAHAN (LEGALITAS SERTIFIKAT + STATUS SENGKETA + IMPOR DAPODIK)
             lahan() {
                 const list = scopedList(state.lands);
                 const canEdit = isAdmin() || isOp();
+                const legalBadge = (st) => {
+                    const v = st || 'Aman / Bersertifikat';
+                    const cls = v === 'Sengketa / Bermasalah' ? 'bg-rose-50 text-rose-700 border-rose-200'
+                        : v === 'Proses BPN' ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                    return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${cls}">${esc(v)}</span>`;
+                };
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
                             <div class="text-xs text-slate-600">Total Bidang Lahan: <strong class="text-slate-900">${list.length} Bidang (${list.reduce((s,x)=>s+(Number(x.area)||0),0).toLocaleString('id-ID')} m²)</strong></div>
-                            ${canEdit ? `<button type="button" data-action="modal-lahan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Lahan</button>` : ''}
+                            ${canEdit ? `<div class="flex flex-wrap items-center gap-2">
+                                <button type="button" data-action="import-dapodik-xlsx" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-up" class="w-3.5 h-3.5"></i>Impor Sarpras Dapodik (.xlsx)</button>
+                                <input type="file" id="dapodikXlsxInput" accept=".xlsx,.xls" class="hidden">
+                                <button type="button" data-action="modal-lahan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Lahan</button>
+                            </div>` : ''}
                         </div>
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
-                                    <th class="p-3.5">Nama Bidang &amp; Sekolah (NPSN)</th><th class="p-3.5">Luas (m²)</th><th class="p-3.5">No. Sertifikat</th><th class="p-3.5">Status Hak</th><th class="p-3.5 text-right">Nilai Aset</th>${canEdit ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
+                                    <th class="p-3.5">Nama Bidang &amp; Sekolah (NPSN)</th><th class="p-3.5">Luas (m²)</th><th class="p-3.5">No. Sertifikat &amp; Lampiran</th><th class="p-3.5">Status Hak &amp; Legalitas</th><th class="p-3.5 text-right">Nilai Aset</th>${canEdit ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
                                     ${list.map(l => {
                                         const s = getSchool(l.schoolId);
                                         return `<tr class="hover:bg-slate-50/70">
                                             <td class="p-3.5"><div class="font-bold text-slate-900">${esc(l.name)}</div><div class="text-[11px] text-slate-500">${s ? `${esc(s.name)} (${esc(s.npsn)})` : '-'}</div></td>
-                                            <td class="p-3.5 font-semibold">${Number(l.area||0).toLocaleString('id-ID')} m²</td>
-                                            <td class="p-3.5 font-mono text-[11px] text-[#154284]">${esc(l.certNo)}</td>
-                                            <td class="p-3.5">${esc(l.ownership)}</td>
-                                            <td class="p-3.5 text-right font-bold">${rp(l.value)}</td>
+                                            <td class="p-3.5 font-semibold whitespace-nowrap">${Number(l.area||0).toLocaleString('id-ID')} m²</td>
+                                            <td class="p-3.5">
+                                                <div class="font-mono text-[11px] text-[#154284]">${esc(l.certNo)}</div>
+                                                ${l.certImageUrl ? `<button type="button" data-action="open-cert-photo" data-id="${l.id}" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 hover:bg-[#154284] text-[#154284] hover:text-white text-[10px] font-bold transition-colors"><i data-lucide="file-check" class="w-3 h-3"></i>Lihat Pindaian Sertifikat</button>` : `<span class="text-[10px] text-slate-400">Belum ada lampiran</span>`}
+                                            </td>
+                                            <td class="p-3.5 space-y-1">
+                                                <div class="font-semibold text-slate-700">${esc(l.ownership)}</div>
+                                                <div>${legalBadge(l.legalStatus)}</div>
+                                            </td>
+                                            <td class="p-3.5 text-right font-bold whitespace-nowrap">${rp(l.value)}</td>
                                             ${canEdit ? `<td class="p-3.5 text-center whitespace-nowrap">
                                                 <button type="button" data-action="modal-lahan" data-id="${l.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                                                 <button type="button" data-action="delete-record" data-col="lands" data-id="${l.id}" data-mod="Bidang & Lahan" data-label="${esc(l.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
@@ -2996,6 +3068,92 @@
                 `;
             },
 
+            // 8B. LOG PEMELIHARAAN BERKALA (DANA BOS)
+            pemeliharaan() {
+                const list = [...scopedList(state.maintenances || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                const totalCost = list.reduce((s, m) => s + (Number(m.cost) || 0), 0);
+                const canEdit = isAdmin() || isOp();
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="space-y-4 animate-view">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
+                            <div class="text-xs text-slate-600">Total Pemeliharaan Rutin BOS: <strong class="text-slate-900">${list.length} Kegiatan</strong> · Total Biaya: <strong class="text-[#154284]">${rp(totalCost)}</strong></div>
+                            ${canEdit ? `<button type="button" data-action="modal-pemeliharaan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Catat Pemeliharaan BOS</button>` : ''}
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
+                                    <th class="p-3.5">Tanggal &amp; Sekolah</th><th class="p-3.5">Objek Gedung / Sarpras</th><th class="p-3.5">Jenis Pekerjaan</th><th class="p-3.5">Sumber Dana</th><th class="p-3.5 text-right">Biaya (Rp)</th>${canEdit ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
+                                </tr></thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    ${list.map(m => {
+                                        const s = getSchool(m.schoolId);
+                                        return `<tr class="hover:bg-slate-50/70">
+                                            <td class="p-3.5"><div class="font-bold text-slate-900">${fmtDate(m.date)}</div><div class="text-[11px] text-slate-500">${s ? esc(s.name) : '-'}</div></td>
+                                            <td class="p-3.5 font-semibold text-slate-800">${esc(m.buildingName)}</td>
+                                            <td class="p-3.5"><div class="font-bold text-[#154284]">${esc(m.workType)}</div><div class="text-[11px] text-slate-500 line-clamp-1">${esc(m.notes || '')}</div></td>
+                                            <td class="p-3.5"><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold text-[10px]">${esc(m.fundSource)}</span></td>
+                                            <td class="p-3.5 text-right font-bold whitespace-nowrap">${rp(m.cost)}</td>
+                                            ${canEdit ? `<td class="p-3.5 text-center whitespace-nowrap">
+                                                <button type="button" data-action="modal-pemeliharaan" data-id="${m.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                                <button type="button" data-action="delete-record" data-col="maintenances" data-id="${m.id}" data-mod="Pemeliharaan BOS" data-label="${esc(m.workType)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                            </td>` : ''}
+                                        </tr>`;
+                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Belum ada catatan pemeliharaan berkala Dana BOS.</td></tr>`}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            },
+
+            // 8C. LAPORAN DARURAT / KEBENCANAAN (FOTO GPS WAJIB + NOTIF WA)
+            darurat() {
+                const list = [...scopedList(state.emergencies || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                const canReport = isAdmin() || isOp() || isVerifKec();
+                const canHandle = isAdmin() || isAnyVerif();
+                const sevCls = { 'Kritis': 'bg-rose-600 text-white', 'Tinggi': 'bg-orange-500 text-white', 'Sedang': 'bg-amber-400 text-slate-950' };
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="space-y-4 animate-view">
+                        <div class="bg-white p-4 rounded-2xl border border-rose-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
+                            <div class="text-xs text-slate-700">Total Laporan Darurat: <strong class="text-rose-700">${list.length} Laporan</strong> (${list.filter(e => e.status !== 'Tertangani').length} Belum Tertangani)</div>
+                            ${canReport ? `<button type="button" data-action="modal-darurat" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs"><i data-lucide="siren" class="w-3.5 h-3.5"></i>Buat Laporan Darurat (Foto GPS)</button>` : ''}
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            ${list.map(em => {
+                                const s = getSchool(em.schoolId);
+                                return `<div class="bg-white rounded-2xl border ${em.status !== 'Tertangani' ? 'border-rose-300' : 'border-slate-200/80'} shadow-soft overflow-hidden flex flex-col">
+                                    <div data-action="open-emg-photo" data-id="${em.id}" class="relative h-48 bg-slate-900 overflow-hidden cursor-pointer group">
+                                        <img src="${esc(em.imageUrl)}" onerror="this.src='https://placehold.co/800x450/be123c/ffffff?text=Foto+Darurat'" alt="${esc(em.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                        <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${sevCls[em.severity] || 'bg-rose-600 text-white'}">${esc(em.severity)}</span>
+                                            ${statusBadge(em.status)}
+                                        </div>
+                                        <span class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded bg-slate-950/75 text-white text-[10px] font-mono">${fmtDate(em.date)}</span>
+                                    </div>
+                                    <div class="p-5 flex-1 flex flex-col justify-between gap-3 text-xs">
+                                        <div class="space-y-1.5">
+                                            <div class="text-[11px] font-bold text-rose-700 uppercase">${esc(em.incidentType)}</div>
+                                            <h4 class="font-extrabold text-sm text-slate-900">${esc(em.title)}</h4>
+                                            <div class="text-[#154284] font-semibold">${s ? `${esc(s.name)} (Kec. ${esc(s.kecamatan)})` : '-'} · Terdampak: ${esc(em.affectedRooms || '-')}</div>
+                                            ${em.gpsLabel ? `<div class="text-[10px] text-emerald-700 font-mono flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i>${esc(em.gpsLabel)}</div>` : ''}
+                                            <p class="text-slate-600 leading-relaxed">${esc(em.description)}</p>
+                                            ${em.actionNote ? `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900"><strong>Tindak Lanjut:</strong> ${esc(em.actionNote)}</div>` : ''}
+                                        </div>
+                                        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                            <button type="button" data-action="wa-notify-darurat" data-id="${em.id}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Kirim WA Darurat</button>
+                                            <div class="flex items-center gap-1.5">
+                                                ${canHandle ? `<button type="button" data-action="modal-handle-darurat" data-id="${em.id}" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-[#154284] text-white text-xs font-semibold">Update Penanganan</button>` : ''}
+                                                ${(isAdmin() || isOp()) ? `<button type="button" data-action="delete-record" data-col="emergencies" data-id="${em.id}" data-mod="Laporan Darurat" data-label="${esc(em.title)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>`;
+                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-emerald-700 font-semibold">Tidak ada laporan darurat atau kebencanaan aktif.</div>`}
+                        </div>
+                    </div>
+                `;
+            },
+
             // 9. BUKU INDUK KIB (A–F + VERIFIKASI + PAGINASI + EKSPOR CSV)
             kib() {
                 const list = getFilteredKib();
@@ -3166,6 +3324,7 @@
                                         <div class="flex items-center gap-2">
                                             ${(isAdmin() && p.status === 'Disetujui' && !p.projectId) ? `<button type="button" data-action="workflow-proyek-from-usulan" data-id="${p.id}" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Jadikan Proyek →</button>` : ''}
                                             ${p.projectId ? `<span class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold">✓ Sudah Jadi Proyek</span>` : ''}
+                                            <button type="button" data-action="wa-notify-usulan" data-id="${p.id}" title="Kirim Notifikasi via WhatsApp" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-bold inline-flex items-center gap-1 transition-colors"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>WA</button>
                                             ${canReview ? `<button type="button" data-action="modal-review-usulan" data-id="${p.id}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-[#154284] text-white text-xs font-semibold">${isVerifKec() ? 'Rekomendasi Kec.' : 'Pengesahan Final'}</button>` : ''}
                                         </div>
                                     </div>
@@ -3234,9 +3393,12 @@
                                             }).join('')}
                                         </div>
                                     </div>
-                                    <div class="pt-3 border-t border-slate-100 flex justify-between text-xs">
+                                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                                         <span>Pagu: <strong>${rp(p.budget)}</strong></span>
-                                        <span class="text-slate-500">Target: ${fmtDate(p.targetDate)}</span>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-slate-500">Target: ${fmtDate(p.targetDate)}</span>
+                                            <button type="button" data-action="wa-notify-proyek" data-id="${p.id}" title="Kirim Update/Pengingat Proyek via WhatsApp" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"><i data-lucide="message-circle" class="w-3 h-3"></i>WA</button>
+                                        </div>
                                     </div>
                                 </div>`;
                             }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Belum ada paket proyek.</div>`}
@@ -3267,6 +3429,12 @@
                                     <option value="A4" ${state.filters.printPaper === 'A4' ? 'selected' : ''}>Kertas A4</option>
                                     <option value="F4" ${state.filters.printPaper === 'F4' ? 'selected' : ''}>Kertas Folio (F4)</option>
                                 </select>
+                                <button type="button" data-action="open-bar-semester" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+                                    <i data-lucide="file-signature" class="w-4 h-4"></i>BAR Semesteran + TTD
+                                </button>
+                                <button type="button" data-action="export-ebmd-xlsx" class="px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+                                    <i data-lucide="table-2" class="w-4 h-4"></i>Ekspor e-BMD
+                                </button>
                                 <button type="button" data-action="export-multisheet-xlsx" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
                                     <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Excel 5-Sheet
                                 </button>
@@ -4301,6 +4469,146 @@ service cloud.firestore {
             }
         }
 
+        // --- Impor Profil Sarpras Dapodik (.xlsx) Multi-Sheet (Tanah, Bangunan, Ruang) ---
+        async function handleDapodikImport(file) {
+            if (!window.XLSX) return showToast('Library Excel (SheetJS) belum termuat.', 'error');
+            try {
+                const buf = await file.arrayBuffer();
+                const wb = XLSX.read(buf, { type: 'array' });
+                const touchedShards = new Set();
+                let cntLand = 0, cntBld = 0, cntRoom = 0;
+
+                const resolveSid = (row) => {
+                    if (isOp()) return state.sessionUser.schoolId;
+                    const npsn = String(row['NPSN'] || row['npsn'] || '').trim();
+                    if (npsn) {
+                        const f = state.schools.find(s => String(s.npsn) === npsn);
+                        if (f) return f.id;
+                    }
+                    return scopedSchools()[0]?.id || state.schools[0]?.id || '';
+                };
+                const normCond = (raw) => {
+                    const s = String(raw || '').toLowerCase();
+                    if (s.includes('berat')) return 'Rusak Berat';
+                    if (s.includes('sedang')) return 'Rusak Sedang';
+                    if (s.includes('ringan')) return 'Rusak Ringan';
+                    return 'Baik';
+                };
+
+                for (const sName of wb.SheetNames) {
+                    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sName], { defval: '' });
+                    if (!rows.length) continue;
+                    const lowName = sName.toLowerCase();
+                    const keys = Object.keys(rows[0] || {}).join(' ').toLowerCase();
+
+                    if (lowName.includes('tanah') || lowName.includes('lahan') || keys.includes('luas tanah') || keys.includes('no sertifikat')) {
+                        for (const r of rows) {
+                            const name = String(r['Nama Tanah'] || r['Nama Lahan'] || r['Nama Prasarana'] || r['Nama'] || '').trim();
+                            const sid = resolveSid(r);
+                            if (!name || !sid) continue;
+                            state.lands.unshift({
+                                id: `lnd-dpd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                                schoolId: sid,
+                                name,
+                                area: Number(String(r['Luas Tanah'] || r['Luas Lahan'] || r['Luas (m2)'] || r['Luas'] || 0).replace(/[^\d.]/g, '')) || 0,
+                                certNo: String(r['No Sertifikat'] || r['Nomor Sertifikat'] || r['No. Sertifikat'] || 'DAPODIK').trim(),
+                                ownership: String(r['Kepemilikan'] || r['Status Kepemilikan'] || 'Hak Pakai Pemkab').trim(),
+                                legalStatus: 'Aman / Bersertifikat',
+                                value: Number(String(r['Nilai Perolehan'] || r['Nilai Aset'] || 0).replace(/[^\d]/g, '')) || 0,
+                                updatedAt: new Date().toISOString()
+                            });
+                            touchedShards.add(`sch_${sid}`);
+                            cntLand++;
+                        }
+                    } else if (lowName.includes('bangunan') || lowName.includes('gedung') || keys.includes('tahun bangun') || keys.includes('jml lantai')) {
+                        for (const r of rows) {
+                            const name = String(r['Nama Bangunan'] || r['Nama Gedung'] || r['Nama'] || '').trim();
+                            const sid = resolveSid(r);
+                            if (!name || !sid) continue;
+                            const cond = normCond(r['Kondisi'] || r['Status Kondisi']);
+                            state.buildings.unshift({
+                                id: `bld-dpd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                                schoolId: sid,
+                                name,
+                                area: Number(String(r['Luas Bangunan'] || r['Luas Tapak'] || r['Luas'] || 100).replace(/[^\d.]/g, '')) || 100,
+                                floors: Number(r['Jml Lantai'] || r['Jumlah Lantai'] || r['Lantai'] || 1) || 1,
+                                year: Number(r['Tahun Bangun'] || r['Tahun'] || 2015) || 2015,
+                                condition: cond,
+                                damagePct: Number(r['Persentase Kerusakan'] || (cond === 'Rusak Berat' ? 50 : cond === 'Rusak Sedang' ? 35 : cond === 'Rusak Ringan' ? 15 : 0)) || 0,
+                                updatedAt: new Date().toISOString()
+                            });
+                            touchedShards.add(`sch_${sid}`);
+                            cntBld++;
+                        }
+                    } else if (lowName.includes('ruang') || keys.includes('jenis prasarana') || keys.includes('nama ruang')) {
+                        for (const r of rows) {
+                            const name = String(r['Nama Ruang'] || r['Nama Prasarana'] || r['Nama'] || '').trim();
+                            const sid = resolveSid(r);
+                            if (!name || !sid) continue;
+                            state.rooms.unshift({
+                                id: `rm-dpd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                                schoolId: sid,
+                                name,
+                                type: String(r['Jenis Prasarana'] || r['Jenis Ruang'] || 'Ruang Kelas').trim(),
+                                capacity: Number(r['Kapasitas'] || 28) || 28,
+                                condition: normCond(r['Kondisi'] || r['Status Kondisi']),
+                                updatedAt: new Date().toISOString()
+                            });
+                            touchedShards.add(`sch_${sid}`);
+                            cntRoom++;
+                        }
+                    }
+                }
+
+                const total = cntLand + cntBld + cntRoom;
+                if (total > 0) {
+                    touchedShards.forEach(sk => scheduleShardSync(sk));
+                    await logAudit('IMPOR_DAPODIK', 'Bidang & Lahan', `Impor Sarpras Dapodik (${file.name}): ${cntLand} Lahan, ${cntBld} Gedung, ${cntRoom} Ruang.`);
+                    renderActiveView();
+                    showToast(`Impor Dapodik berhasil: ${cntLand} Lahan, ${cntBld} Gedung, ${cntRoom} Ruang!`, 'success');
+                } else {
+                    showToast('Tidak ditemukan sheet/kolom Tanah, Bangunan, atau Ruang yang valid pada file Dapodik.', 'error');
+                }
+            } catch (err) {
+                showToast('Gagal mengimpor file Dapodik: ' + err.message, 'error');
+            }
+        }
+
+        // --- Ekspor Standar e-BMD / Permendagri 47/2021 (.xlsx) ---
+        function exportEbmdWorkbook() {
+            if (!window.XLSX) return showToast('Library SheetJS belum termuat.', 'error');
+            const assets = scopedList(state.kibAssets);
+            if (!assets.length) return showToast('Tidak ada data KIB untuk diekspor ke format e-BMD.', 'error');
+            const rows = assets.map((a, i) => {
+                const s = getSchool(a.schoolId);
+                const bv = calcAssetBookValue(a);
+                const orig = Number(a.value) || 0;
+                return {
+                    No: i + 1,
+                    Kode_Barang_108: a.code,
+                    Nama_Barang: a.name,
+                    Golongan_KIB: a.category,
+                    NPSN: s?.npsn || '',
+                    Unit_Kerja_Sekolah: s?.name || '',
+                    Kecamatan: s?.kecamatan || '',
+                    Tahun_Perolehan: a.year,
+                    Volume_Satuan: a.quantity,
+                    Harga_Perolehan_Rp: orig,
+                    Akumulasi_Penyusutan_Rp: Math.max(0, orig - bv.bookValue),
+                    Nilai_Buku_Rp: bv.bookValue,
+                    Kondisi_Fisik: a.condition,
+                    Status_Verifikasi: a.verificationStatus,
+                    Hasil_Sensus_Opname: a.stockOpname || 'Belum Disensus'
+                };
+            });
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'eBMD_Permendagri47');
+            const fname = `e-TANEYAN_eBMD_Permendagri47_TA${state.settings.tahunAnggaran}.xlsx`;
+            XLSX.writeFile(wb, fname);
+            logAudit('EKSPOR_EBMD', 'Rekapitulasi Cetak', `Mengekspor format e-BMD Permendagri 47/2021 (${rows.length} aset).`);
+            showToast(`File ${fname} berhasil diunduh.`, 'success');
+        }
+
         // --- Enkripsi AES-256-GCM (Web Crypto + Fallback XOR-SHA256) untuk Backup ---
         async function encryptTextWithPass(plainText, pass) {
             if (window.crypto && window.crypto.subtle) {
@@ -4755,6 +5063,24 @@ service cloud.firestore {
                     <tr><td class="p-2 border border-slate-300 font-semibold">Sekolah Tujuan (Pihak II)</td><td class="p-2 border border-slate-300 font-bold text-emerald-700">${st ? `${esc(st.name)} (NPSN ${esc(st.npsn)})` : '-'}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Volume / Nilai Aset</td><td class="p-2 border border-slate-300">${esc(m.quantity)} · ${rp(m.value)}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Alasan Mutasi &amp; Tanggal</td><td class="p-2 border border-slate-300">${esc(m.reason)} (${fmtDate(m.date)})</td></tr>
+                `;
+            } else if (type === 'bar') {
+                const schools = scopedSchools();
+                const assets = scopedList(state.kibAssets);
+                const totalOrig = assets.reduce((s, a) => s + (Number(a.value) || 0), 0);
+                const totalBook = assets.reduce((s, a) => s + calcAssetBookValue(a).bookValue, 0);
+                const sem = new Date().getMonth() < 6 ? 'Semester I' : 'Semester II';
+                sch = isOp() ? schools[0] : null;
+                party1Role = 'Pejabat Penatausahaan BMD / Dinas Pendidikan';
+                party1Name = state.settings.kepalaDinas;
+                title = `BERITA ACARA REKONSILIASI (BAR) BMD ${sem.toUpperCase()} TA ${state.settings.tahunAnggaran}`;
+                summaryText = `Rekonsiliasi ${schools.length} Sekolah · ${assets.length} Aset KIB · Perolehan ${rpCompact(totalOrig)} · Nilai Buku ${rpCompact(totalBook)}`;
+                rowsHtml = `
+                    <tr><td class="p-2 border border-slate-300 font-semibold w-1/3">Cakupan Rekonsiliasi</td><td class="p-2 border border-slate-300 font-bold">${isOp() && sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : isVerifKec() ? `Wilayah Kecamatan ${esc(state.sessionUser.kecamatan || '-')} (${schools.length} Sekolah)` : `Seluruh Satuan Pendidikan Kab. Sampang (${schools.length} Sekolah)`}</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Periode / Regulasi</td><td class="p-2 border border-slate-300">${sem} Tahun Anggaran ${esc(state.settings.tahunAnggaran)} · Standar Permendagri 47/2021</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Total Item KIB A–F</td><td class="p-2 border border-slate-300 font-bold">${assets.length.toLocaleString('id-ID')} Item (${assets.filter(a => a.verificationStatus === 'Terverifikasi').length} Terverifikasi)</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Total Nilai Perolehan</td><td class="p-2 border border-slate-300 font-extrabold text-[#154284]">${rp(totalOrig)}</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Total Nilai Buku (Neto)</td><td class="p-2 border border-slate-300 font-extrabold text-emerald-700">${rp(totalBook)}</td></tr>
                 `;
             } else {
                 const d = state.disposals.find(x => x.id === id);
@@ -5399,12 +5725,26 @@ service cloud.firestore {
                     schoolSelectField(it.schoolId),
                     { name: 'name', label: 'Nama Bidang Lahan', value: it.name || '', req: true },
                     { name: 'area', label: 'Luas (m²)', type: 'number', value: it.area || '', req: true },
-                    { name: 'certNo', label: 'Nomor Sertifikat', value: it.certNo || '', req: true },
+                    { name: 'certNo', label: 'Nomor Sertifikat / Letter C / Hibah', value: it.certNo || '', req: true },
                     { name: 'ownership', label: 'Status Hak', type: 'select', options: ['Hak Pakai Pemkab', 'Hibah Desa', 'Wakaf', 'Pinjam Pakai'], value: it.ownership || 'Hak Pakai Pemkab' },
-                    { name: 'value', label: 'Nilai Aset (Rp)', type: 'number', value: it.value || 0, req: true }
-                ], async (fd) => {
-                    await saveRecord('lands', id, { ...fd, area: Number(fd.area), value: Number(fd.value) }, id ? 'UBAH' : 'TAMBAH', 'Bidang & Lahan', `${id ? 'Ubah' : 'Tambah'} lahan "${fd.name}".`);
-                    showToast('Data bidang & lahan tersimpan.', 'success');
+                    { name: 'legalStatus', label: 'Status Legalitas / Sengketa', type: 'select', options: ['Aman / Bersertifikat', 'Proses BPN', 'Sengketa / Bermasalah'], value: it.legalStatus || 'Aman / Bersertifikat' },
+                    { name: 'value', label: 'Nilai Aset (Rp)', type: 'number', value: it.value || 0, req: true },
+                    { name: 'certFile', label: 'Lampiran Pindaian Sertifikat (Gambar, Opsional)', type: 'file', accept: 'image/*' }
+                ], async (fd, formEl) => {
+                    let certImageUrl = it.certImageUrl || '';
+                    const inp = formEl.querySelector('input[type="file"]');
+                    if (inp?.files?.[0]) {
+                        showToast('Mengompresi pindaian sertifikat lahan...', 'info');
+                        const sch = getSchool(fd.schoolId);
+                        certImageUrl = await compressImageFile(inp.files[0], {
+                            schoolName: `SERTIFIKAT: ${sch?.name || 'Lahan'}`,
+                            npsn: sch?.npsn || '-',
+                            gpsLabel: fd.certNo || '-',
+                            timestamp: new Date().toLocaleDateString('id-ID')
+                        });
+                    }
+                    await saveRecord('lands', id, { ...fd, area: Number(fd.area), value: Number(fd.value), certImageUrl }, id ? 'UBAH' : 'TAMBAH', 'Bidang & Lahan', `${id ? 'Ubah' : 'Tambah'} lahan "${fd.name}" (${fd.legalStatus}).`);
+                    showToast('Data bidang, legalitas & lampiran sertifikat tersimpan.', 'success');
                 });
             } else if (action === 'modal-gedung') {
                 const it = id ? state.buildings.find(x => x.id === id) : {};
@@ -5636,6 +5976,63 @@ service cloud.firestore {
                 document.getElementById('crudModalFields').appendChild(pickerWrap);
                 refreshIcons();
                 initSchoolMapPicker(it.lat || -7.187, it.lng || 113.239);
+            } else if (action === 'modal-pemeliharaan') {
+                const it = id ? (state.maintenances || []).find(x => x.id === id) : {};
+                openCrudModal(id ? 'Edit Log Pemeliharaan BOS' : 'Catat Pemeliharaan Berkala (Dana BOS)', [
+                    schoolSelectField(it.schoolId),
+                    { name: 'buildingName', label: 'Nama Gedung / Objek Sarpras', value: it.buildingName || '', req: true },
+                    { name: 'workType', label: 'Jenis Pekerjaan', value: it.workType || '', req: true },
+                    { name: 'fundSource', label: 'Sumber Dana', type: 'select', options: ['BOS Reguler', 'BOS Kinerja', 'Komite / Swadaya', 'APBD Pemeliharaan'], value: it.fundSource || 'BOS Reguler' },
+                    { name: 'cost', label: 'Biaya Pemeliharaan (Rp)', type: 'number', value: it.cost || 0, req: true },
+                    { name: 'date', label: 'Tanggal Pelaksanaan', type: 'date', value: it.date || new Date().toISOString().slice(0, 10), req: true },
+                    { name: 'notes', label: 'Uraian Singkat Pekerjaan', type: 'textarea', value: it.notes || '', full: true }
+                ], async (fd) => {
+                    await saveRecord('maintenances', id, { ...fd, cost: Number(fd.cost) }, id ? 'UBAH' : 'TAMBAH', 'Pemeliharaan BOS', `${id ? 'Ubah' : 'Catat'} pemeliharaan "${fd.workType}" (${rp(fd.cost)}).`);
+                    showToast('Log pemeliharaan berkala BOS tersimpan.', 'success');
+                });
+            } else if (action === 'modal-darurat') {
+                openCrudModal('Buat Laporan Darurat / Kebencanaan (Foto GPS Wajib)', [
+                    schoolSelectField(),
+                    { name: 'incidentType', label: 'Jenis Kejadian', type: 'select', options: ['Atap / Plafon Ambruk', 'Angin Kencang / Puting Beliung', 'Banjir / Genangan', 'Kebakaran', 'Retak Struktur / Gempa', 'Lainnya'], value: 'Atap / Plafon Ambruk' },
+                    { name: 'severity', label: 'Tingkat Kegawatan', type: 'select', options: ['Kritis', 'Tinggi', 'Sedang'], value: 'Kritis' },
+                    { name: 'title', label: 'Judul Laporan Singkat', value: '', req: true },
+                    { name: 'affectedRooms', label: 'Ruang / Bagian Terdampak', value: '', req: true },
+                    { name: 'file', label: 'Foto Bukti Lapangan (Wajib, Auto-Watermark GPS)', type: 'file', accept: 'image/*', req: true },
+                    { name: 'description', label: 'Kronologi & Dampak terhadap KBM', type: 'textarea', value: '', req: true, full: true }
+                ], async (fd, formEl) => {
+                    const inp = formEl.querySelector('input[type="file"]');
+                    if (!inp?.files?.[0]) return showToast('Foto bukti lapangan wajib diunggah untuk laporan darurat.', 'error');
+                    showToast('Mengambil GPS & memproses foto darurat...', 'info');
+                    const sch = getSchool(fd.schoolId);
+                    const pos = await getCurrentPositionSafe();
+                    const lat = pos ? pos.lat.toFixed(5) : (sch?.lat ?? '-7.18700');
+                    const lng = pos ? pos.lng.toFixed(5) : (sch?.lng ?? '113.23900');
+                    const gpsLabel = pos ? `${lat}, ${lng} (±${pos.acc}m)` : `${lat}, ${lng} (GIS Sekolah)`;
+                    const timestamp = new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+                    const imgData = await compressImageFile(inp.files[0], {
+                        schoolName: `DARURAT: ${sch?.name || 'Sekolah'}`,
+                        npsn: sch?.npsn || '-',
+                        gpsLabel,
+                        timestamp
+                    });
+                    await saveRecord('emergencies', null, {
+                        schoolId: fd.schoolId, incidentType: fd.incidentType, severity: fd.severity,
+                        title: fd.title, affectedRooms: fd.affectedRooms, description: fd.description,
+                        imageUrl: imgData, gpsLabel, status: 'Dilaporkan', actionNote: '',
+                        date: new Date().toISOString().slice(0, 10)
+                    }, 'DARURAT', 'Laporan Darurat', `Laporan darurat (${fd.severity}): "${fd.title}".`);
+                    showToast('Laporan darurat berhasil dikirim & peringatan merah aktif di Beranda!', 'success');
+                });
+            } else if (action === 'modal-handle-darurat') {
+                const it = (state.emergencies || []).find(x => x.id === id);
+                if (!it) return;
+                openCrudModal(`Tindak Lanjut Darurat: ${it.title}`, [
+                    { name: 'status', label: 'Status Penanganan', type: 'select', options: ['Dilaporkan', 'Ditinjau', 'Tertangani'], value: it.status || 'Ditinjau', full: true },
+                    { name: 'actionNote', label: 'Catatan Tindak Lanjut Lapangan', type: 'textarea', value: it.actionNote || '', req: true, full: true }
+                ], async (fd) => {
+                    await saveRecord('emergencies', id, fd, 'PENANGANAN_DARURAT', 'Laporan Darurat', `Update penanganan "${it.title}": ${fd.status}.`);
+                    showToast('Status penanganan darurat diperbarui.', 'success');
+                });
             } else if (action === 'modal-user') {
                 const it = id ? state.users.find(x => x.id === id) : {};
                 openCrudModal(id ? 'Edit Akun Pengguna' : 'Buat Akun Pengguna Baru (Firebase Email Auth)', [
@@ -6000,6 +6397,49 @@ service cloud.firestore {
                 } else {
                     showToast('Aplikasi sudah terpasang atau gunakan menu browser → Tambahkan ke Layar Utama.', 'info');
                 }
+            } else if (act === 'wa-notify-usulan') {
+                const p = state.proposals.find(x => x.id === actBtn.dataset.id);
+                if (!p) return;
+                const s = getSchool(p.schoolId);
+                const msg = `*NOTIFIKASI e-TANEYAN — PENGAJUAN REHAB*\nSekolah: ${s ? `${s.name} (NPSN ${s.npsn})` : '-'}\nKecamatan: ${s?.kecamatan || '-'}\nUsulan: ${p.title}\nEstimasi RAB: ${rp(p.budget)}\nSkor Prioritas: ${p.priorityScore || 0}/100\nStatus: *${p.status}*${p.noteKec ? `\nCatatan Kec.: ${p.noteKec}` : ''}${p.note ? `\nCatatan Dinas: ${p.note}` : ''}\n\nMohon ditindaklanjuti melalui portal e-TANEYAN.`;
+                openWhatsAppNotify(s?.phone || '', msg);
+            } else if (act === 'wa-notify-proyek') {
+                const p = state.projects.find(x => x.id === actBtn.dataset.id);
+                if (!p) return;
+                const s = getSchool(p.schoolId);
+                const msg = `*NOTIFIKASI e-TANEYAN — PROGRES PROYEK*\nSekolah: ${s ? `${s.name} (NPSN ${s.npsn})` : '-'}\nPaket: ${p.title}\nSumber Dana: ${p.source}\nPagu: ${rp(p.budget)}\nKontraktor: ${p.contractor}\nProgres Fisik: *${p.progress}%* (${p.status})\nTarget Selesai: ${fmtDate(p.targetDate)}\n\nMohon segera memperbarui progres & dokumentasi foto lapangan di e-TANEYAN.`;
+                openWhatsAppNotify(s?.phone || '', msg);
+            } else if (act === 'wa-notify-darurat') {
+                const em = (state.emergencies || []).find(x => x.id === actBtn.dataset.id);
+                if (!em) return;
+                const s = getSchool(em.schoolId);
+                const msg = `🚨 *LAPORAN DARURAT / KEBENCANAAN e-TANEYAN* 🚨\nTingkat: *${em.severity}* (${em.status})\nSekolah: ${s ? `${s.name} (NPSN ${s.npsn})` : '-'}\nKecamatan: ${s?.kecamatan || '-'}\nKejadian: ${em.incidentType}\nJudul: ${em.title}\nTerdampak: ${em.affectedRooms || '-'}\nGPS: ${em.gpsLabel || '-'}\nKronologi: ${em.description}\n\nMohon segera dilakukan peninjauan lapangan.`;
+                openWhatsAppNotify(s?.phone || '', msg);
+            } else if (act === 'open-emg-photo') {
+                const em = (state.emergencies || []).find(x => x.id === actBtn.dataset.id);
+                if (!em) return;
+                const s = getSchool(em.schoolId);
+                document.getElementById('lightboxTitle').textContent = `DARURAT: ${em.title}`;
+                document.getElementById('lightboxSub').textContent = `${s ? s.name : '-'} · ${em.incidentType} · ${fmtDate(em.date)}`;
+                document.getElementById('lightboxImg').src = em.imageUrl;
+                document.getElementById('lightboxCaption').textContent = em.description || '';
+                openModal('lightboxModal');
+            } else if (act === 'import-dapodik-xlsx') {
+                document.getElementById('dapodikXlsxInput')?.click();
+            } else if (act === 'open-cert-photo') {
+                const l = state.lands.find(x => x.id === actBtn.dataset.id);
+                if (!l || !l.certImageUrl) return;
+                const s = getSchool(l.schoolId);
+                document.getElementById('lightboxTitle').textContent = `Sertifikat Lahan: ${l.name}`;
+                document.getElementById('lightboxSub').textContent = `${s ? s.name : '-'} · No. ${l.certNo} · ${l.legalStatus || 'Aman / Bersertifikat'}`;
+                document.getElementById('lightboxImg').src = l.certImageUrl;
+                document.getElementById('lightboxCaption').textContent = `Status Hak: ${l.ownership} · Luas: ${Number(l.area || 0).toLocaleString('id-ID')} m² · Nilai: ${rp(l.value)}`;
+                openModal('lightboxModal');
+            } else if (act === 'export-ebmd-xlsx') {
+                exportEbmdWorkbook();
+            } else if (act === 'open-bar-semester') {
+                const semKey = `${state.settings.tahunAnggaran}-${new Date().getMonth() < 6 ? 'S1' : 'S2'}-${isOp() ? state.sessionUser.schoolId : 'KAB'}`;
+                openBapModal('bar', semKey);
             } else if (act === 'open-dev-info') {
                 openModal('devInfoModal');
             } else if (act.startsWith('modal-')) {
@@ -6110,6 +6550,11 @@ service cloud.firestore {
 
         document.addEventListener('change', async (e) => {
             const t = e.target;
+            if (t.id === 'dapodikXlsxInput' && t.files?.[0]) {
+                await handleDapodikImport(t.files[0]);
+                t.value = '';
+                return;
+            }
             if (t.id === 'kibXlsxInput' && t.files?.[0]) {
                 await handleXlsxImport(t.files[0], 'kib');
                 t.value = '';
