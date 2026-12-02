@@ -1034,9 +1034,41 @@
             return {};
         }
 
+        function sanitizeLegacyKorwilText(val) {
+            if (typeof val !== 'string') return val;
+            return val.replace(/korwilbidik/gi, 'PIC').replace(/\bkorwil\b/gi, 'PIC');
+        }
+
+        let hasMigratedKorwilMaster = false;
+        function migrateLegacyKorwilInMaster() {
+            let changed = false;
+            if (Array.isArray(state.regions)) {
+                state.regions.forEach(r => {
+                    if (typeof r.koordinator === 'string' && /korwil/i.test(r.koordinator)) {
+                        r.koordinator = sanitizeLegacyKorwilText(r.koordinator);
+                        changed = true;
+                    }
+                    if (typeof r.wilayah === 'string' && /korwil/i.test(r.wilayah)) {
+                        r.wilayah = sanitizeLegacyKorwilText(r.wilayah);
+                        changed = true;
+                    }
+                });
+            }
+            if (Array.isArray(state.auditLogs)) {
+                state.auditLogs.forEach(l => {
+                    if (typeof l.detail === 'string' && /korwil/i.test(l.detail)) {
+                        l.detail = sanitizeLegacyKorwilText(l.detail);
+                        changed = true;
+                    }
+                });
+            }
+            return changed;
+        }
+
         function applyShardData(shardKey, data) {
             if (!data) return;
             isApplyingRemote = true;
+            let migratedMaster = false;
             if (shardKey === 'master') {
                 MASTER_KEYS.forEach(k => {
                     if (data[k] !== undefined) {
@@ -1044,8 +1076,12 @@
                         else state[k] = data[k];
                     }
                 });
+                migratedMaster = migrateLegacyKorwilInMaster();
             } else if (shardKey === 'auth' && Array.isArray(data.users)) {
-                state.users = data.users;
+                state.users = data.users.map(u => ({
+                    ...u,
+                    name: sanitizeLegacyKorwilText(u.name || '')
+                }));
                 if (state.sessionUser) {
                     const updatedMe = state.users.find(u => u.id === state.sessionUser.id);
                     if (updatedMe) { state.sessionUser = updatedMe; updateUserChrome(); }
@@ -1062,6 +1098,10 @@
                 state.galleries = [...state.galleries.filter(x => x.schoolId !== sid), ...data.galleries];
             }
             isApplyingRemote = false;
+            if (migratedMaster && !hasMigratedKorwilMaster && useCloud && fbUser) {
+                hasMigratedKorwilMaster = true;
+                scheduleShardSync('master');
+            }
             if (state.sessionUser && state.activeTab !== 'peta') renderActiveView();
         }
 
@@ -4066,6 +4106,7 @@ service cloud.firestore {
                 openConfirm('Pulihkan Seluruh Database?', `Data saat ini akan ditimpa dengan cadangan tanggal ${fmtDateTime(parsed.exportedAt)} (${data.schools.length} sekolah, ${(data.kibAssets || []).length} KIB).`, async () => {
                     isApplyingRemote = true;
                     ALL_BACKUP_KEYS.forEach(k => { if (data[k] !== undefined) state[k] = data[k]; });
+                    migrateLegacyKorwilInMaster();
                     isApplyingRemote = false;
                     await logAudit('RESTORE', 'Konfigurasi Dinas', `Memulihkan database penuh dari file "${file.name}".`);
                     await pushAllShards();
