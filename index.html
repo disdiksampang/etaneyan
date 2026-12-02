@@ -848,7 +848,7 @@
             }
         };
 
-        let chartCond = null, chartKib = null, chartTrend = null, leafletMap = null, leafletLayer = null;
+        let chartCond = null, chartKib = null, chartKec = null, chartTrend = null, leafletMap = null, leafletLayer = null;
         let activeCrudHandler = null;
         let activeConfirmHandler = null;
 
@@ -2108,6 +2108,20 @@
                             </div>
                         </div>
 
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">Grafik Kondisi &amp; Kerusakan Bangunan per Kecamatan</h3>
+                                    <p class="text-xs text-slate-500">Sebaran jumlah gedung (Baik, Rusak Ringan, Rusak Sedang, Rusak Berat) di setiap kecamatan</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="chartKecSummary" class="text-[11px] font-semibold text-slate-500"></span>
+                                    <button type="button" data-menu="peta" class="text-xs font-bold text-[#154284] hover:underline">Lihat Peta GIS →</button>
+                                </div>
+                            </div>
+                            <div class="relative h-[290px]"><canvas id="chartKecCanvas"></canvas></div>
+                        </div>
+
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
                             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
                                 <h3 class="font-bold text-slate-900 text-sm">Tabel Prioritas Perbaikan Bangunan</h3>
@@ -2207,6 +2221,60 @@
                             datasets: [{ label: 'Nilai (Juta Rp)', data: vals, backgroundColor: '#154284', borderRadius: 8, maxBarThickness: 42 }]
                         },
                         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } }
+                    });
+                }
+
+                if (chartKec) { chartKec.destroy(); chartKec = null; }
+                const cKec = document.getElementById('chartKecCanvas');
+                if (cKec && window.Chart) {
+                    const kecOrder = (isOp() || isVerifKec())
+                        ? [...new Set(schools.map(s => s.kecamatan).filter(Boolean))]
+                        : [...new Set([...state.regions.map(r => r.kecamatan), ...schools.map(s => s.kecamatan)].filter(Boolean))];
+                    const kecStats = kecOrder.map(kec => {
+                        const kecSchoolIds = new Set(schools.filter(s => String(s.kecamatan || '').toLowerCase() === String(kec).toLowerCase()).map(s => s.id));
+                        const kb = buildings.filter(b => kecSchoolIds.has(b.schoolId));
+                        const baik = kb.filter(b => b.condition === 'Baik').length;
+                        const ringan = kb.filter(b => b.condition === 'Rusak Ringan').length;
+                        const sedang = kb.filter(b => b.condition === 'Rusak Sedang').length;
+                        const berat = kb.filter(b => b.condition === 'Rusak Berat').length;
+                        return { kec, baik, ringan, sedang, berat, rusakKritis: berat + sedang, total: kb.length };
+                    }).sort((a, b) => (b.rusakKritis - a.rusakKritis) || (b.total - a.total) || a.kec.localeCompare(b.kec));
+
+                    const kecKritisCnt = kecStats.filter(k => k.rusakKritis > 0).length;
+                    const sumEl = document.getElementById('chartKecSummary');
+                    if (sumEl) sumEl.textContent = `${kecStats.length} Kecamatan · ${kecKritisCnt} kec. memiliki rusak sedang/berat`;
+
+                    chartKec = new Chart(cKec.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: kecStats.map(k => k.kec),
+                            datasets: [
+                                { label: 'Rusak Berat', data: kecStats.map(k => k.berat), backgroundColor: '#e11d48', borderRadius: 4, maxBarThickness: 32 },
+                                { label: 'Rusak Sedang', data: kecStats.map(k => k.sedang), backgroundColor: '#f97316', borderRadius: 4, maxBarThickness: 32 },
+                                { label: 'Rusak Ringan', data: kecStats.map(k => k.ringan), backgroundColor: '#f59e0b', borderRadius: 4, maxBarThickness: 32 },
+                                { label: 'Baik', data: kecStats.map(k => k.baik), backgroundColor: '#10b981', borderRadius: 4, maxBarThickness: 32 }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: { mode: 'index', intersect: false },
+                            plugins: {
+                                legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                                tooltip: {
+                                    callbacks: {
+                                        footer: (items) => {
+                                            const total = items.reduce((s, it) => s + (Number(it.parsed.y) || 0), 0);
+                                            return `Total Gedung: ${total}`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+                                y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }
+                            }
+                        }
                     });
                 }
 
