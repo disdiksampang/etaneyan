@@ -523,7 +523,8 @@
                     <h3 class="font-bold text-sm">Cetak Stiker Label QR Inventaris Barang (KIB)</h3>
                     <p class="text-[11px] text-blue-200">Siap cetak kertas A4 / stiker label untuk ditempel langsung pada fisik aset sekolah.</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-action="publish-qr-labels-cloud" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>Publikasikan QR ke Cloud</button>
                     <button type="button" data-action="print-qr-labels" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i>Cetak Stiker</button>
                     <button type="button" data-close-modal="qrLabelModal" class="p-1.5 rounded-lg text-blue-200 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
@@ -923,6 +924,79 @@
                 console.warn('users_by_uid sync skipped:', err?.message || err);
                 return false;
             }
+        }
+
+        // Validasi Publik QR Code Real-Time (Koleksi public_verify, Read-Only Tanpa Login)
+        const publicVerifyDoc = (docId) => doc(db, 'artifacts', appId, 'public', 'data', 'public_verify', docId);
+        let lastReportVerifyMeta = null;
+
+        async function publishPublicVerify(docId, payload) {
+            if (!db || !fbUser || isDemoMode() || !isOnline || !docId) return false;
+            try {
+                await setDoc(publicVerifyDoc(docId), {
+                    ...payload,
+                    publishedAt: new Date().toISOString(),
+                    publishedBy: state.sessionUser?.name || 'Sistem'
+                }, { merge: true });
+                return true;
+            } catch (err) {
+                console.warn(`public_verify write (${docId}) skipped:`, err?.message || err);
+                return false;
+            }
+        }
+
+        async function publishAssetPublicVerify(asset) {
+            if (!asset || !asset.id) return false;
+            const s = getSchool(asset.schoolId);
+            const bv = calcAssetBookValue(asset);
+            return await publishPublicVerify(`asset_${asset.id}`, {
+                kind: 'asset',
+                id: asset.id,
+                code: asset.code || '',
+                name: asset.name || '',
+                category: asset.category || '',
+                year: Number(asset.year) || 0,
+                quantity: asset.quantity || '',
+                value: Number(asset.value) || 0,
+                bookValue: bv.bookValue,
+                condition: asset.condition || 'Baik',
+                verificationStatus: asset.verificationStatus || 'Menunggu',
+                stockOpname: asset.stockOpname || '',
+                schoolName: s ? `${s.name} (${s.npsn})` : '-',
+                kecamatan: s?.kecamatan || '-'
+            });
+        }
+
+        async function publishBapPublicVerify(record) {
+            if (!record || !record.id) return false;
+            return await publishPublicVerify(`bap_${record.id}`, {
+                kind: 'bap',
+                id: record.id,
+                docNo: record.docNo || '',
+                title: record.title || '',
+                type: record.type || '',
+                schoolName: record.schoolName || '-',
+                summaryText: record.summaryText || '',
+                party1Name: record.party1Name || '-',
+                party2Name: record.party2Name || '-',
+                signedAt: record.signedAt || '',
+                archivedBy: record.archivedBy || '-',
+                hash: record.hash || ''
+            });
+        }
+
+        async function publishReportPublicVerify(meta) {
+            if (!meta || !meta.docCode) return false;
+            return await publishPublicVerify(`report_${meta.docCode}`, {
+                kind: 'report',
+                docCode: meta.docCode,
+                scope: meta.scope || 'KAB-SAMPANG',
+                schoolsCount: Number(meta.schoolsCount) || 0,
+                buildingsCount: Number(meta.buildingsCount) || 0,
+                totalKibVal: Number(meta.totalKibVal) || 0,
+                tahunAnggaran: meta.tahunAnggaran || state.settings.tahunAnggaran,
+                instansi: meta.instansi || state.settings.instansi
+            });
         }
 
         // --- A. SHA-256 Hashing (Web Crypto API + Pure-JS Fallback untuk file://) ---
@@ -1590,6 +1664,9 @@
                 scheduleShardSync(resolveShardForRecord(colName, prevRecord));
             }
             scheduleShardSync(resolveShardForRecord(colName, merged));
+            if (colName === 'kibAssets') {
+                publishAssetPublicVerify(merged);
+            }
 
             if (auditAction) await logAudit(auditAction, auditMod, auditDetail, null, true);
             renderActiveView();
@@ -3536,6 +3613,16 @@
                 }
                 const totalKibVal = assets.reduce((s, a) => s + (Number(a.value) || 0), 0);
                 const docCode = 'ETN-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + String(schools.length).padStart(3, '0') + '-' + String(assets.length).padStart(4, '0');
+                const scopeLblReport = isOp() && schools[0] ? schools[0].npsn : isVerifKec() ? `KEC-${String(state.sessionUser.kecamatan || '').toUpperCase()}` : 'KAB-SAMPANG';
+                lastReportVerifyMeta = {
+                    docCode,
+                    scope: scopeLblReport,
+                    schoolsCount: schools.length,
+                    buildingsCount: buildings.length,
+                    totalKibVal,
+                    tahunAnggaran: cfg.tahunAnggaran,
+                    instansi: cfg.instansi
+                };
                 const codeEl = document.getElementById('reportDocCode');
                 if (codeEl) codeEl.textContent = docCode;
                 const qrBox = document.getElementById('reportQrCode');
@@ -3920,6 +4007,15 @@ service cloud.firestore {
         || (isVerifRole() && docId.matches('^(sch_[a-zA-Z0-9_-]+|gal_[a-zA-Z0-9_-]+)_chunk_[0-9]+$'))
         || isOwnSchoolShard(docId)
       );
+    }
+
+    // 4. VALIDASI PUBLIK QR CODE (Read-Only Tanpa Login untuk Auditor BPK/Inspektorat)
+    match /artifacts/${appId}/public/data/public_verify/{docId} {
+      allow read: if true;
+      allow create, update: if isProdUser()
+        && docId.matches('^(asset|bap|report)_[a-zA-Z0-9_-]+$')
+        && request.resource.data.size() <= 20;
+      allow delete: if isAdminRole();
     }
 
     // Tolak seluruh akses ke koleksi lain secara default
@@ -5247,7 +5343,10 @@ service cloud.firestore {
                 archivedBy: state.sessionUser?.name || 'Pengguna'
             };
             await saveRecord('bapArchives', bapId, record, 'ARSIP_BAP', 'Berita Acara (BAP/BAST)', `Menyimpan arsip permanen ${record.docNo} (SHA-256: ${hash.slice(0, 12)}...).`);
-            showToast('Arsip permanen BAP/BAST & tanda tangan berhasil disimpan dengan integritas SHA-256!', 'success');
+            const pubOk = await publishBapPublicVerify(record);
+            showToast(pubOk
+                ? 'Arsip permanen BAP/BAST tersimpan & dipublikasikan ke server validasi QR publik (SHA-256)!'
+                : 'Arsip permanen BAP/BAST & tanda tangan berhasil disimpan dengan integritas SHA-256!', 'success');
             openBapModal(activeBapContext.type, activeBapContext.refId, false);
         }
 
@@ -5338,7 +5437,18 @@ service cloud.firestore {
             openModal('syncQueueModal');
         }
 
-        function checkPublicQrRoute() {
+        async function fetchPublicVerifyCloud(docId) {
+            if (!db || !isOnline || !docId) return null;
+            try {
+                const snap = await getDoc(publicVerifyDoc(docId));
+                return snap.exists() ? snap.data() : null;
+            } catch (err) {
+                console.warn('Public verify cloud read fallback:', err?.message || err);
+                return null;
+            }
+        }
+
+        async function checkPublicQrRoute() {
             const params = new URLSearchParams(window.location.search);
             const assetId = params.get('asset');
             const verifyCode = params.get('verify');
@@ -5351,59 +5461,93 @@ service cloud.firestore {
             document.getElementById('loginScreen').classList.add('hidden');
             screen.classList.remove('hidden');
 
+            body.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 flex flex-col items-center gap-2"><span class="w-5 h-5 rounded-full border-2 border-[#154284] border-t-transparent animate-spin"></span><span>Memverifikasi keaslian data secara real-time ke server e-TANEYAN...</span></div>`;
+
             if (assetId) {
-                const a = state.kibAssets.find(x => x.id === assetId);
                 title.textContent = 'Validasi Label Inventaris Aset (KIB)';
-                if (a) {
-                    const s = getSchool(a.schoolId);
-                    const bv = calcAssetBookValue(a);
+                const cloudData = await fetchPublicVerifyCloud(`asset_${assetId}`);
+                const localA = state.kibAssets.find(x => x.id === assetId);
+                if (cloudData || localA) {
+                    const isCloud = Boolean(cloudData);
+                    const s = localA ? getSchool(localA.schoolId) : null;
+                    const bv = localA ? calcAssetBookValue(localA) : { bookValue: cloudData?.bookValue ?? 0 };
+                    const a = isCloud ? cloudData : {
+                        code: localA.code, name: localA.name, category: localA.category, year: localA.year,
+                        value: localA.value, bookValue: bv.bookValue, condition: localA.condition,
+                        verificationStatus: localA.verificationStatus, stockOpname: localA.stockOpname || '',
+                        schoolName: s ? `${s.name} (${s.npsn})` : '-'
+                    };
                     body.innerHTML = `
-                        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i>Aset Terdaftar Resmi di Satu Data e-TANEYAN</div>
+                        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold flex items-center justify-between gap-2">
+                            <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>Aset Terdaftar Resmi di Satu Data e-TANEYAN</span>
+                            <span class="px-2 py-0.5 rounded-full ${isCloud ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'} text-[10px] font-extrabold shrink-0">${isCloud ? 'Server Cloud' : 'Cache Lokal'}</span>
+                        </div>
                         <div class="space-y-2 divide-y divide-slate-100">
                             <div class="pt-2 flex justify-between"><span class="text-slate-500">Kode Barang</span><strong class="font-mono text-[#154284]">${esc(a.code)}</strong></div>
-                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Nama Aset</span><strong>${esc(a.name)}</strong></div>
-                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Kategori / Tahun</span><strong>${esc(a.category)} · ${a.year}</strong></div>
-                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Satuan Pendidikan</span><strong>${s ? `${esc(s.name)} (${esc(s.npsn)})` : '-'}</strong></div>
-                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Nilai Perolehan / Buku</span><strong>${rp(a.value)} / ${rp(bv.bookValue)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Nama Aset</span><strong class="text-right max-w-[60%]">${esc(a.name)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Kategori / Tahun</span><strong>${esc(a.category)} · ${esc(a.year)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Satuan Pendidikan</span><strong class="text-right max-w-[60%]">${esc(a.schoolName)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Nilai Perolehan / Buku</span><strong>${rp(a.value)} / ${rp(a.bookValue)}</strong></div>
                             <div class="pt-2 flex justify-between items-center"><span class="text-slate-500">Kondisi / Status</span><span>${condBadge(a.condition)} ${statusBadge(a.verificationStatus)}</span></div>
+                            ${a.stockOpname ? `<div class="pt-2 flex justify-between"><span class="text-slate-500">Status Sensus Opname</span><strong class="text-emerald-700">${esc(a.stockOpname)}</strong></div>` : ''}
+                            ${isCloud && a.publishedAt ? `<div class="pt-2 flex justify-between"><span class="text-slate-500">Sinkronisasi Server</span><span class="font-mono text-[10px] text-slate-500">${fmtDateTime(a.publishedAt)}</span></div>` : ''}
                         </div>
                     `;
                 } else {
-                    body.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold">Data aset dengan ID <code>${esc(assetId)}</code> tidak ditemukan pada basis data lokal/cache saat ini.</div>`;
+                    body.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold space-y-1">
+                        <div>Data aset dengan ID <code>${esc(assetId)}</code> tidak ditemukan di server validasi publik maupun cache lokal.</div>
+                        <div class="text-[11px] font-normal text-rose-600">Pastikan Operator/Admin telah mempublikasikan label QR ke Cloud dan aturan <code>public_verify</code> aktif di Firebase Console.</div>
+                    </div>`;
                 }
             } else if (bapId) {
-                const arc = (state.bapArchives || []).find(x => x.id === bapId);
+                title.textContent = 'Validasi Integritas Arsip BAP / BAST / BAR (SHA-256)';
                 const qHash = params.get('hash') || '';
-                title.textContent = 'Validasi Integritas Arsip BAP / BAST (SHA-256)';
+                const cloudArc = await fetchPublicVerifyCloud(`bap_${bapId}`);
+                const localArc = (state.bapArchives || []).find(x => x.id === bapId);
+                const arc = cloudArc || localArc;
+                const isCloud = Boolean(cloudArc);
                 if (arc) {
-                    const hashValid = !qHash || arc.hash.startsWith(qHash);
+                    const hashValid = !qHash || String(arc.hash || '').startsWith(qHash);
                     body.innerHTML = `
-                        <div class="p-3.5 rounded-2xl ${hashValid ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-700'} border font-bold flex items-center gap-2">
-                            <i data-lucide="${hashValid ? 'check-circle-2' : 'alert-triangle'}" class="w-4 h-4"></i>
-                            ${hashValid ? 'Dokumen BAP/BAST Sah & Integritas SHA-256 Cocok' : 'Peringatan: Hash Integritas Tidak Cocok!'}
+                        <div class="p-3.5 rounded-2xl ${hashValid ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-700'} border font-bold flex items-center justify-between gap-2">
+                            <span class="flex items-center gap-2"><i data-lucide="${hashValid ? 'check-circle-2' : 'alert-triangle'}" class="w-4 h-4 shrink-0"></i>${hashValid ? 'Dokumen Sah & Integritas SHA-256 Cocok' : 'Peringatan: Hash Integritas Tidak Cocok!'}</span>
+                            <span class="px-2 py-0.5 rounded-full ${isCloud ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'} text-[10px] font-extrabold shrink-0">${isCloud ? 'Server Cloud' : 'Cache Lokal'}</span>
                         </div>
                         <div class="space-y-2 divide-y divide-slate-100">
                             <div class="pt-2 flex justify-between"><span class="text-slate-500">Nomor Surat</span><strong class="font-mono text-[#154284]">${esc(arc.docNo)}</strong></div>
                             <div class="pt-2 flex justify-between"><span class="text-slate-500">Judul Dokumen</span><strong class="text-right max-w-[60%]">${esc(arc.title)}</strong></div>
-                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Satuan Pendidikan</span><strong>${esc(arc.schoolName)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Satuan Pendidikan</span><strong class="text-right max-w-[60%]">${esc(arc.schoolName)}</strong></div>
                             <div class="pt-2 flex justify-between"><span class="text-slate-500">Ringkasan Objek</span><strong class="text-right max-w-[60%]">${esc(arc.summaryText)}</strong></div>
-                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Penandatangan</span><strong>${esc(arc.party1Name)} &amp; ${esc(arc.party2Name)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Penandatangan</span><strong class="text-right max-w-[60%]">${esc(arc.party1Name)} &amp; ${esc(arc.party2Name)}</strong></div>
                             <div class="pt-2 flex justify-between"><span class="text-slate-500">Waktu Arsip</span><strong>${fmtDateTime(arc.signedAt)}</strong></div>
                             <div class="pt-2"><div class="text-slate-500 mb-1">SHA-256 Digest:</div><div class="font-mono text-[10px] bg-slate-100 p-2 rounded-lg break-all text-slate-700">${esc(arc.hash)}</div></div>
                         </div>
                     `;
                 } else {
-                    body.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold">Arsip BAP/BAST dengan ID <code>${esc(bapId)}</code> tidak ditemukan pada basis data lokal/cache saat ini.</div>`;
+                    body.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold space-y-1">
+                        <div>Arsip BAP/BAST/BAR dengan ID <code>${esc(bapId)}</code> tidak ditemukan di server validasi publik maupun cache lokal.</div>
+                        <div class="text-[11px] font-normal text-rose-600">Pastikan dokumen sudah disimpan permanen pada mode Produksi (bukan Demo Sandbox).</div>
+                    </div>`;
                 }
             } else if (verifyCode) {
                 title.textContent = 'Validasi Dokumen Rekapitulasi Resmi';
+                const cloudRep = await fetchPublicVerifyCloud(`report_${verifyCode}`);
+                const isCloud = Boolean(cloudRep);
+                const scopeVal = cloudRep?.scope || params.get('scope') || 'KAB. SAMPANG';
+                const schVal = cloudRep ? cloudRep.schoolsCount : (params.get('sch') || '-');
+                const bldVal = cloudRep ? cloudRep.buildingsCount : (params.get('bld') || '-');
+                const kibVal = cloudRep ? cloudRep.totalKibVal : (params.get('val') || 0);
                 body.innerHTML = `
-                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i>Dokumen Cetak Sah e-TANEYAN Kabupaten Sampang</div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>Dokumen Cetak Sah e-TANEYAN Kabupaten Sampang</span>
+                        <span class="px-2 py-0.5 rounded-full ${isCloud ? 'bg-emerald-600 text-white' : 'bg-amber-100 text-amber-800'} text-[10px] font-extrabold shrink-0">${isCloud ? 'Server Cloud' : 'Parameter QR'}</span>
+                    </div>
                     <div class="space-y-2 divide-y divide-slate-100">
                         <div class="pt-2 flex justify-between"><span class="text-slate-500">Kode Dokumen</span><strong class="font-mono text-[#154284]">${esc(verifyCode)}</strong></div>
-                        <div class="pt-2 flex justify-between"><span class="text-slate-500">Cakupan Wilayah</span><strong>${esc(params.get('scope') || 'KAB. SAMPANG')}</strong></div>
-                        <div class="pt-2 flex justify-between"><span class="text-slate-500">Jumlah Sekolah / Gedung</span><strong>${esc(params.get('sch') || '-')} Sekolah · ${esc(params.get('bld') || '-')} Gedung</strong></div>
-                        <div class="pt-2 flex justify-between"><span class="text-slate-500">Total Nilai Aset KIB</span><strong>${rp(params.get('val') || 0)}</strong></div>
+                        <div class="pt-2 flex justify-between"><span class="text-slate-500">Cakupan Wilayah</span><strong>${esc(scopeVal)}</strong></div>
+                        <div class="pt-2 flex justify-between"><span class="text-slate-500">Jumlah Sekolah / Gedung</span><strong>${esc(schVal)} Sekolah · ${esc(bldVal)} Gedung</strong></div>
+                        <div class="pt-2 flex justify-between"><span class="text-slate-500">Total Nilai Aset KIB</span><strong>${rp(kibVal)}</strong></div>
+                        ${isCloud && cloudRep.publishedAt ? `<div class="pt-2 flex justify-between"><span class="text-slate-500">Tercatat di Server</span><span class="font-mono text-[10px] text-slate-500">${fmtDateTime(cloudRep.publishedAt)} (${esc(cloudRep.publishedBy)})</span></div>` : ''}
                     </div>
                 `;
             }
@@ -6199,7 +6343,23 @@ service cloud.firestore {
             } else if (act === 'export-kib-csv') {
                 exportKibCsv();
             } else if (act === 'print-report') {
+                if (lastReportVerifyMeta) {
+                    await publishReportPublicVerify(lastReportVerifyMeta);
+                }
                 window.print();
+            } else if (act === 'publish-qr-labels-cloud') {
+                if (!useCloud || !fbUser) return showToast('Harus terhubung ke Firebase Cloud untuk mempublikasikan QR.', 'error');
+                if (isDemoMode()) return showToast('Mode Demo Sandbox tidak mempublikasikan QR ke server publik produksi.', 'info');
+                const list = getFilteredKib();
+                if (!list.length) return showToast('Tidak ada data KIB pada filter saat ini.', 'error');
+                showToast(`Mempublikasikan ${list.length} label QR KIB ke server validasi publik...`, 'info');
+                let okCount = 0;
+                for (let i = 0; i < list.length; i += 10) {
+                    const batch = list.slice(i, i + 10);
+                    const res = await Promise.all(batch.map(a => publishAssetPublicVerify(a)));
+                    okCount += res.filter(Boolean).length;
+                }
+                showToast(`Berhasil mempublikasikan ${okCount} label QR KIB ke server validasi publik!`, 'success');
             } else if (act === 'open-lightbox') {
                 const g = state.galleries.find(x => x.id === actBtn.dataset.id);
                 if (!g) return;
@@ -6634,7 +6794,7 @@ service cloud.firestore {
             loadKatalog108();
             await loadNpsnCatalog();
             await initFirebaseBackground();
-            checkPublicQrRoute();
+            await checkPublicQrRoute();
         });
     </script>
 </body>
