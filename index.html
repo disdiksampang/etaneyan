@@ -537,7 +537,8 @@
                     <h3 class="font-bold text-sm">Berita Acara Pemeriksaan (BAP) &amp; Tanda Tangan Digital</h3>
                     <p class="text-[11px] text-blue-200">Bubuhkan tanda tangan pada kanvas di bawah lalu cetak dokumen resmi A4/F4.</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="saveBapArchiveBtn" data-action="save-bap-archive" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i>Simpan Arsip Permanen (SHA-256)</button>
                     <button type="button" data-action="print-bap" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i>Cetak BAP</button>
                     <button type="button" data-close-modal="bapModal" class="p-1.5 rounded-lg text-blue-200 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
@@ -744,7 +745,8 @@
                 { year: '2024', schools: 7, buildings: 9, baik: 2, ringan: 1, sedang: 2, berat: 4, totalKibVal: 8650000000, closedAt: '2024-12-31T16:00:00.000Z' },
                 { year: '2025', schools: 7, buildings: 9, baik: 3, ringan: 1, sedang: 2, berat: 3, totalKibVal: 9240000000, closedAt: '2025-12-31T16:00:00.000Z' }
             ],
-            mutations: []
+            mutations: [],
+            bapArchives: []
         };
 
         // =========================================================================
@@ -837,6 +839,8 @@
             auditLogs: clone(SEED.auditLogs),
             yearSnapshots: clone(SEED.yearSnapshots),
             mutations: clone(SEED.mutations),
+            bapArchives: clone(SEED.bapArchives),
+            sessionMode: 'prod',
             settings: {
                 pemda: 'PEMERINTAH KABUPATEN SAMPANG',
                 instansi: 'DINAS PENDIDIKAN KABUPATEN SAMPANG',
@@ -860,8 +864,8 @@
         const CHUNK_SIZE = 650000; // Maks ~650 KB per dokumen (batas aman Firestore 1 MiB)
         const MAX_AUDIT_LOGS = 200;
         const MASTER_KEYS = ['schools', 'regions', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
-        const SCHOOL_DATA_KEYS = ['lands', 'buildings', 'rooms', 'assessments', 'kibAssets', 'disposals', 'proposals', 'projects'];
-        const ALL_BACKUP_KEYS = ['users', 'schools', 'regions', 'lands', 'buildings', 'rooms', 'assessments', 'galleries', 'kibAssets', 'disposals', 'proposals', 'projects', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
+        const SCHOOL_DATA_KEYS = ['lands', 'buildings', 'rooms', 'assessments', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives'];
+        const ALL_BACKUP_KEYS = ['users', 'schools', 'regions', 'lands', 'buildings', 'rooms', 'assessments', 'galleries', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
 
         let db = null, auth = null, fbUser = null, useCloud = false, activeFirebaseConfig = null, manifestUnsub = null, secondaryAuth = null;
         let localShardsMeta = {}; // { shardKey: { ver, chunks } }
@@ -869,10 +873,37 @@
         let syncTimers = {};
         let pendingShards = new Set();
         let isApplyingRemote = false;
+        let activeBapContext = null;
 
-        const manifestDoc = () => doc(db, 'artifacts', appId, 'public', 'data', 'bundles', 'manifest');
-        const chunkDoc = (shardKey, idx) => doc(db, 'artifacts', appId, 'public', 'data', 'bundles', `${shardKey}_chunk_${idx}`);
+        // Isolasi Lingkungan Produksi (bundles) vs Mode Demo Sandbox (demo_bundles)
+        const isDemoMode = () => Boolean(fbUser?.isAnonymous || state.sessionMode === 'demo');
+        const getBundleCol = () => isDemoMode() ? 'demo_bundles' : 'bundles';
+        const idbShardKey = (shardKey) => isDemoMode() ? `demo_${shardKey}` : shardKey;
+        const manifestDoc = () => doc(db, 'artifacts', appId, 'public', 'data', getBundleCol(), 'manifest');
+        const chunkDoc = (shardKey, idx) => doc(db, 'artifacts', appId, 'public', 'data', getBundleCol(), `${shardKey}_chunk_${idx}`);
+        const userProfileDoc = (uid) => doc(db, 'artifacts', appId, 'public', 'data', 'users_by_uid', uid);
         const CACHE_KEY_PREFIX = `etaneyan_v4_${appId}_`;
+
+        async function syncUserUidProfile(uid, profile) {
+            if (!db || !uid || !profile || isDemoMode()) return false;
+            try {
+                await setDoc(userProfileDoc(uid), {
+                    uid,
+                    id: profile.id || '',
+                    email: String(profile.email || '').trim().toLowerCase(),
+                    name: profile.name || '',
+                    role: profile.role || 'Operator Sekolah',
+                    schoolId: profile.schoolId || '',
+                    kecamatan: profile.kecamatan || '',
+                    status: profile.status || 'Aktif',
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                return true;
+            } catch (err) {
+                console.warn('users_by_uid sync skipped:', err?.message || err);
+                return false;
+            }
+        }
 
         // --- A. SHA-256 Hashing (Web Crypto API + Pure-JS Fallback untuk file://) ---
         function sha256Fallback(ascii) {
@@ -1160,9 +1191,15 @@
                 return;
             }
             const shardCount = Object.keys(remoteShardsMeta).length || Object.keys(localShardsMeta).length;
-            cloudTxt.textContent = `Online · ${shardCount} Shard`;
-            if (badge) badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 text-emerald-700 text-[11px] font-semibold transition-colors';
-            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+            if (isDemoMode()) {
+                cloudTxt.textContent = `Demo Sandbox · ${shardCount} Shard`;
+                if (badge) badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-bold transition-colors';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+            } else {
+                cloudTxt.textContent = `Produksi · ${shardCount} Shard`;
+                if (badge) badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 text-emerald-700 text-[11px] font-semibold transition-colors';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+            }
         }
 
         async function fetchShardChunks(shardKey, chunkCount, version) {
@@ -1174,7 +1211,7 @@
             if (parsed) {
                 applyShardData(shardKey, parsed);
                 localShardsMeta[shardKey] = { ver: version, chunks: chunkCount };
-                await idbSet(shardKey, { ver: version, chunks: chunkCount, compressed: combined });
+                await idbSet(idbShardKey(shardKey), { ver: version, chunks: chunkCount, compressed: combined });
             }
         }
 
@@ -1199,7 +1236,7 @@
 
             // Simpan ke IndexedDB lokal segera
             localShardsMeta[shardKey] = { ver: newVer, chunks: chunks.length };
-            await idbSet(shardKey, { ver: newVer, chunks: chunks.length, compressed });
+            await idbSet(idbShardKey(shardKey), { ver: newVer, chunks: chunks.length, compressed });
 
             if (!useCloud || !fbUser) {
                 pendingShards.delete(shardKey);
@@ -1241,7 +1278,7 @@
             // Simpan instan ke IndexedDB agar tidak hilang saat refresh
             const compressed = compressData(getShardPayload(shardKey));
             const curVer = localShardsMeta[shardKey]?.ver || Date.now();
-            idbSet(shardKey, { ver: curVer, chunks: splitIntoChunks(compressed, CHUNK_SIZE).length, compressed });
+            idbSet(idbShardKey(shardKey), { ver: curVer, chunks: splitIntoChunks(compressed, CHUNK_SIZE).length, compressed });
 
             if (!useCloud || !fbUser) {
                 pendingShards.delete(shardKey);
@@ -1317,9 +1354,10 @@
                     const secApp = initializeApp(activeFirebaseConfig, 'etaneyan-provisioner');
                     secondaryAuth = getAuth(secApp);
                 }
-                await createUserWithEmailAndPassword(secondaryAuth, email.trim(), password);
+                const cred = await createUserWithEmailAndPassword(secondaryAuth, email.trim(), password);
+                const newUid = cred?.user?.uid || '';
                 await signOut(secondaryAuth);
-                return { ok: true };
+                return { ok: true, uid: newUid };
             } catch (err) {
                 if (err?.code === 'auth/email-already-in-use') {
                     return { ok: true, existed: true };
@@ -1348,6 +1386,7 @@
             // 1. Muat seluruh shard yang sudah di-cache di IndexedDB (0 Read, instan!)
             const cachedMap = await idbGetAll();
             for (const [shardKey, entry] of Object.entries(cachedMap)) {
+                if (shardKey.startsWith('__') || shardKey.startsWith('demo_')) continue;
                 if (entry?.compressed) {
                     try {
                         const parsed = decompressData(entry.compressed);
@@ -1396,6 +1435,7 @@
                 onAuthStateChanged(auth, async (user) => {
                     if (user) {
                         fbUser = user;
+                        state.sessionMode = user.isAnonymous ? 'demo' : 'prod';
                         useCloud = true;
                         if (loginBadge) {
                             loginBadge.innerHTML = user.isAnonymous
@@ -1780,7 +1820,11 @@
             let found = null;
 
             if (isDemo) {
-                // === AKSES DEMO CEPAT: MENGGUNAKAN ANONYMOUS SIGN-IN ===
+                // === AKSES DEMO CEPAT: MENGGUNAKAN ANONYMOUS SIGN-IN (SANDBOX TERISOLASI: demo_bundles) ===
+                state.sessionMode = 'demo';
+                localShardsMeta = {};
+                remoteShardsMeta = {};
+                pendingShards.clear();
                 if (auth && isOnline) {
                     try {
                         if (auth.currentUser && !auth.currentUser.isAnonymous) {
@@ -1818,7 +1862,11 @@
                     return;
                 }
             } else {
-                // === LOGIN UTAMA: WAJIB FIREBASE EMAIL & PASSWORD ===
+                // === LOGIN UTAMA: WAJIB FIREBASE EMAIL & PASSWORD (PRODUKSI: bundles + users_by_uid) ===
+                state.sessionMode = 'prod';
+                localShardsMeta = {};
+                remoteShardsMeta = {};
+                pendingShards.clear();
                 if (auth && isOnline) {
                     try {
                         const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
@@ -1840,11 +1888,17 @@
                                 errBox.classList.remove('hidden');
                                 return;
                             }
+                            if (!profile.firebaseUid) {
+                                profile.firebaseUid = cred.user.uid;
+                                scheduleShardSync('auth');
+                            }
+                            await syncUserUidProfile(cred.user.uid, profile);
                             found = profile;
                         } else {
                             // Jika akun dibuat langsung dari Firebase Console dan belum ada profil di shard auth
                             const autoProfile = {
                                 id: 'usr-' + cred.user.uid.slice(0, 10),
+                                firebaseUid: cred.user.uid,
                                 name: cred.user.displayName || cleanEmail.split('@')[0],
                                 email: cred.user.email || cleanEmail,
                                 passwordHash: await sha256(password),
@@ -1855,6 +1909,7 @@
                             };
                             state.users.unshift(autoProfile);
                             scheduleShardSync('auth');
+                            await syncUserUidProfile(cred.user.uid, autoProfile);
                             found = autoProfile;
                         }
                     } catch (err) {
@@ -1973,6 +2028,9 @@
             } else if (isVerifKec()) {
                 bar.className = 'px-4 sm:px-6 py-2 text-xs font-medium border-b bg-sky-50 border-sky-200/80 text-sky-950 flex flex-wrap items-center gap-2';
                 bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-sky-600 text-white font-bold text-[10px] uppercase">Verifikator Kec. ${esc(state.sessionUser.kecamatan || '-')} · Tahap 1</span><span>Isolasi wilayah khusus <strong>Kecamatan ${esc(state.sessionUser.kecamatan || '-')}</strong>. Berwenang melakukan asesmen lapangan, verifikasi &amp; rekomendasi Tahap 1 (<em>Direkomendasikan Kec.</em>) untuk diteruskan ke Verifikator Utama / Admin Disdik.</span>`;
+            } else if (isDemoMode()) {
+                bar.className = 'px-4 sm:px-6 py-2 text-xs font-medium border-b bg-amber-50 border-amber-200 text-amber-950 flex flex-wrap items-center gap-2';
+                bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-amber-500 text-white font-bold text-[10px] uppercase">Mode Demo · Sandbox Terisolasi</span><span>Anda sedang masuk menggunakan Akses Demo Cepat. Seluruh perubahan disimpan di jalur <code>demo_bundles</code> dan <strong>tidak mempengaruhi data produksi</strong>.</span>`;
             } else {
                 bar.className = 'hidden';
                 bar.innerHTML = '';
@@ -3486,18 +3544,88 @@
                             <pre id="firestoreRulesCode" class="p-4 rounded-xl bg-slate-950 text-sky-200 text-[11px] font-mono overflow-x-auto leading-relaxed">${esc(`rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Aturan khusus arsitektur Sharding e-TANEYAN (${appId})
-    match /artifacts/${appId}/public/data/bundles/{docId} {
-      // Wajib terautentikasi (Email/Password untuk akun resmi, Anonymous khusus Akses Demo)
-      // Tips Produksi: tambahkan && request.auth.token.firebase.sign_in_provider == 'password' jika ingin menutup Mode Demo
-      allow read: if request.auth != null;
-      // Validasi ukuran dokumen & struktur dasar saat write
-      allow create, update: if request.auth != null
-        && (docId == 'manifest' || docId.matches('^(master|auth|sch_[a-zA-Z0-9_-]+|gal_[a-zA-Z0-9_-]+)_chunk_[0-9]+$'))
-        && request.resource.data.size() <= 10;
-      allow delete: if request.auth != null
-        && docId.matches('^(master|auth|sch_[a-zA-Z0-9_-]+|gal_[a-zA-Z0-9_-]+)_chunk_[0-9]+$');
+    // =====================================================================
+    // e-TANEYAN v6.0 — SERVER-SIDE RBAC + ISOLASI DEMO SANDBOX (${appId})
+    // =====================================================================
+    function isSignedIn() {
+      return request.auth != null;
     }
+    function isDemoUser() {
+      return isSignedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+    function isProdUser() {
+      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+    function userDocPath(uid) {
+      return /databases/$(database)/documents/artifacts/${appId}/public/data/users_by_uid/$(uid);
+    }
+    function hasProfile() {
+      return isProdUser() && exists(userDocPath(request.auth.uid));
+    }
+    function myProfile() {
+      return get(userDocPath(request.auth.uid)).data;
+    }
+    function isActiveUser() {
+      return hasProfile() && myProfile().status != 'Nonaktif';
+    }
+    function isAdminRole() {
+      return isActiveUser() && myProfile().role == 'Admin Disdik';
+    }
+    function isVerifRole() {
+      return isActiveUser() && (myProfile().role == 'Verifikator' || myProfile().role == 'Verifikator Kecamatan');
+    }
+    function isOpRole() {
+      return isActiveUser() && myProfile().role == 'Operator Sekolah';
+    }
+    function isOwnSchoolShard(docId) {
+      return isOpRole() && myProfile().schoolId != ''
+        && (docId.matches('^sch_' + myProfile().schoolId + '_chunk_[0-9]+$')
+            || docId.matches('^gal_' + myProfile().schoolId + '_chunk_[0-9]+$'));
+    }
+
+    // 1. PROFIL RBAC PER UID (Sumber Kebenaran Hak Akses Server-Side)
+    match /artifacts/${appId}/public/data/users_by_uid/{uid} {
+      allow read: if isProdUser() && (request.auth.uid == uid || isAdminRole());
+      allow create, update: if isAdminRole()
+        || (isProdUser() && request.auth.uid == uid
+            && (!exists(userDocPath(uid)) || resource.data.role == request.resource.data.role));
+      allow delete: if isAdminRole();
+    }
+
+    // 2. LINGKUNGAN DEMO SANDBOX (Terisolasi penuh dari data produksi)
+    match /artifacts/${appId}/public/data/demo_bundles/{docId} {
+      allow read, write: if isDemoUser()
+        && (docId == 'manifest' || docId.matches('^(master|auth|sch_[a-zA-Z0-9_-]+|gal_[a-zA-Z0-9_-]+)_chunk_[0-9]+$'));
+    }
+
+    // 3. LINGKUNGAN PRODUKSI (Wajib Email/Password + Isolasi Shard per Role)
+    match /artifacts/${appId}/public/data/bundles/{docId} {
+      allow read: if isProdUser() && (
+        !hasProfile() // izinkan baca auth/master saat login pertama kali untuk mencocokkan profil
+        || isAdminRole()
+        || isVerifRole()
+        || (isOpRole() && (
+             docId == 'manifest'
+             || docId.matches('^(master|auth)_chunk_[0-9]+$')
+             || isOwnSchoolShard(docId)
+           ))
+      );
+
+      allow create, update: if isProdUser()
+        && request.resource.data.size() <= 10
+        && (
+          isAdminRole()
+          || (isVerifRole() && (docId == 'manifest' || docId.matches('^(master|sch_[a-zA-Z0-9_-]+|gal_[a-zA-Z0-9_-]+)_chunk_[0-9]+$')))
+          || (isOpRole() && (docId == 'manifest' || docId.matches('^master_chunk_[0-9]+$') || isOwnSchoolShard(docId)))
+        );
+
+      allow delete: if isProdUser() && (
+        isAdminRole()
+        || (isVerifRole() && docId.matches('^(sch_[a-zA-Z0-9_-]+|gal_[a-zA-Z0-9_-]+)_chunk_[0-9]+$'))
+        || isOwnSchoolShard(docId)
+      );
+    }
+
     // Tolak seluruh akses ke koleksi lain secara default
     match /{document=**} {
       allow read, write: if false;
@@ -4434,10 +4562,17 @@ service cloud.firestore {
             canvas.ontouchstart = start; canvas.ontouchmove = move; canvas.ontouchend = end;
         }
 
-        function openBapModal(type, id) {
+        function isCanvasBlank(canvas) {
+            if (!canvas) return true;
+            const ctx = canvas.getContext('2d');
+            const px = new Uint32Array(ctx.getImageData(0, 0, canvas.width, canvas.height).data.buffer);
+            return !px.some(color => color !== 0);
+        }
+
+        function openBapModal(type, id, forceResign = false) {
             const cfg = state.settings;
             const todayStr = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-            let title = '', rowsHtml = '', sch = null, party1Role = 'Tim Pemeriksa / Verifikator', party1Name = state.sessionUser?.name || '-';
+            let title = '', rowsHtml = '', sch = null, party1Role = 'Tim Pemeriksa / Verifikator', party1Name = state.sessionUser?.name || '-', summaryText = '';
 
             if (type === 'asesmen') {
                 const h = state.assessments.find(x => x.id === id);
@@ -4445,6 +4580,7 @@ service cloud.firestore {
                 sch = getSchool(h.schoolId);
                 title = 'BERITA ACARA PEMERIKSAAN TINGKAT KERUSAKAN BANGUNAN';
                 party1Name = h.assessor || state.sessionUser?.name || '-';
+                summaryText = `${h.buildingName} — ${h.totalPct}% (${h.category})`;
                 rowsHtml = `
                     <tr><td class="p-2 border border-slate-300 font-semibold w-1/3">Satuan Pendidikan</td><td class="p-2 border border-slate-300">${sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : '-'}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Alamat / Kecamatan</td><td class="p-2 border border-slate-300">${sch ? `${esc(sch.address)} · Kec. ${esc(sch.kecamatan)}` : '-'}</td></tr>
@@ -4461,6 +4597,7 @@ service cloud.firestore {
                 party1Role = `Pihak Pertama (Penyerah · ${sf ? sf.name : 'Sekolah Asal'})`;
                 party1Name = sf ? sf.principal : 'Kepala Sekolah Asal';
                 title = 'BERITA ACARA SERAH TERIMA (BAST) MUTASI ASET ANTAR-SEKOLAH';
+                summaryText = `${m.assetCode} ${m.assetName} (${sf?.name || '-'} → ${st?.name || '-'})`;
                 rowsHtml = `
                     <tr><td class="p-2 border border-slate-300 font-semibold w-1/3">Kode &amp; Nama Barang</td><td class="p-2 border border-slate-300 font-bold">${esc(m.assetCode)} — ${esc(m.assetName)}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Sekolah Asal (Pihak I)</td><td class="p-2 border border-slate-300">${sf ? `${esc(sf.name)} (NPSN ${esc(sf.npsn)})` : '-'}</td></tr>
@@ -4473,6 +4610,7 @@ service cloud.firestore {
                 if (!d) return;
                 sch = getSchool(d.schoolId);
                 title = 'BERITA ACARA PEMERIKSAAN PENGHAPUSAN / ELIMINASI ASET';
+                summaryText = `${d.assetCode} ${d.assetName} (${d.qty}, ${d.status})`;
                 rowsHtml = `
                     <tr><td class="p-2 border border-slate-300 font-semibold w-1/3">Satuan Pendidikan</td><td class="p-2 border border-slate-300">${sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : '-'}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Kode &amp; Nama Aset</td><td class="p-2 border border-slate-300 font-bold">${esc(d.assetCode)} — ${esc(d.assetName)}</td></tr>
@@ -4482,19 +4620,61 @@ service cloud.firestore {
                 `;
             }
 
-            document.getElementById('printableBapArea').innerHTML = `
-                <div class="border-b-4 border-double border-slate-900 pb-3 text-center space-y-0.5">
-                    <div class="text-xs font-bold uppercase">${esc(cfg.pemda)}</div>
-                    <div class="text-base font-extrabold uppercase text-[#154284]">${esc(cfg.instansi)}</div>
-                    <div class="text-[10px] text-slate-600">${esc(cfg.alamat)} · ${esc(cfg.kontak)}</div>
+            const existingArchive = !forceResign
+                ? (state.bapArchives || []).find(a => a.type === type && a.refId === id)
+                : null;
+            const docNo = existingArchive?.docNo || `421/BAP-ETN/${new Date().getFullYear()}/${id.slice(-4).toUpperCase()}`;
+            const party2Name = sch ? sch.principal : 'Kepala Sekolah';
+
+            activeBapContext = {
+                type,
+                refId: id,
+                schoolId: sch?.id || state.sessionUser?.schoolId || '',
+                schoolName: sch ? `${sch.name} (NPSN ${sch.npsn})` : '-',
+                docNo,
+                title,
+                party1Role,
+                party1Name,
+                party2Name,
+                summaryText,
+                existingId: existingArchive?.id || null
+            };
+
+            const saveBtn = document.getElementById('saveBapArchiveBtn');
+            if (saveBtn) {
+                if (existingArchive) saveBtn.classList.add('hidden');
+                else saveBtn.classList.remove('hidden');
+            }
+
+            const sigSectionHtml = existingArchive ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                    <div class="text-center space-y-2">
+                        <div class="font-bold">${party1Role}</div>
+                        <div class="mx-auto w-[260px] h-[100px] border border-slate-300 rounded-xl bg-white flex items-center justify-center overflow-hidden">
+                            ${existingArchive.sig1 ? `<img src="${esc(existingArchive.sig1)}" alt="TTD Pihak 1" class="max-h-[92px] object-contain">` : `<span class="text-[10px] text-slate-400 italic">Tanpa TTD</span>`}
+                        </div>
+                        <div class="font-bold underline pt-1">${esc(existingArchive.party1Name)}</div>
+                    </div>
+                    <div class="text-center space-y-2">
+                        <div class="font-bold">Kepala Satuan Pendidikan</div>
+                        <div class="mx-auto w-[260px] h-[100px] border border-slate-300 rounded-xl bg-white flex items-center justify-center overflow-hidden">
+                            ${existingArchive.sig2 ? `<img src="${esc(existingArchive.sig2)}" alt="TTD Kepala Sekolah" class="max-h-[92px] object-contain">` : `<span class="text-[10px] text-slate-400 italic">Tanpa TTD</span>`}
+                        </div>
+                        <div class="font-bold underline pt-1">${esc(existingArchive.party2Name)}</div>
+                    </div>
                 </div>
-                <div class="text-center space-y-1">
-                    <h4 class="text-sm font-extrabold uppercase underline">${title}</h4>
-                    <div class="text-[11px] text-slate-600">Nomor: 421/BAP-ETN/${new Date().getFullYear()}/${id.slice(-4).toUpperCase()}</div>
+                <div class="mt-4 p-3.5 rounded-xl border border-emerald-300 bg-emerald-50/70 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div id="bapQrBox" class="w-[74px] h-[74px] bg-white p-1 rounded-lg border border-emerald-200 flex items-center justify-center shrink-0"></div>
+                        <div class="text-[10px] text-emerald-950 space-y-0.5">
+                            <div class="font-extrabold uppercase flex items-center gap-1.5 text-emerald-800"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i>Arsip Permanen Terverifikasi SHA-256</div>
+                            <div>Disimpan oleh <strong>${esc(existingArchive.archivedBy)}</strong> pada ${fmtDateTime(existingArchive.signedAt)}</div>
+                            <div class="font-mono text-[9px] text-slate-600 break-all">SHA-256: ${esc(existingArchive.hash)}</div>
+                        </div>
+                    </div>
+                    ${(isAdmin() || isAnyVerif()) ? `<button type="button" data-action="resign-bap-archive" class="no-print px-3 py-1.5 rounded-lg bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 text-[10px] font-bold">Perbarui TTD</button>` : ''}
                 </div>
-                <p class="leading-relaxed">Pada hari ini, <strong>${todayStr}</strong>, telah dilaksanakan pemeriksaan lapangan secara objektif dan akuntabel melalui sistem <strong>e-TANEYAN Kabupaten Sampang</strong> dengan rincian sebagai berikut:</p>
-                <table class="w-full border-collapse border border-slate-300 text-xs"><tbody>${rowsHtml}</tbody></table>
-                <p class="leading-relaxed">Demikian Berita Acara Pemeriksaan ini dibuat dengan sebenar-benarnya untuk dipergunakan sebagaimana mestinya dalam proses verifikasi, penganggaran DAK/APBD, dan penatausahaan aset daerah.</p>
+            ` : `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
                     <div class="text-center space-y-2">
                         <div class="font-bold">${party1Role}</div>
@@ -4506,13 +4686,92 @@ service cloud.firestore {
                         <div class="font-bold">Kepala Satuan Pendidikan</div>
                         <canvas id="sigPad2" width="260" height="100" class="mx-auto border border-dashed border-slate-400 rounded-xl bg-slate-50 cursor-crosshair touch-none"></canvas>
                         <button type="button" data-action="clear-sig" data-target="sigPad2" class="no-print text-[10px] text-rose-600 font-semibold hover:underline">Hapus Tanda Tangan</button>
-                        <div class="font-bold underline pt-1">${sch ? esc(sch.principal) : 'Kepala Sekolah'}</div>
+                        <div class="font-bold underline pt-1">${esc(party2Name)}</div>
                     </div>
                 </div>
+                <div class="no-print p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                    <strong>Tips Audit:</strong> Setelah membubuhkan tanda tangan di atas, klik <strong>Simpan Arsip Permanen (SHA-256)</strong> agar tanda tangan tersimpan ke database dan dilengkapi QR Code validasi integritas dokumen.
+                </div>
+            `;
+
+            document.getElementById('printableBapArea').innerHTML = `
+                <div class="border-b-4 border-double border-slate-900 pb-3 text-center space-y-0.5">
+                    <div class="text-xs font-bold uppercase">${esc(cfg.pemda)}</div>
+                    <div class="text-base font-extrabold uppercase text-[#154284]">${esc(cfg.instansi)}</div>
+                    <div class="text-[10px] text-slate-600">${esc(cfg.alamat)} · ${esc(cfg.kontak)}</div>
+                </div>
+                <div class="text-center space-y-1">
+                    <h4 class="text-sm font-extrabold uppercase underline">${title}</h4>
+                    <div class="text-[11px] text-slate-600">Nomor: ${esc(docNo)}</div>
+                </div>
+                <p class="leading-relaxed">Pada hari ini, <strong>${todayStr}</strong>, telah dilaksanakan pemeriksaan lapangan secara objektif dan akuntabel melalui sistem <strong>e-TANEYAN Kabupaten Sampang</strong> dengan rincian sebagai berikut:</p>
+                <table class="w-full border-collapse border border-slate-300 text-xs"><tbody>${rowsHtml}</tbody></table>
+                <p class="leading-relaxed">Demikian Berita Acara Pemeriksaan ini dibuat dengan sebenar-benarnya untuk dipergunakan sebagaimana mestinya dalam proses verifikasi, penganggaran DAK/APBD, dan penatausahaan aset daerah.</p>
+                ${sigSectionHtml}
             `;
             openModal('bapModal');
-            setupSignaturePad('sigPad1');
-            setupSignaturePad('sigPad2');
+
+            if (existingArchive) {
+                const qrEl = document.getElementById('bapQrBox');
+                if (qrEl && window.QRCode) {
+                    qrEl.innerHTML = '';
+                    const verifyUrl = `${getBaseVerifyUrl()}?bap=${encodeURIComponent(existingArchive.id)}&hash=${encodeURIComponent(existingArchive.hash.slice(0, 16))}`;
+                    new QRCode(qrEl, { text: verifyUrl, width: 66, height: 66, colorDark: '#065f46', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+                }
+            } else {
+                setupSignaturePad('sigPad1');
+                setupSignaturePad('sigPad2');
+            }
+        }
+
+        async function saveBapArchive() {
+            if (!activeBapContext) return;
+            const c1 = document.getElementById('sigPad1');
+            const c2 = document.getElementById('sigPad2');
+            const blank1 = isCanvasBlank(c1);
+            const blank2 = isCanvasBlank(c2);
+            if (blank1 && blank2) {
+                return showToast('Bubuhkan minimal satu tanda tangan pada kanvas sebelum menyimpan arsip permanen.', 'error');
+            }
+            const sig1 = blank1 ? '' : c1.toDataURL('image/png');
+            const sig2 = blank2 ? '' : c2.toDataURL('image/png');
+            const signedAt = new Date().toISOString();
+            const bapId = activeBapContext.existingId || `bap-${activeBapContext.type}-${activeBapContext.refId}`;
+            const canonical = JSON.stringify({
+                id: bapId,
+                docNo: activeBapContext.docNo,
+                type: activeBapContext.type,
+                refId: activeBapContext.refId,
+                schoolId: activeBapContext.schoolId,
+                title: activeBapContext.title,
+                summaryText: activeBapContext.summaryText,
+                party1Name: activeBapContext.party1Name,
+                party2Name: activeBapContext.party2Name,
+                signedAt,
+                sig1Len: sig1.length,
+                sig2Len: sig2.length
+            });
+            const hash = await sha256(canonical);
+            const record = {
+                id: bapId,
+                schoolId: activeBapContext.schoolId,
+                schoolName: activeBapContext.schoolName,
+                type: activeBapContext.type,
+                refId: activeBapContext.refId,
+                docNo: activeBapContext.docNo,
+                title: activeBapContext.title,
+                summaryText: activeBapContext.summaryText,
+                party1Name: activeBapContext.party1Name,
+                party2Name: activeBapContext.party2Name,
+                sig1,
+                sig2,
+                hash,
+                signedAt,
+                archivedBy: state.sessionUser?.name || 'Pengguna'
+            };
+            await saveRecord('bapArchives', bapId, record, 'ARSIP_BAP', 'Berita Acara (BAP/BAST)', `Menyimpan arsip permanen ${record.docNo} (SHA-256: ${hash.slice(0, 12)}...).`);
+            showToast('Arsip permanen BAP/BAST & tanda tangan berhasil disimpan dengan integritas SHA-256!', 'success');
+            openBapModal(activeBapContext.type, activeBapContext.refId, false);
         }
 
         function renderGlobalSearch(query = '') {
@@ -4606,7 +4865,8 @@ service cloud.firestore {
             const params = new URLSearchParams(window.location.search);
             const assetId = params.get('asset');
             const verifyCode = params.get('verify');
-            if (!assetId && !verifyCode) return false;
+            const bapId = params.get('bap');
+            if (!assetId && !verifyCode && !bapId) return false;
 
             const screen = document.getElementById('publicVerifyScreen');
             const body = document.getElementById('publicVerifyBody');
@@ -4633,6 +4893,30 @@ service cloud.firestore {
                     `;
                 } else {
                     body.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold">Data aset dengan ID <code>${esc(assetId)}</code> tidak ditemukan pada basis data lokal/cache saat ini.</div>`;
+                }
+            } else if (bapId) {
+                const arc = (state.bapArchives || []).find(x => x.id === bapId);
+                const qHash = params.get('hash') || '';
+                title.textContent = 'Validasi Integritas Arsip BAP / BAST (SHA-256)';
+                if (arc) {
+                    const hashValid = !qHash || arc.hash.startsWith(qHash);
+                    body.innerHTML = `
+                        <div class="p-3.5 rounded-2xl ${hashValid ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-700'} border font-bold flex items-center gap-2">
+                            <i data-lucide="${hashValid ? 'check-circle-2' : 'alert-triangle'}" class="w-4 h-4"></i>
+                            ${hashValid ? 'Dokumen BAP/BAST Sah & Integritas SHA-256 Cocok' : 'Peringatan: Hash Integritas Tidak Cocok!'}
+                        </div>
+                        <div class="space-y-2 divide-y divide-slate-100">
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Nomor Surat</span><strong class="font-mono text-[#154284]">${esc(arc.docNo)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Judul Dokumen</span><strong class="text-right max-w-[60%]">${esc(arc.title)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Satuan Pendidikan</span><strong>${esc(arc.schoolName)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Ringkasan Objek</span><strong class="text-right max-w-[60%]">${esc(arc.summaryText)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Penandatangan</span><strong>${esc(arc.party1Name)} &amp; ${esc(arc.party2Name)}</strong></div>
+                            <div class="pt-2 flex justify-between"><span class="text-slate-500">Waktu Arsip</span><strong>${fmtDateTime(arc.signedAt)}</strong></div>
+                            <div class="pt-2"><div class="text-slate-500 mb-1">SHA-256 Digest:</div><div class="font-mono text-[10px] bg-slate-100 p-2 rounded-lg break-all text-slate-700">${esc(arc.hash)}</div></div>
+                        </div>
+                    `;
+                } else {
+                    body.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold">Arsip BAP/BAST dengan ID <code>${esc(bapId)}</code> tidak ditemukan pada basis data lokal/cache saat ini.</div>`;
                 }
             } else if (verifyCode) {
                 title.textContent = 'Validasi Dokumen Rekapitulasi Resmi';
@@ -5229,11 +5513,21 @@ service cloud.firestore {
                         rest.passwordHash = it.passwordHash;
                     }
                     let fbNote = '';
+                    let targetUid = it.firebaseUid || '';
                     if (!id && password) {
                         const prov = await provisionFirebaseEmailUser(rest.email, password);
-                        if (prov.ok && !prov.existed) fbNote = ' + terdaftar di Firebase Auth';
-                        else if (prov.existed) fbNote = ' (email sudah ada di Firebase Auth)';
-                        else if (!prov.skipped) showToast('Profil tersimpan, namun gagal daftar ke Firebase Auth: ' + mapFirebaseAuthError(prov.code), 'error');
+                        if (prov.ok && !prov.existed) {
+                            targetUid = prov.uid || '';
+                            fbNote = ' + Firebase Auth & RBAC Server';
+                        } else if (prov.existed) {
+                            fbNote = ' (email sudah ada di Firebase Auth)';
+                        } else if (!prov.skipped) {
+                            showToast('Profil tersimpan, namun gagal daftar ke Firebase Auth: ' + mapFirebaseAuthError(prov.code), 'error');
+                        }
+                    }
+                    if (targetUid) {
+                        rest.firebaseUid = targetUid;
+                        await syncUserUidProfile(targetUid, rest);
                     }
                     await saveRecord('users', id, rest, id ? 'UBAH' : 'TAMBAH', 'Otoritas Pengguna', `${id ? 'Ubah' : 'Buat'} akun ${rest.email} (${rest.role}).`);
                     showToast(`Akun tersimpan${fbNote} & siap dipakai login.`, 'success');
@@ -5434,6 +5728,10 @@ service cloud.firestore {
             } else if (act === 'clear-sig') {
                 const c = document.getElementById(actBtn.dataset.target);
                 if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+            } else if (act === 'save-bap-archive') {
+                await saveBapArchive();
+            } else if (act === 'resign-bap-archive') {
+                if (activeBapContext) openBapModal(activeBapContext.type, activeBapContext.refId, true);
             } else if (act === 'print-bap') {
                 document.body.classList.add('print-mode-bap');
                 window.print();
