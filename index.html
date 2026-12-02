@@ -105,6 +105,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-view { animation: fadeSlideUp 0.20s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .no-view-anim .animate-view { animation: none !important; opacity: 1 !important; transform: none !important; }
 
         /* Print styles for Rekapitulasi Cetak, Label QR KIB & BAP TTD Digital */
         @media print {
@@ -947,6 +948,10 @@
         let syncTimers = {};
         let pendingShards = new Set();
         let isApplyingRemote = false;
+        let loginFlowDepth = 0;
+        let attachCloudPromise = null;
+        let inFlightShards = new Set();
+        let isSilentRender = false;
         let activeBapContext = null;
 
         // Isolasi Lingkungan Produksi (bundles) vs Mode Demo Sandbox (demo_bundles)
@@ -1243,7 +1248,7 @@
             return changed;
         }
 
-        function applyShardData(shardKey, data) {
+        function applyShardData(shardKey, data, deferRender = false) {
             if (!data) return;
             isApplyingRemote = true;
             let migratedMaster = false;
@@ -1280,7 +1285,7 @@
                 hasMigratedKorwilMaster = true;
                 scheduleShardSync('master');
             }
-            if (state.sessionUser && state.activeTab !== 'peta') renderActiveView();
+            if (!deferRender && state.sessionUser && state.activeTab !== 'peta') renderActiveView(true);
         }
 
         // Tentukan shard mana yang boleh diunduh oleh user aktif (Isolasi data Operator)
@@ -1349,16 +1354,25 @@
             }
         }
 
-        async function fetchShardChunks(shardKey, chunkCount, version) {
-            const promises = [];
-            for (let i = 0; i < chunkCount; i++) promises.push(getDoc(chunkDoc(shardKey, i)));
-            const snaps = await Promise.all(promises);
-            const combined = snaps.map(s => (s.exists() ? s.data().payload || '' : '')).join('');
-            const parsed = decompressData(combined);
-            if (parsed) {
-                applyShardData(shardKey, parsed);
-                localShardsMeta[shardKey] = { ver: version, chunks: chunkCount };
-                await idbSet(idbShardKey(shardKey), { ver: version, chunks: chunkCount, compressed: combined });
+        async function fetchShardChunks(shardKey, chunkCount, version, deferRender = false) {
+            const inflightKey = `${getBundleCol()}:${shardKey}:${version}`;
+            if (inFlightShards.has(inflightKey)) return false;
+            inFlightShards.add(inflightKey);
+            try {
+                const promises = [];
+                for (let i = 0; i < chunkCount; i++) promises.push(getDoc(chunkDoc(shardKey, i)));
+                const snaps = await Promise.all(promises);
+                const combined = snaps.map(s => (s.exists() ? s.data().payload || '' : '')).join('');
+                const parsed = decompressData(combined);
+                if (parsed) {
+                    applyShardData(shardKey, parsed, deferRender);
+                    localShardsMeta[shardKey] = { ver: version, chunks: chunkCount };
+                    await idbSet(idbShardKey(shardKey), { ver: version, chunks: chunkCount, compressed: combined });
+                    return true;
+                }
+                return false;
+            } finally {
+                inFlightShards.delete(inflightKey);
             }
         }
 
@@ -1373,11 +1387,18 @@
                 if (shardKey.startsWith('gal_') && !isOp() && !loadedGalleryShards.has(shardKey)) continue;
                 const localVer = localShardsMeta[shardKey]?.ver || 0;
                 if (meta.ver && meta.ver > localVer) {
-                    tasks.push(fetchShardChunks(shardKey, meta.chunks || 1, meta.ver));
+                    tasks.push(fetchShardChunks(shardKey, meta.chunks || 1, meta.ver, true));
                 }
             }
-            if (tasks.length) await Promise.all(tasks);
+            let updatedAny = false;
+            if (tasks.length) {
+                const results = await Promise.all(tasks);
+                updatedAny = results.some(Boolean);
+            }
             updateCloudBadge();
+            if (updatedAny && state.sessionUser && state.activeTab !== 'peta') {
+                renderActiveView(true);
+            }
         }
 
         function getUnloadedRemoteGalleryShards() {
@@ -1402,7 +1423,7 @@
                 isLoadingGallery = true;
                 if (state.activeTab === 'arsip') renderActiveView();
                 try {
-                    await fetchShardChunks(shardKey, meta.chunks || 1, meta.ver);
+                    await fetchShardChunks(shardKey, meta.chunks || 1, meta.ver, true);
                 } finally {
                     isLoadingGallery = false;
                     if (state.activeTab === 'arsip') renderActiveView();
@@ -1423,7 +1444,7 @@
                 for (let i = 0; i < pending.length; i += 5) {
                     const batch = pending.slice(i, i + 5);
                     batch.forEach(item => loadedGalleryShards.add(item.shardKey));
-                    await Promise.all(batch.map(item => fetchShardChunks(item.shardKey, item.meta.chunks || 1, item.meta.ver)));
+                    await Promise.all(batch.map(item => fetchShardChunks(item.shardKey, item.meta.chunks || 1, item.meta.ver, true)));
                 }
                 showToast(`Berhasil memuat ${pending.length} galeri sekolah dari cloud.`, 'success');
             } finally {
@@ -1525,29 +1546,37 @@
 
         async function attachCloudSync() {
             if (!db || !fbUser) return;
-            useCloud = true;
-            updateCloudBadge();
+            if (attachCloudPromise) return await attachCloudPromise;
+            attachCloudPromise = (async () => {
+                useCloud = true;
+                updateCloudBadge();
 
-            // 1. Cek manifest; jika belum ada di Firestore, seed terpecah per shard NPSN
-            try {
-                const mSnap = await getDoc(manifestDoc());
-                if (!mSnap.exists() || !mSnap.data().shards) {
-                    await pushAllShards();
-                } else {
-                    remoteShardsMeta = mSnap.data().shards || {};
-                    await syncAllowedShardsFromManifest();
+                // 1. Cek manifest; jika belum ada di Firestore, seed terpecah per shard NPSN
+                try {
+                    const mSnap = await getDoc(manifestDoc());
+                    if (!mSnap.exists() || !mSnap.data().shards) {
+                        await pushAllShards();
+                    } else {
+                        remoteShardsMeta = mSnap.data().shards || {};
+                        await syncAllowedShardsFromManifest();
+                    }
+                } catch (err) {
+                    console.warn('Initial manifest sync warning:', err.message);
                 }
-            } catch (err) {
-                console.warn('Initial manifest sync warning:', err.message);
-            }
 
-            // 2. Pasang HANYA 1 listener ringan pada dokumen manifest (hindari duplikasi)
-            detachCloudSync();
-            manifestUnsub = onSnapshot(manifestDoc(), async (snap) => {
-                if (!snap.exists()) return;
-                remoteShardsMeta = snap.data().shards || {};
-                await syncAllowedShardsFromManifest();
-            }, (err) => console.warn('Manifest listener fallback:', err.message));
+                // 2. Pasang HANYA 1 listener ringan pada dokumen manifest (hindari duplikasi)
+                detachCloudSync();
+                manifestUnsub = onSnapshot(manifestDoc(), async (snap) => {
+                    if (!snap.exists()) return;
+                    remoteShardsMeta = snap.data().shards || {};
+                    await syncAllowedShardsFromManifest();
+                }, (err) => console.warn('Manifest listener fallback:', err.message));
+            })();
+            try {
+                await attachCloudPromise;
+            } finally {
+                attachCloudPromise = null;
+            }
         }
 
         // Buat akun Firebase Auth (Email/Password) via secondary app agar Admin tidak ter-logout
@@ -1646,6 +1675,7 @@
                                 ? `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Mode Demo (Anonymous)`
                                 : `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Firebase Email Auth Aktif`;
                         }
+                        if (loginFlowDepth > 0) return;
                         await attachCloudSync();
 
                         // Pulihkan sesi UI secara otomatis jika refresh browser
@@ -2110,6 +2140,8 @@
             errBox.classList.add('hidden');
 
             if (!isDemo && checkLoginLockout()) return;
+            loginFlowDepth++;
+            try {
 
             const cleanEmail = email.trim();
             let found = null;
@@ -2267,6 +2299,9 @@
 
             await logAudit('LOGIN', 'Autentikasi', `Pengguna ${found.name} (${found.role}) masuk via ${isDemo ? 'Akses Demo (Anonymous)' : 'Firebase Email/Password'}.`, found);
             enterApp(found, true);
+            } finally {
+                loginFlowDepth = Math.max(0, loginFlowDepth - 1);
+            }
         }
 
         function enterApp(userObj, showWelcome = true) {
@@ -2390,15 +2425,20 @@
             renderActiveView();
         }
 
-        function renderActiveView() {
+        function renderActiveView(silent = false) {
+            const mainEl = document.getElementById('mainContent');
             const fn = RENDERERS[state.activeTab] || RENDERERS.beranda;
+            isSilentRender = Boolean(silent);
+            if (mainEl) mainEl.classList.toggle('no-view-anim', isSilentRender);
             try {
                 fn();
                 updateNotifBell();
                 refreshIcons();
             } catch (err) {
                 console.error('Render error:', err);
-                document.getElementById('mainContent').innerHTML = `<div class="bg-rose-50 border border-rose-200 text-rose-700 p-6 rounded-2xl text-xs">Terjadi kendala saat menampilkan modul: ${esc(err.message)}</div>`;
+                if (mainEl) mainEl.innerHTML = `<div class="bg-rose-50 border border-rose-200 text-rose-700 p-6 rounded-2xl text-xs">Terjadi kendala saat menampilkan modul: ${esc(err.message)}</div>`;
+            } finally {
+                isSilentRender = false;
             }
         }
 
@@ -2663,6 +2703,7 @@
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
+                            animation: isSilentRender ? false : undefined,
                             cutout: '66%',
                             onHover: (event, elements) => {
                                 if (event?.native?.target) event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
@@ -2713,6 +2754,7 @@
                         },
                         options: {
                             responsive: true,
+                            animation: isSilentRender ? false : undefined,
                             maintainAspectRatio: false,
                             onHover: (event, elements) => {
                                 if (event?.native?.target) event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
@@ -2783,6 +2825,7 @@
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
+                            animation: isSilentRender ? false : undefined,
                             interaction: { mode: 'index', intersect: false },
                             onHover: (event, elements) => {
                                 if (event?.native?.target) {
@@ -2869,6 +2912,7 @@
                         options: {
                             responsive: true,
                             maintainAspectRatio: false,
+                            animation: isSilentRender ? false : undefined,
                             interaction: { mode: 'index', intersect: false },
                             onHover: (event, elements) => {
                                 if (event?.native?.target) event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
