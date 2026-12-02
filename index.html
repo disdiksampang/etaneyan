@@ -40,9 +40,12 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
-    <!-- Leaflet.js GIS -->
+    <!-- Leaflet.js GIS + MarkerCluster (Skalabilitas 600+ Sekolah) -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -817,12 +820,18 @@
             filters: {
                 gisJenjang: '', gisKec: '',
                 arsipSchool: '',
+                gedungSearch: '', gedungCond: '',
                 kibCat: 'ALL', kibCond: '', kibSchool: '', kibSearch: '',
                 auditSearch: '',
                 schSearch: '', schKec: '', schJenjang: '',
                 ikhtisarSearch: '', ikhtisarKec: '',
                 lapKec: '',
                 printPaper: 'A4'
+            },
+            pagination: {
+                kibPage: 1,
+                gedungPage: 1,
+                pageSize: 50
             },
             users: clone(SEED.users),
             schools: clone(SEED.schools),
@@ -1215,10 +1224,15 @@
             }
         }
 
+        let loadedGalleryShards = new Set();
+        let isLoadingGallery = false;
+
         async function syncAllowedShardsFromManifest() {
             const tasks = [];
             for (const [shardKey, meta] of Object.entries(remoteShardsMeta)) {
                 if (!isShardAllowedForUser(shardKey)) continue;
+                // Prioritas 2: Lazy-Load Galeri (gal_*) — jangan otomatis unduh 600+ galeri saat login Admin/Verifikator
+                if (shardKey.startsWith('gal_') && !isOp() && !loadedGalleryShards.has(shardKey)) continue;
                 const localVer = localShardsMeta[shardKey]?.ver || 0;
                 if (meta.ver && meta.ver > localVer) {
                     tasks.push(fetchShardChunks(shardKey, meta.chunks || 1, meta.ver));
@@ -1226,6 +1240,58 @@
             }
             if (tasks.length) await Promise.all(tasks);
             updateCloudBadge();
+        }
+
+        function getUnloadedRemoteGalleryShards() {
+            const list = [];
+            for (const [shardKey, meta] of Object.entries(remoteShardsMeta)) {
+                if (!shardKey.startsWith('gal_')) continue;
+                if (!isShardAllowedForUser(shardKey)) continue;
+                const localVer = localShardsMeta[shardKey]?.ver || 0;
+                if (meta.ver && meta.ver > localVer) list.push({ shardKey, meta });
+            }
+            return list;
+        }
+
+        async function ensureGalleryShardLoaded(schoolId) {
+            if (!schoolId || !useCloud || !fbUser) return false;
+            const shardKey = `gal_${schoolId}`;
+            const meta = remoteShardsMeta[shardKey];
+            loadedGalleryShards.add(shardKey);
+            if (!meta) return false;
+            const localVer = localShardsMeta[shardKey]?.ver || 0;
+            if (meta.ver && meta.ver > localVer) {
+                isLoadingGallery = true;
+                if (state.activeTab === 'arsip') renderActiveView();
+                try {
+                    await fetchShardChunks(shardKey, meta.chunks || 1, meta.ver);
+                } finally {
+                    isLoadingGallery = false;
+                    if (state.activeTab === 'arsip') renderActiveView();
+                }
+                return true;
+            }
+            return false;
+        }
+
+        async function loadAllAllowedGalleryShards() {
+            if (!useCloud || !fbUser) return showToast('Tidak terhubung ke cloud. Menampilkan galeri dari cache lokal.', 'info');
+            const pending = getUnloadedRemoteGalleryShards();
+            if (!pending.length) return showToast('Seluruh galeri sekolah sudah termuat di perangkat ini.', 'success');
+            isLoadingGallery = true;
+            if (state.activeTab === 'arsip') renderActiveView();
+            showToast(`Mengunduh ${pending.length} shard galeri secara bertahap...`, 'info');
+            try {
+                for (let i = 0; i < pending.length; i += 5) {
+                    const batch = pending.slice(i, i + 5);
+                    batch.forEach(item => loadedGalleryShards.add(item.shardKey));
+                    await Promise.all(batch.map(item => fetchShardChunks(item.shardKey, item.meta.chunks || 1, item.meta.ver)));
+                }
+                showToast(`Berhasil memuat ${pending.length} galeri sekolah dari cloud.`, 'success');
+            } finally {
+                isLoadingGallery = false;
+                if (state.activeTab === 'arsip') renderActiveView();
+            }
         }
 
         async function pushShard(shardKey) {
@@ -1825,6 +1891,7 @@
                 localShardsMeta = {};
                 remoteShardsMeta = {};
                 pendingShards.clear();
+                loadedGalleryShards.clear();
                 if (auth && isOnline) {
                     try {
                         if (auth.currentUser && !auth.currentUser.isAnonymous) {
@@ -1867,6 +1934,7 @@
                 localShardsMeta = {};
                 remoteShardsMeta = {};
                 pendingShards.clear();
+                loadedGalleryShards.clear();
                 if (auth && isOnline) {
                     try {
                         const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
@@ -2105,6 +2173,28 @@
         // =========================================================================
         // 7. ALL 20 MODULE RENDERERS (COMPLETE, ZERO MISSING REFERENCES)
         // =========================================================================
+        function renderPaginationBar(scopeKey, totalItems, currentPage, pageSize) {
+            const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+            const safePage = Math.min(Math.max(1, currentPage), totalPages);
+            const startIdx = totalItems === 0 ? 0 : (safePage - 1) * pageSize + 1;
+            const endIdx = Math.min(totalItems, safePage * pageSize);
+            return `
+                <div class="px-5 py-3 bg-white border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>Menampilkan <strong class="text-slate-900">${startIdx}–${endIdx}</strong> dari <strong class="text-slate-900">${totalItems.toLocaleString('id-ID')}</strong> data</span>
+                        <select data-page-size="${scopeKey}" class="px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-semibold">
+                            ${[25, 50, 100].map(n => `<option value="${n}" ${pageSize === n ? 'selected' : ''}>${n} / hal</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" data-action="page-prev" data-scope="${scopeKey}" ${safePage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-[11px]">← Sebelumnya</button>
+                        <span class="px-2.5 py-1 rounded-lg bg-[#eaf1fb] text-[#154284] font-bold text-[11px]">Hal. ${safePage} / ${totalPages}</span>
+                        <button type="button" data-action="page-next" data-scope="${scopeKey}" data-max="${totalPages}" ${safePage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed font-semibold text-[11px]">Berikutnya →</button>
+                    </div>
+                </div>
+            `;
+        }
+
         const DAMAGE_PARTS = [
             { id: 'pondasi', label: 'Pondasi & Sloof', weight: 0.12 },
             { id: 'struktur', label: 'Struktur (Kolom & Balok)', weight: 0.23 },
@@ -2683,14 +2773,35 @@
                 `;
             },
 
-            // 5. GEDUNG & FISIK
+            // 5. GEDUNG & FISIK (DENGAN FILTER & PAGINASI)
             gedung() {
-                const list = scopedList(state.buildings);
+                let list = scopedList(state.buildings);
+                if (state.filters.gedungCond) list = list.filter(b => b.condition === state.filters.gedungCond);
+                if (state.filters.gedungSearch.trim()) {
+                    const q = state.filters.gedungSearch.toLowerCase();
+                    list = list.filter(b => {
+                        const s = getSchool(b.schoolId);
+                        return `${b.name} ${s?.name || ''} ${s?.npsn || ''} ${s?.kecamatan || ''}`.toLowerCase().includes(q);
+                    });
+                }
+                const pageSize = state.pagination.pageSize || 50;
+                const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+                if (state.pagination.gedungPage > totalPages) state.pagination.gedungPage = totalPages;
+                const curPage = Math.max(1, state.pagination.gedungPage);
+                const pageItems = list.slice((curPage - 1) * pageSize, curPage * pageSize);
+
                 const canEdit = isAdmin() || isOp();
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Total Bangunan: <strong class="text-slate-900">${list.length} Gedung</strong></div>
+                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+                                <input type="text" data-filter="gedungSearch" value="${esc(state.filters.gedungSearch)}" placeholder="Cari nama gedung, sekolah, NPSN..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                <select data-filter="gedungCond" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Kondisi</option>
+                                    ${['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'].map(c => `<option value="${c}" ${state.filters.gedungCond === c ? 'selected' : ''}>${c}</option>`).join('')}
+                                </select>
+                                <span class="text-xs text-slate-600">Total: <strong class="text-slate-900">${list.length} Gedung</strong></span>
+                            </div>
                             ${canEdit ? `<button type="button" data-action="modal-gedung" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Gedung</button>` : ''}
                         </div>
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
@@ -2699,7 +2810,7 @@
                                     <th class="p-3.5">Nama Gedung</th><th class="p-3.5">Satuan Pendidikan</th><th class="p-3.5">Luas / Lantai</th><th class="p-3.5">Tahun Bangun</th><th class="p-3.5">Kondisi</th>${canEdit ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    ${list.map(b => {
+                                    ${pageItems.map(b => {
                                         const s = getSchool(b.schoolId);
                                         return `<tr class="hover:bg-slate-50/70">
                                             <td class="p-3.5 font-bold text-slate-900">${esc(b.name)}</td>
@@ -2712,9 +2823,10 @@
                                                 <button type="button" data-action="delete-record" data-col="buildings" data-id="${b.id}" data-mod="Gedung & Fisik" data-label="${esc(b.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                                             </td>` : ''}
                                         </tr>`;
-                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Belum ada data gedung.</td></tr>`}
+                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tidak ada data gedung yang sesuai filter.</td></tr>`}
                                 </tbody>
                             </table>
+                            ${renderPaginationBar('gedung', list.length, curPage, pageSize)}
                         </div>
                     </div>
                 `;
@@ -2829,22 +2941,32 @@
                 `;
             },
 
-            // 8. ARSIP VISUAL (GALERI + KOMPRESI CANVAS + LIGHTBOX)
+            // 8. ARSIP VISUAL (GALERI + LAZY-LOADING SHARD PER SEKOLAH + LIGHTBOX)
             arsip() {
                 let list = scopedList(state.galleries);
                 if (!isOp() && state.filters.arsipSchool) list = list.filter(g => g.schoolId === state.filters.arsipSchool);
+                const unloadedGals = !isOp() ? getUnloadedRemoteGalleryShards() : [];
+                const lazyBarHtml = isLoadingGallery
+                    ? `<div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-[#154284] text-xs font-semibold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#154284] animate-ping"></span><span>Sedang mengunduh arsip foto dari Firestore (Lazy-Load)...</span></div>`
+                    : (!isOp() && useCloud && unloadedGals.length > 0)
+                        ? `<div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-sky-950 text-xs flex flex-wrap items-center justify-between gap-2">
+                            <div><span class="px-2 py-0.5 rounded-md bg-sky-600 text-white font-bold text-[10px] uppercase mr-1.5">Hemat Memori · Lazy-Load</span>Masih ada <strong>${unloadedGals.length} galeri sekolah</strong> di cloud yang belum diunduh. Pilih sekolah pada filter di atas untuk memuat otomatis, atau unduh semua sekaligus.</div>
+                            <button type="button" data-action="load-all-galleries" class="px-3 py-1.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-[11px] font-bold shrink-0">Muat Semua Galeri (${unloadedGals.length})</button>
+                        </div>`
+                        : '';
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex items-center gap-2">
-                                ${!isOp() ? `<select data-filter="arsipSchool" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                                    <option value="">Semua Sekolah</option>
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${!isOp() ? `<select data-filter="arsipSchool" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 max-w-xs">
+                                    <option value="">Semua Sekolah (Termuat)</option>
                                     ${scopedSchools().map(s => `<option value="${s.id}" ${state.filters.arsipSchool === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
                                 </select>` : ''}
                                 <span class="text-xs text-slate-600">Total: <strong>${list.length} Foto</strong></span>
                             </div>
                             <button type="button" data-action="modal-arsip" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5"></i>Unggah Foto</button>
                         </div>
+                        ${lazyBarHtml}
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             ${list.map(g => {
                                 const s = getSchool(g.schoolId);
@@ -2874,9 +2996,14 @@
                 `;
             },
 
-            // 9. BUKU INDUK KIB (A–F + VERIFIKASI + EKSPOR CSV)
+            // 9. BUKU INDUK KIB (A–F + VERIFIKASI + PAGINASI + EKSPOR CSV)
             kib() {
                 const list = getFilteredKib();
+                const pageSize = state.pagination.pageSize || 50;
+                const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+                if (state.pagination.kibPage > totalPages) state.pagination.kibPage = totalPages;
+                const curPage = Math.max(1, state.pagination.kibPage);
+                const pageItems = list.slice((curPage - 1) * pageSize, curPage * pageSize);
                 const canEdit = isAdmin() || isOp();
                 const canVerify = isAdmin() || isAnyVerif();
                 const cats = ['ALL', 'KIB A', 'KIB B', 'KIB C', 'KIB D', 'KIB E', 'KIB F'];
@@ -2916,7 +3043,7 @@
                                     <th class="p-3.5">Kode &amp; Nama Aset</th><th class="p-3.5">KIB</th><th class="p-3.5">Sekolah</th><th class="p-3.5">Th / Vol</th><th class="p-3.5 text-right">Nilai Perolehan / Buku</th><th class="p-3.5">Kondisi</th><th class="p-3.5">Verifikasi</th><th class="p-3.5 text-center">Aksi</th>
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    ${list.map(a => {
+                                    ${pageItems.map(a => {
                                         const s = getSchool(a.schoolId);
                                         return `<tr class="hover:bg-slate-50/70">
                                             <td class="p-3.5"><div class="font-mono text-[11px] font-semibold text-[#154284]">${esc(a.code)}</div><div class="font-bold text-slate-900">${esc(a.name)}</div></td>
@@ -2939,8 +3066,9 @@
                                     }).join('') || `<tr><td colspan="8" class="p-8 text-center text-slate-400">Tidak ada data KIB yang sesuai filter.</td></tr>`}
                                 </tbody>
                             </table>
+                            ${renderPaginationBar('kib', list.length, curPage, pageSize)}
                             <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between gap-2 text-xs font-semibold text-slate-600">
-                                <span>Total: ${list.length} Item</span>
+                                <span>Total Filter: ${list.length.toLocaleString('id-ID')} Item</span>
                                 <span>Perolehan: <strong class="text-slate-900">${rp(list.reduce((s, a) => s + (Number(a.value) || 0), 0))}</strong> · Nilai Buku: <strong class="text-emerald-700">${rp(list.reduce((s, a) => s + calcAssetBookValue(a).bookValue, 0))}</strong></span>
                             </div>
                         </div>
@@ -3923,7 +4051,30 @@ service cloud.firestore {
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; OpenStreetMap | e-TANEYAN Sampang'
             }).addTo(leafletMap);
-            leafletLayer = L.layerGroup().addTo(leafletMap);
+            if (typeof L.markerClusterGroup === 'function') {
+                leafletLayer = L.markerClusterGroup({
+                    chunkedLoading: true,
+                    maxClusterRadius: 48,
+                    spiderfyOnMaxZoom: true,
+                    showCoverageOnHover: false,
+                    iconCreateFunction: (cluster) => {
+                        const markers = cluster.getAllChildMarkers();
+                        const conds = markers.map(m => m.options?.worstCond || 'Baik');
+                        const bg = conds.includes('Rusak Berat') ? '#e11d48'
+                            : conds.includes('Rusak Sedang') ? '#f97316'
+                            : conds.includes('Rusak Ringan') ? '#f59e0b' : '#10b981';
+                        const cnt = cluster.getChildCount();
+                        const sz = cnt >= 100 ? 44 : cnt >= 20 ? 38 : 34;
+                        return L.divIcon({
+                            html: `<div style="background:${bg};width:${sz}px;height:${sz}px;border-radius:9999px;border:3px solid #ffffff;box-shadow:0 6px 16px rgba(15,23,42,0.35);color:#ffffff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;">${cnt}</div>`,
+                            className: 'etaneyan-cluster-icon',
+                            iconSize: [sz, sz]
+                        });
+                    }
+                }).addTo(leafletMap);
+            } else {
+                leafletLayer = L.layerGroup().addTo(leafletMap);
+            }
             populateGisMarkers();
             setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 180);
         }
@@ -3948,7 +4099,7 @@ service cloud.firestore {
                 });
                 const bCount = state.buildings.filter(b => b.schoolId === s.id).length;
                 const kCount = state.kibAssets.filter(a => a.schoolId === s.id).length;
-                const m = L.marker([Number(s.lat), Number(s.lng)], { icon }).bindPopup(`
+                const m = L.marker([Number(s.lat), Number(s.lng)], { icon, worstCond: worst }).bindPopup(`
                     <div class="min-w-[220px] text-xs space-y-2">
                         <div>
                             <span class="px-2 py-0.5 rounded bg-blue-50 text-[#154284] font-bold text-[10px]">${esc(s.jenjang)}</span>
@@ -5633,7 +5784,21 @@ service cloud.firestore {
                 document.getElementById('chartTrendDetailPanel')?.classList.add('hidden');
             } else if (act === 'kib-cat') {
                 state.filters.kibCat = actBtn.dataset.cat;
+                state.pagination.kibPage = 1;
                 renderActiveView();
+            } else if (act === 'page-prev') {
+                const sc = actBtn.dataset.scope;
+                if (sc === 'kib') state.pagination.kibPage = Math.max(1, state.pagination.kibPage - 1);
+                if (sc === 'gedung') state.pagination.gedungPage = Math.max(1, state.pagination.gedungPage - 1);
+                renderActiveView();
+            } else if (act === 'page-next') {
+                const sc = actBtn.dataset.scope;
+                const mx = Number(actBtn.dataset.max || 1);
+                if (sc === 'kib') state.pagination.kibPage = Math.min(mx, state.pagination.kibPage + 1);
+                if (sc === 'gedung') state.pagination.gedungPage = Math.min(mx, state.pagination.gedungPage + 1);
+                renderActiveView();
+            } else if (act === 'load-all-galleries') {
+                await loadAllAllowedGalleryShards();
             } else if (act === 'export-kib-csv') {
                 exportKibCsv();
             } else if (act === 'print-report') {
@@ -5933,8 +6098,10 @@ service cloud.firestore {
                 if (bar) bar.style.width = t.value + '%';
                 return;
             }
-            if (['kibSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch'].includes(t.dataset.filter)) {
+            if (['kibSearch', 'gedungSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch'].includes(t.dataset.filter)) {
                 state.filters[t.dataset.filter] = t.value;
+                if (t.dataset.filter === 'kibSearch') state.pagination.kibPage = 1;
+                if (t.dataset.filter === 'gedungSearch') state.pagination.gedungPage = 1;
                 renderActiveView();
                 const ref = document.querySelector(`[data-filter="${t.dataset.filter}"]`);
                 if (ref) { ref.focus(); ref.setSelectionRange(ref.value.length, ref.value.length); }
@@ -5981,10 +6148,22 @@ service cloud.firestore {
                 t.value = '';
                 return;
             }
+            if (t.dataset.pageSize) {
+                state.pagination.pageSize = Number(t.value) || 50;
+                state.pagination.kibPage = 1;
+                state.pagination.gedungPage = 1;
+                renderActiveView();
+                return;
+            }
             if (t.dataset.filter) {
                 state.filters[t.dataset.filter] = t.value;
+                if (t.dataset.filter === 'kibSchool' || t.dataset.filter === 'kibCond') state.pagination.kibPage = 1;
+                if (t.dataset.filter === 'gedungCond') state.pagination.gedungPage = 1;
                 if (t.dataset.filter === 'gisJenjang' || t.dataset.filter === 'gisKec') {
                     populateGisMarkers();
+                } else if (t.dataset.filter === 'arsipSchool') {
+                    renderActiveView();
+                    if (t.value) await ensureGalleryShardLoaded(t.value);
                 } else {
                     renderActiveView();
                 }
