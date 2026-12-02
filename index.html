@@ -849,6 +849,7 @@
         };
 
         let chartCond = null, chartKib = null, chartKec = null, chartTrend = null, leafletMap = null, leafletLayer = null;
+        let activeKecDetail = null, activeKecCond = 'ALL';
         let activeCrudHandler = null;
         let activeConfirmHandler = null;
 
@@ -2111,8 +2112,11 @@
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <h3 class="font-bold text-slate-900 text-sm">Grafik Kondisi &amp; Kerusakan Bangunan per Kecamatan</h3>
-                                    <p class="text-xs text-slate-500">Sebaran jumlah gedung (Baik, Rusak Ringan, Rusak Sedang, Rusak Berat) di setiap kecamatan</p>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="font-bold text-slate-900 text-sm">Grafik Kondisi &amp; Kerusakan Bangunan per Kecamatan</h3>
+                                        <span class="px-2 py-0.5 rounded-full bg-[#eaf1fb] text-[#154284] text-[10px] font-bold">Interaktif · Klik/Sentuh Batang</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Arahkan kursor untuk pratinjau cepat, atau klik/sentuh batang kecamatan untuk melihat daftar detail bangunan rusak, sekolah, &amp; usulan rehab</p>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span id="chartKecSummary" class="text-[11px] font-semibold text-slate-500"></span>
@@ -2120,6 +2124,7 @@
                                 </div>
                             </div>
                             <div class="relative h-[290px]"><canvas id="chartKecCanvas"></canvas></div>
+                            <div id="chartKecDetailPanel" class="hidden pt-4 border-t border-slate-200/80 animate-view"></div>
                         </div>
 
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
@@ -2237,7 +2242,8 @@
                         const ringan = kb.filter(b => b.condition === 'Rusak Ringan').length;
                         const sedang = kb.filter(b => b.condition === 'Rusak Sedang').length;
                         const berat = kb.filter(b => b.condition === 'Rusak Berat').length;
-                        return { kec, baik, ringan, sedang, berat, rusakKritis: berat + sedang, total: kb.length };
+                        const priorityBlds = [...kb].sort((a, b) => (Number(b.damagePct) || 0) - (Number(a.damagePct) || 0));
+                        return { kec, baik, ringan, sedang, berat, rusakKritis: berat + sedang, total: kb.length, priorityBlds };
                     }).sort((a, b) => (b.rusakKritis - a.rusakKritis) || (b.total - a.total) || a.kec.localeCompare(b.kec));
 
                     const kecKritisCnt = kecStats.filter(k => k.rusakKritis > 0).length;
@@ -2259,13 +2265,46 @@
                             responsive: true,
                             maintainAspectRatio: false,
                             interaction: { mode: 'index', intersect: false },
+                            onHover: (event, elements) => {
+                                if (event?.native?.target) {
+                                    event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                                }
+                            },
+                            onClick: (event, elements, chart) => {
+                                const pts = chart.getElementsAtEventForMode(event, 'nearest', { intersect: true }, true);
+                                const hit = pts[0] || elements[0];
+                                if (!hit) return;
+                                const stat = kecStats[hit.index];
+                                if (!stat) return;
+                                const clickedDs = pts[0] ? chart.data.datasets[pts[0].datasetIndex]?.label : 'ALL';
+                                const condFilter = (pts[0] && ['Rusak Berat', 'Rusak Sedang', 'Rusak Ringan', 'Baik'].includes(clickedDs)) ? clickedDs : 'ALL';
+                                renderKecDetailPanel(stat.kec, condFilter, true);
+                            },
                             plugins: {
                                 legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
                                 tooltip: {
                                     callbacks: {
+                                        afterBody: (items) => {
+                                            if (!items.length) return [];
+                                            const idx = items[0].dataIndex;
+                                            const stat = kecStats[idx];
+                                            if (!stat || !stat.priorityBlds.length) return ['(Belum ada gedung terdata)'];
+                                            const damaged = stat.priorityBlds.filter(b => b.condition !== 'Baik');
+                                            const preview = (damaged.length ? damaged : stat.priorityBlds).slice(0, 3);
+                                            const lines = ['', damaged.length ? 'Bangunan Rusak Teratas:' : 'Daftar Bangunan:'];
+                                            preview.forEach(b => {
+                                                const sch = getSchool(b.schoolId);
+                                                const pct = Number(b.damagePct) || 0;
+                                                lines.push(`• ${b.name} (${sch ? sch.name : '-'}) — ${b.condition}${pct ? ` ${pct}%` : ''}`);
+                                            });
+                                            if (stat.priorityBlds.length > 3) {
+                                                lines.push(`  +${stat.priorityBlds.length - 3} bangunan lainnya...`);
+                                            }
+                                            return lines;
+                                        },
                                         footer: (items) => {
                                             const total = items.reduce((s, it) => s + (Number(it.parsed.y) || 0), 0);
-                                            return `Total Gedung: ${total}`;
+                                            return `Total Gedung: ${total}  ·  Klik/sentuh batang untuk rincian lengkap`;
                                         }
                                     }
                                 }
@@ -2276,6 +2315,10 @@
                             }
                         }
                     });
+
+                    if (activeKecDetail && kecStats.some(k => k.kec.toLowerCase() === activeKecDetail.toLowerCase())) {
+                        renderKecDetailPanel(activeKecDetail, activeKecCond, false);
+                    }
                 }
 
                 if (chartTrend) { chartTrend.destroy(); chartTrend = null; }
@@ -3331,6 +3374,131 @@ service cloud.firestore {
         // =========================================================================
         // 8. LEAFLET GIS SAFE INITIALIZATION & KIB HELPERS
         // =========================================================================
+        function renderKecDetailPanel(kecName, condFilter = 'ALL', shouldScroll = false) {
+            const panel = document.getElementById('chartKecDetailPanel');
+            if (!panel || !kecName) return;
+            activeKecDetail = kecName;
+            activeKecCond = condFilter || 'ALL';
+
+            const kecLow = String(kecName).toLowerCase();
+            const schoolsInKec = scopedSchools().filter(s => String(s.kecamatan || '').toLowerCase() === kecLow);
+            const schoolIds = new Set(schoolsInKec.map(s => s.id));
+            const allBlds = scopedList(state.buildings).filter(b => schoolIds.has(b.schoolId));
+            const assetsInKec = scopedList(state.kibAssets).filter(a => schoolIds.has(a.schoolId));
+            const propsInKec = scopedList(state.proposals).filter(p => schoolIds.has(p.schoolId));
+            const projsInKec = scopedList(state.projects).filter(p => schoolIds.has(p.schoolId));
+            const regInfo = state.regions.find(r => String(r.kecamatan || '').toLowerCase() === kecLow);
+
+            const counts = {
+                ALL: allBlds.length,
+                'Rusak Berat': allBlds.filter(b => b.condition === 'Rusak Berat').length,
+                'Rusak Sedang': allBlds.filter(b => b.condition === 'Rusak Sedang').length,
+                'Rusak Ringan': allBlds.filter(b => b.condition === 'Rusak Ringan').length,
+                'Baik': allBlds.filter(b => b.condition === 'Baik').length
+            };
+            const filteredBlds = (activeKecCond === 'ALL' ? allBlds : allBlds.filter(b => b.condition === activeKecCond))
+                .sort((a, b) => (Number(b.damagePct) || 0) - (Number(a.damagePct) || 0));
+
+            const totalKibVal = assetsInKec.reduce((s, a) => s + (Number(a.value) || 0), 0);
+            const totalStudents = schoolsInKec.reduce((s, x) => s + (Number(x.students) || 0), 0);
+            const totalRkbGap = schoolsInKec.reduce((s, x) => s + calcSchoolGap(x).rkbGap, 0);
+
+            const pills = [
+                { key: 'ALL', label: `Semua (${counts.ALL})`, cls: 'bg-[#154284] text-white' },
+                { key: 'Rusak Berat', label: `Rusak Berat (${counts['Rusak Berat']})`, cls: 'bg-rose-600 text-white' },
+                { key: 'Rusak Sedang', label: `Rusak Sedang (${counts['Rusak Sedang']})`, cls: 'bg-orange-500 text-white' },
+                { key: 'Rusak Ringan', label: `Rusak Ringan (${counts['Rusak Ringan']})`, cls: 'bg-amber-500 text-white' },
+                { key: 'Baik', label: `Baik (${counts['Baik']})`, cls: 'bg-emerald-600 text-white' }
+            ];
+
+            panel.innerHTML = `
+                <div class="rounded-2xl bg-slate-50/90 border border-slate-200 p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-[#154284] text-white text-[10px] font-bold uppercase">Rincian Kecamatan</span>
+                                <h4 class="font-extrabold text-sm sm:text-base text-slate-900">Kecamatan ${esc(kecName)}</h4>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5">${regInfo ? `${esc(regInfo.koordinator)} · ${regInfo.desaCount || 0} Desa/Kel` : 'Kabupaten Sampang'} · ${schoolsInKec.length} Sekolah · ${totalStudents.toLocaleString('id-ID')} Siswa</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${!isOp() ? `<button type="button" data-action="goto-kec-peta" data-kec="${esc(kecName)}" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#eaf1fb] text-[#154284] border border-slate-200 text-[11px] font-bold inline-flex items-center gap-1"><i data-lucide="compass" class="w-3.5 h-3.5"></i>Peta Kec.</button>` : ''}
+                            ${!isOp() ? `<button type="button" data-action="goto-kec-ikhtisar" data-kec="${esc(kecName)}" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#eaf1fb] text-[#154284] border border-slate-200 text-[11px] font-bold inline-flex items-center gap-1"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>Ikhtisar</button>` : ''}
+                            <button type="button" data-action="close-kec-detail" title="Tutup Detail" class="p-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-white border border-slate-200/80"><div class="text-[10px] text-slate-500">Rusak Sedang / Berat</div><div class="font-extrabold text-base text-rose-600">${counts['Rusak Berat'] + counts['Rusak Sedang']} Gedung</div></div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200/80"><div class="text-[10px] text-slate-500">Total Nilai KIB</div><div class="font-extrabold text-sm text-emerald-700">${rpCompact(totalKibVal)}</div></div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200/80"><div class="text-[10px] text-slate-500">Kebutuhan RKB</div><div class="font-extrabold text-base ${totalRkbGap > 0 ? 'text-amber-700' : 'text-emerald-700'}">${totalRkbGap > 0 ? `${totalRkbGap} Ruang` : 'Terpenuhi'}</div></div>
+                        <div class="p-3 rounded-xl bg-white border border-slate-200/80"><div class="text-[10px] text-slate-500">Usulan Rehab / Proyek</div><div class="font-extrabold text-base text-[#154284]">${propsInKec.length} Usulan · ${projsInKec.length} Proyek</div></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        ${pills.map(p => `<button type="button" data-action="kec-detail-filter" data-kec="${esc(kecName)}" data-cond="${esc(p.key)}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all ${activeKecCond === p.key ? p.cls : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">${p.label}</button>`).join('')}
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-slate-200/80 overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead><tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold text-slate-500 uppercase">
+                                <th class="p-3">Nama Bangunan / Gedung</th>
+                                <th class="p-3">Satuan Pendidikan (NPSN)</th>
+                                <th class="p-3">Luas / Th</th>
+                                <th class="p-3 text-center">Kerusakan</th>
+                                <th class="p-3">Kondisi</th>
+                                <th class="p-3 text-center">Tindak Lanjut</th>
+                            </tr></thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${filteredBlds.map(b => {
+                                    const s = getSchool(b.schoolId);
+                                    const pct = Number(b.damagePct) || 0;
+                                    return `<tr class="hover:bg-slate-50/80">
+                                        <td class="p-3 font-bold text-slate-900">${esc(b.name)}</td>
+                                        <td class="p-3"><div class="font-semibold text-slate-800">${s ? esc(s.name) : '-'}</div><div class="text-[10px] font-mono text-slate-400">${s ? `NPSN ${esc(s.npsn)}` : ''}</div></td>
+                                        <td class="p-3 whitespace-nowrap text-slate-600">${b.area || 0} m² · ${b.year || '-'}</td>
+                                        <td class="p-3 text-center font-extrabold ${pct >= 45 ? 'text-rose-600' : pct >= 30 ? 'text-orange-600' : pct > 0 ? 'text-amber-600' : 'text-emerald-600'}">${pct}%</td>
+                                        <td class="p-3 whitespace-nowrap">${condBadge(b.condition)}</td>
+                                        <td class="p-3 text-center whitespace-nowrap">
+                                            <button type="button" data-action="goto-school-kib" data-id="${b.schoolId}" class="px-2.5 py-1 rounded-lg bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white text-[10px] font-bold transition-colors">Lihat KIB →</button>
+                                        </td>
+                                    </tr>`;
+                                }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Tidak ada bangunan dengan kategori "${esc(activeKecCond === 'ALL' ? 'Semua' : activeKecCond)}" di Kecamatan ${esc(kecName)}.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    ${(propsInKec.length || projsInKec.length) ? `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            ${propsInKec.length ? `<div class="p-3.5 rounded-xl bg-white border border-slate-200/80 space-y-2">
+                                <div class="font-bold text-slate-800 text-[11px] uppercase tracking-wider">Usulan Rehab di Kec. ${esc(kecName)} (${propsInKec.length})</div>
+                                <div class="divide-y divide-slate-100">
+                                    ${propsInKec.slice(0, 4).map(p => `<div class="py-1.5 flex items-center justify-between gap-2">
+                                        <div class="min-w-0"><div class="font-bold text-slate-900 truncate">${esc(p.title)}</div><div class="text-[10px] text-slate-500">${esc(getSchool(p.schoolId)?.name || '-')} · ${rpCompact(p.budget)}</div></div>
+                                        <div class="shrink-0">${statusBadge(p.status)}</div>
+                                    </div>`).join('')}
+                                </div>
+                            </div>` : ''}
+                            ${projsInKec.length ? `<div class="p-3.5 rounded-xl bg-white border border-slate-200/80 space-y-2">
+                                <div class="font-bold text-slate-800 text-[11px] uppercase tracking-wider">Proyek DAK/APBD di Kec. ${esc(kecName)} (${projsInKec.length})</div>
+                                <div class="divide-y divide-slate-100">
+                                    ${projsInKec.slice(0, 4).map(p => `<div class="py-1.5 flex items-center justify-between gap-2">
+                                        <div class="min-w-0"><div class="font-bold text-slate-900 truncate">${esc(p.title)}</div><div class="text-[10px] text-slate-500">${esc(getSchool(p.schoolId)?.name || '-')} · ${esc(p.source)}</div></div>
+                                        <span class="shrink-0 px-2 py-0.5 rounded-full bg-blue-50 text-[#154284] font-extrabold text-[10px]">${p.progress}%</span>
+                                    </div>`).join('')}
+                                </div>
+                            </div>` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            panel.classList.remove('hidden');
+            refreshIcons();
+            if (shouldScroll) {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
         function initLeafletMap() {
             const container = document.getElementById('gisMapContainer');
             if (!container || !window.L) return;
@@ -4862,6 +5030,18 @@ service cloud.firestore {
             } else if (act === 'goto-school-kib') {
                 state.filters.kibSchool = actBtn.dataset.id;
                 switchMenu('kib');
+            } else if (act === 'kec-detail-filter') {
+                renderKecDetailPanel(actBtn.dataset.kec, actBtn.dataset.cond, false);
+            } else if (act === 'close-kec-detail') {
+                activeKecDetail = null;
+                activeKecCond = 'ALL';
+                document.getElementById('chartKecDetailPanel')?.classList.add('hidden');
+            } else if (act === 'goto-kec-peta') {
+                state.filters.gisKec = actBtn.dataset.kec || '';
+                switchMenu('peta');
+            } else if (act === 'goto-kec-ikhtisar') {
+                state.filters.ikhtisarKec = actBtn.dataset.kec || '';
+                switchMenu('ikhtisar');
             } else if (act === 'kib-cat') {
                 state.filters.kibCat = actBtn.dataset.cat;
                 renderActiveView();
