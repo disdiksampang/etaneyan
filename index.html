@@ -2086,28 +2086,36 @@
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                             <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft flex flex-col">
                                 <div class="mb-4">
-                                    <h3 class="font-bold text-slate-900 text-sm">Distribusi Kondisi Sarpras</h3>
-                                    <p class="text-xs text-slate-500">Sebaran kondisi fisik bangunan sekolah</p>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <h3 class="font-bold text-slate-900 text-sm">Distribusi Kondisi Sarpras</h3>
+                                        <span class="px-2 py-0.5 rounded-full bg-[#eaf1fb] text-[#154284] text-[10px] font-bold">Klik Irisan / Kotak</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Sebaran kondisi fisik bangunan sekolah</p>
                                 </div>
                                 <div class="relative flex-1 min-h-[210px]"><canvas id="chartCondCanvas"></canvas></div>
                                 <div class="grid grid-cols-4 gap-2 mt-4 pt-4 border-t border-slate-100 text-center">
-                                    <div class="p-2 rounded-xl bg-emerald-50"><div class="font-extrabold text-emerald-700">${cond['Baik']}</div><div class="text-[10px] text-emerald-800">Baik</div></div>
-                                    <div class="p-2 rounded-xl bg-amber-50"><div class="font-extrabold text-amber-700">${cond['Rusak Ringan']}</div><div class="text-[10px] text-amber-800">Ringan</div></div>
-                                    <div class="p-2 rounded-xl bg-orange-50"><div class="font-extrabold text-orange-700">${cond['Rusak Sedang']}</div><div class="text-[10px] text-orange-800">Sedang</div></div>
-                                    <div class="p-2 rounded-xl bg-rose-50"><div class="font-extrabold text-rose-700">${cond['Rusak Berat']}</div><div class="text-[10px] text-rose-800">Berat</div></div>
+                                    <button type="button" data-action="cond-detail-open" data-cond="Baik" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-transparent hover:border-emerald-300 transition-colors cursor-pointer"><div class="font-extrabold text-emerald-700">${cond['Baik']}</div><div class="text-[10px] text-emerald-800">Baik</div></button>
+                                    <button type="button" data-action="cond-detail-open" data-cond="Rusak Ringan" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-transparent hover:border-amber-300 transition-colors cursor-pointer"><div class="font-extrabold text-amber-700">${cond['Rusak Ringan']}</div><div class="text-[10px] text-amber-800">Ringan</div></button>
+                                    <button type="button" data-action="cond-detail-open" data-cond="Rusak Sedang" class="p-2 rounded-xl bg-orange-50 hover:bg-orange-100 border border-transparent hover:border-orange-300 transition-colors cursor-pointer"><div class="font-extrabold text-orange-700">${cond['Rusak Sedang']}</div><div class="text-[10px] text-orange-800">Sedang</div></button>
+                                    <button type="button" data-action="cond-detail-open" data-cond="Rusak Berat" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-transparent hover:border-rose-300 transition-colors cursor-pointer"><div class="font-extrabold text-rose-700">${cond['Rusak Berat']}</div><div class="text-[10px] text-rose-800">Berat</div></button>
                                 </div>
                             </div>
                             <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft flex flex-col">
                                 <div class="flex items-center justify-between mb-4">
                                     <div>
-                                        <h3 class="font-bold text-slate-900 text-sm">Nilai Aset KIB A–F (Juta Rupiah)</h3>
-                                        <p class="text-xs text-slate-500">Akumulasi nilai perolehan berdasarkan kategori KIB</p>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <h3 class="font-bold text-slate-900 text-sm">Nilai Aset KIB A–F (Juta Rupiah)</h3>
+                                            <span class="px-2 py-0.5 rounded-full bg-[#eaf1fb] text-[#154284] text-[10px] font-bold">Klik Batang KIB</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-0.5">Akumulasi nilai perolehan &amp; nilai buku per kategori KIB</p>
                                     </div>
                                     <button type="button" data-menu="kib" class="text-xs font-bold text-[#154284] hover:underline">Buka KIB →</button>
                                 </div>
                                 <div class="relative flex-1 min-h-[250px]"><canvas id="chartKibCanvas"></canvas></div>
                             </div>
                         </div>
+
+                        <div id="chartCondKibDetailPanel" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft animate-view"></div>
 
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2190,12 +2198,16 @@
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
-                                    <h3 class="font-bold text-slate-900 text-sm">Tren Kondisi Bangunan Multi-Tahun (Year-End Snapshot)</h3>
-                                    <p class="text-xs text-slate-500">Perbandingan historis gedung kondisi Baik vs Rusak Berat lintas tahun anggaran</p>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="font-bold text-slate-900 text-sm">Tren Kondisi Bangunan Multi-Tahun (Year-End Snapshot)</h3>
+                                        <span class="px-2 py-0.5 rounded-full bg-[#eaf1fb] text-[#154284] text-[10px] font-bold">Klik Titik Tahun</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Perbandingan historis gedung kondisi Baik vs Rusak Berat lintas tahun anggaran</p>
                                 </div>
                                 ${isAdmin() ? `<button type="button" data-menu="konfigurasi" class="text-xs font-bold text-[#154284] hover:underline">Tutup Buku Tahunan →</button>` : ''}
                             </div>
                             <div class="relative h-[230px]"><canvas id="chartTrendCanvas"></canvas></div>
+                            <div id="chartTrendDetailPanel" class="hidden pt-4 border-t border-slate-200/80 animate-view"></div>
                         </div>
                     </div>
                 `;
@@ -2203,29 +2215,100 @@
                 // Safe Chart.js rendering with .destroy()
                 if (chartCond) { chartCond.destroy(); chartCond = null; }
                 const c1 = document.getElementById('chartCondCanvas');
+                const condLabels = ['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'];
+                const totalBldAll = buildings.length || 1;
                 if (c1 && window.Chart) {
                     chartCond = new Chart(c1.getContext('2d'), {
                         type: 'doughnut',
                         data: {
-                            labels: ['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'],
-                            datasets: [{ data: [cond['Baik'], cond['Rusak Ringan'], cond['Rusak Sedang'], cond['Rusak Berat']], backgroundColor: ['#10b981', '#f59e0b', '#f97316', '#e11d48'], borderWidth: 3, borderColor: '#ffffff' }]
+                            labels: condLabels,
+                            datasets: [{ data: condLabels.map(l => cond[l]), backgroundColor: ['#10b981', '#f59e0b', '#f97316', '#e11d48'], borderWidth: 3, borderColor: '#ffffff', hoverOffset: 8 }]
                         },
-                        options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { display: false } } }
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '66%',
+                            onHover: (event, elements) => {
+                                if (event?.native?.target) event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                            },
+                            onClick: (event, elements) => {
+                                if (!elements.length) return;
+                                const pickedCond = condLabels[elements[0].index];
+                                if (pickedCond) renderCondDetailPanel(pickedCond, true);
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: (ctx) => {
+                                            const cnt = Number(ctx.parsed) || 0;
+                                            const pct = Math.round((cnt / totalBldAll) * 100);
+                                            return ` ${ctx.label}: ${cnt} Gedung (${pct}%)`;
+                                        },
+                                        afterLabel: (ctx) => {
+                                            const lbl = ctx.label;
+                                            const listB = buildings.filter(b => b.condition === lbl).sort((a, b) => (Number(b.damagePct) || 0) - (Number(a.damagePct) || 0)).slice(0, 3);
+                                            if (!listB.length) return [];
+                                            return listB.map(b => `  • ${b.name} (${getSchool(b.schoolId)?.name || '-'})`);
+                                        },
+                                        footer: () => 'Klik irisan untuk melihat daftar gedung lengkap'
+                                    }
+                                }
+                            }
+                        }
                     });
                 }
 
                 if (chartKib) { chartKib.destroy(); chartKib = null; }
                 const c2 = document.getElementById('chartKibCanvas');
                 const cats = ['KIB A', 'KIB B', 'KIB C', 'KIB D', 'KIB E', 'KIB F'];
-                const vals = cats.map(c => Number((assets.filter(a => a.category === c).reduce((s, a) => s + (Number(a.value) || 0), 0) / 1e6).toFixed(1)));
+                const kibMeta = cats.map(c => {
+                    const items = assets.filter(a => a.category === c).sort((a, b) => (Number(b.value) || 0) - (Number(a.value) || 0));
+                    const valSum = items.reduce((s, a) => s + (Number(a.value) || 0), 0);
+                    const bookSum = items.reduce((s, a) => s + calcAssetBookValue(a).bookValue, 0);
+                    return { cat: c, items, valSum, bookSum, valJt: Number((valSum / 1e6).toFixed(1)) };
+                });
                 if (c2 && window.Chart) {
                     chartKib = new Chart(c2.getContext('2d'), {
                         type: 'bar',
                         data: {
-                            labels: ['KIB A', 'KIB B', 'KIB C', 'KIB D', 'KIB E', 'KIB F'],
-                            datasets: [{ label: 'Nilai (Juta Rp)', data: vals, backgroundColor: '#154284', borderRadius: 8, maxBarThickness: 42 }]
+                            labels: cats,
+                            datasets: [{ label: 'Nilai (Juta Rp)', data: kibMeta.map(m => m.valJt), backgroundColor: '#154284', hoverBackgroundColor: '#1d56a8', borderRadius: 8, maxBarThickness: 42 }]
                         },
-                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } }
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            onHover: (event, elements) => {
+                                if (event?.native?.target) event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                            },
+                            onClick: (event, elements) => {
+                                if (!elements.length) return;
+                                const m = kibMeta[elements[0].index];
+                                if (m) renderKibDetailPanel(m.cat, true);
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: (ctx) => {
+                                            const m = kibMeta[ctx.dataIndex];
+                                            return ` Perolehan: ${rpCompact(m.valSum)} (${m.items.length} item)`;
+                                        },
+                                        afterLabel: (ctx) => {
+                                            const m = kibMeta[ctx.dataIndex];
+                                            const lines = [` Nilai Buku: ${rpCompact(m.bookSum)}`];
+                                            if (m.items.length) {
+                                                lines.push('', 'Aset Bernilai Terbesar:');
+                                                m.items.slice(0, 3).forEach(a => lines.push(`• ${a.name} — ${rpCompact(a.value)}`));
+                                            }
+                                            return lines;
+                                        },
+                                        footer: () => 'Klik batang KIB untuk melihat rincian aset'
+                                    }
+                                }
+                            },
+                            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                        }
                     });
                 }
 
@@ -2326,17 +2409,53 @@
                 if (c3 && window.Chart) {
                     const curYr = String(state.settings.tahunAnggaran || new Date().getFullYear());
                     const snaps = [...(state.yearSnapshots || [])].filter(x => String(x.year) !== curYr).sort((a, b) => String(a.year).localeCompare(String(b.year)));
-                    snaps.push({ year: `${curYr} (Aktif)`, baik: cond['Baik'], berat: cond['Rusak Berat'], sedang: cond['Rusak Sedang'] });
+                    snaps.push({
+                        year: `${curYr} (Aktif)`,
+                        schools: schools.length,
+                        buildings: buildings.length,
+                        baik: cond['Baik'],
+                        ringan: cond['Rusak Ringan'],
+                        sedang: cond['Rusak Sedang'],
+                        berat: cond['Rusak Berat'],
+                        totalKibVal: totalVal,
+                        closedAt: new Date().toISOString(),
+                        isActive: true
+                    });
                     chartTrend = new Chart(c3.getContext('2d'), {
                         type: 'line',
                         data: {
                             labels: snaps.map(x => x.year),
                             datasets: [
-                                { label: 'Kondisi Baik', data: snaps.map(x => x.baik), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', tension: 0.35, fill: true, borderWidth: 2.5 },
-                                { label: 'Rusak Berat', data: snaps.map(x => x.berat), borderColor: '#e11d48', backgroundColor: 'rgba(225,29,72,0.10)', tension: 0.35, fill: true, borderWidth: 2.5 }
+                                { label: 'Kondisi Baik', data: snaps.map(x => x.baik), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', tension: 0.35, fill: true, borderWidth: 2.5, pointRadius: 5, pointHoverRadius: 7 },
+                                { label: 'Rusak Berat', data: snaps.map(x => x.berat), borderColor: '#e11d48', backgroundColor: 'rgba(225,29,72,0.10)', tension: 0.35, fill: true, borderWidth: 2.5, pointRadius: 5, pointHoverRadius: 7 }
                             ]
                         },
-                        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } }
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: { mode: 'index', intersect: false },
+                            onHover: (event, elements) => {
+                                if (event?.native?.target) event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                            },
+                            onClick: (event, elements) => {
+                                if (!elements.length) return;
+                                const snap = snaps[elements[0].index];
+                                if (snap) renderTrendDetailPanel(snap, true);
+                            },
+                            plugins: {
+                                legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                                tooltip: {
+                                    callbacks: {
+                                        footer: (items) => {
+                                            if (!items.length) return '';
+                                            const s = snaps[items[0].dataIndex];
+                                            return `Nilai KIB: ${rpCompact(s?.totalKibVal || 0)}  ·  Klik titik untuk rincian tahun`;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                        }
                     });
                 }
             },
@@ -3374,6 +3493,132 @@ service cloud.firestore {
         // =========================================================================
         // 8. LEAFLET GIS SAFE INITIALIZATION & KIB HELPERS
         // =========================================================================
+        function renderCondDetailPanel(condName, shouldScroll = false) {
+            const panel = document.getElementById('chartCondKibDetailPanel');
+            if (!panel || !condName) return;
+            const list = scopedList(state.buildings)
+                .filter(b => b.condition === condName)
+                .sort((a, b) => (Number(b.damagePct) || 0) - (Number(a.damagePct) || 0));
+
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${condBadge(condName)}
+                            <h4 class="font-extrabold text-sm text-slate-900">Daftar Gedung Kondisi ${esc(condName)} (${list.length} Gedung)</h4>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-menu="asesmen" class="px-2.5 py-1.5 rounded-xl bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white text-[11px] font-bold transition-colors">Buka Asesmen →</button>
+                            <button type="button" data-action="close-cond-kib-detail" title="Tutup" class="p-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200/80">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead><tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold text-slate-500 uppercase">
+                                <th class="p-3">Nama Gedung</th><th class="p-3">Sekolah (NPSN)</th><th class="p-3">Kecamatan</th><th class="p-3">Luas / Th</th><th class="p-3 text-center">Kerusakan</th><th class="p-3 text-center">Aksi</th>
+                            </tr></thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${list.map(b => {
+                                    const s = getSchool(b.schoolId);
+                                    const pct = Number(b.damagePct) || 0;
+                                    return `<tr class="hover:bg-slate-50/80">
+                                        <td class="p-3 font-bold text-slate-900">${esc(b.name)}</td>
+                                        <td class="p-3"><div class="font-semibold text-slate-800">${s ? esc(s.name) : '-'}</div><div class="text-[10px] font-mono text-slate-400">${s ? `NPSN ${esc(s.npsn)}` : ''}</div></td>
+                                        <td class="p-3">${s ? `Kec. ${esc(s.kecamatan)}` : '-'}</td>
+                                        <td class="p-3 whitespace-nowrap">${b.area || 0} m² · ${b.year || '-'}</td>
+                                        <td class="p-3 text-center font-extrabold ${pct >= 45 ? 'text-rose-600' : pct >= 30 ? 'text-orange-600' : pct > 0 ? 'text-amber-600' : 'text-emerald-600'}">${pct}%</td>
+                                        <td class="p-3 text-center whitespace-nowrap"><button type="button" data-action="goto-school-kib" data-id="${b.schoolId}" class="px-2.5 py-1 rounded-lg bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white text-[10px] font-bold transition-colors">Lihat KIB →</button></td>
+                                    </tr>`;
+                                }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Tidak ada gedung dengan kondisi ${esc(condName)}.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            panel.classList.remove('hidden');
+            refreshIcons();
+            if (shouldScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function renderKibDetailPanel(kibCat, shouldScroll = false) {
+            const panel = document.getElementById('chartCondKibDetailPanel');
+            if (!panel || !kibCat) return;
+            const list = scopedList(state.kibAssets)
+                .filter(a => a.category === kibCat)
+                .sort((a, b) => (Number(b.value) || 0) - (Number(a.value) || 0));
+            const totalVal = list.reduce((s, a) => s + (Number(a.value) || 0), 0);
+            const totalBook = list.reduce((s, a) => s + calcAssetBookValue(a).bookValue, 0);
+
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-[#154284] text-white text-xs font-extrabold">${esc(kibCat)}</span>
+                            <h4 class="font-extrabold text-sm text-slate-900">Rincian Aset ${esc(kibCat)} (${list.length} Item)</h4>
+                            <span class="text-xs text-slate-500">· Perolehan: <strong class="text-slate-900">${rpCompact(totalVal)}</strong> · Nilai Buku: <strong class="text-emerald-700">${rpCompact(totalBook)}</strong></span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-action="goto-kib-cat" data-cat="${esc(kibCat)}" class="px-3 py-1.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-[11px] font-bold transition-colors">Buka di Buku Induk KIB →</button>
+                            <button type="button" data-action="close-cond-kib-detail" title="Tutup" class="p-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200/80">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead><tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold text-slate-500 uppercase">
+                                <th class="p-3">Kode &amp; Nama Aset</th><th class="p-3">Sekolah</th><th class="p-3">Th / Vol</th><th class="p-3 text-right">Nilai Perolehan</th><th class="p-3 text-right">Nilai Buku</th><th class="p-3">Kondisi</th><th class="p-3">Verifikasi</th>
+                            </tr></thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${list.slice(0, 15).map(a => {
+                                    const s = getSchool(a.schoolId);
+                                    const bv = calcAssetBookValue(a);
+                                    return `<tr class="hover:bg-slate-50/80">
+                                        <td class="p-3"><div class="font-mono text-[10px] text-[#154284]">${esc(a.code)}</div><div class="font-bold text-slate-900">${esc(a.name)}</div></td>
+                                        <td class="p-3">${s ? esc(s.name) : '-'}</td>
+                                        <td class="p-3 whitespace-nowrap">${a.year} · ${esc(a.quantity)}</td>
+                                        <td class="p-3 text-right font-bold text-slate-900 whitespace-nowrap">${rp(a.value)}</td>
+                                        <td class="p-3 text-right font-semibold text-emerald-700 whitespace-nowrap">${rp(bv.bookValue)}</td>
+                                        <td class="p-3 whitespace-nowrap">${condBadge(a.condition)}</td>
+                                        <td class="p-3 whitespace-nowrap">${statusBadge(a.verificationStatus)}</td>
+                                    </tr>`;
+                                }).join('') || `<tr><td colspan="7" class="p-6 text-center text-slate-400">Belum ada aset pada kategori ${esc(kibCat)}.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            panel.classList.remove('hidden');
+            refreshIcons();
+            if (shouldScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function renderTrendDetailPanel(snap, shouldScroll = false) {
+            const panel = document.getElementById('chartTrendDetailPanel');
+            if (!panel || !snap) return;
+            panel.innerHTML = `
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded-md bg-[#154284] text-white text-[10px] font-bold uppercase">Snapshot Tahunan</span>
+                            <span class="font-extrabold text-sm text-slate-900 ml-1.5">Tahun Anggaran ${esc(snap.year)}</span>
+                            <span class="text-[11px] text-slate-500 ml-2">${snap.isActive ? 'Data aktif saat ini' : `Tutup buku: ${fmtDate(snap.closedAt)}`}</span>
+                        </div>
+                        <button type="button" data-action="close-trend-detail" title="Tutup" class="p-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs text-center">
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Sekolah / Gdg</div><div class="font-extrabold text-slate-900">${snap.schools || 0} / ${snap.buildings || 0}</div></div>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200/70"><div class="text-[10px] text-emerald-700">Baik</div><div class="font-extrabold text-emerald-700">${snap.baik || 0}</div></div>
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200/70"><div class="text-[10px] text-amber-800">Ringan</div><div class="font-extrabold text-amber-700">${snap.ringan || 0}</div></div>
+                        <div class="p-2.5 rounded-xl bg-orange-50 border border-orange-200/70"><div class="text-[10px] text-orange-800">Sedang</div><div class="font-extrabold text-orange-700">${snap.sedang || 0}</div></div>
+                        <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200/70"><div class="text-[10px] text-rose-800">Berat</div><div class="font-extrabold text-rose-700">${snap.berat || 0}</div></div>
+                        <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200/70"><div class="text-[10px] text-[#154284]">Total KIB</div><div class="font-extrabold text-[#154284]">${rpCompact(snap.totalKibVal || 0)}</div></div>
+                    </div>
+                </div>
+            `;
+            panel.classList.remove('hidden');
+            refreshIcons();
+            if (shouldScroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
         function renderKecDetailPanel(kecName, condFilter = 'ALL', shouldScroll = false) {
             const panel = document.getElementById('chartKecDetailPanel');
             if (!panel || !kecName) return;
@@ -5042,6 +5287,15 @@ service cloud.firestore {
             } else if (act === 'goto-kec-ikhtisar') {
                 state.filters.ikhtisarKec = actBtn.dataset.kec || '';
                 switchMenu('ikhtisar');
+            } else if (act === 'cond-detail-open') {
+                renderCondDetailPanel(actBtn.dataset.cond, true);
+            } else if (act === 'close-cond-kib-detail') {
+                document.getElementById('chartCondKibDetailPanel')?.classList.add('hidden');
+            } else if (act === 'goto-kib-cat') {
+                state.filters.kibCat = actBtn.dataset.cat || 'ALL';
+                switchMenu('kib');
+            } else if (act === 'close-trend-detail') {
+                document.getElementById('chartTrendDetailPanel')?.classList.add('hidden');
             } else if (act === 'kib-cat') {
                 state.filters.kibCat = actBtn.dataset.cat;
                 renderActiveView();
