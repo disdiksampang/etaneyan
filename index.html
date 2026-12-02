@@ -109,7 +109,7 @@
         /* Print styles for Rekapitulasi Cetak, Label QR KIB & BAP TTD Digital */
         @media print {
             body { background: #ffffff !important; }
-            #loginScreen, #publicVerifyScreen, #sidebar, #sidebarOverlay, #topHeader, #rbacNoticeBar, .no-print, #toastContainer, #crudModal, #confirmModal, #lightboxModal, #globalSearchModal, #syncQueueModal, #notifModal, #qrScannerModal, #budgetSimModal, #devInfoModal { display: none !important; }
+            #loginScreen, #publicVerifyScreen, #sidebar, #sidebarOverlay, #topHeader, #rbacNoticeBar, .no-print, #toastContainer, #crudModal, #confirmModal, #lightboxModal, #globalSearchModal, #syncQueueModal, #notifModal, #qrScannerModal, #budgetSimModal, #devInfoModal, #buildingHistoryModal, #projectSCurveModal { display: none !important; }
             #appShell, #mainWrapper, #mainContent { padding: 0 !important; margin: 0 !important; max-width: 100% !important; display: block !important; }
             #printableReportArea { box-shadow: none !important; border: none !important; padding: 0 !important; }
 
@@ -592,6 +592,34 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL TIMELINE SIKLUS HIDUP GEDUNG ==================== -->
+    <div id="buildingHistoryModal" data-close-backdrop="buildingHistoryModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-elevated max-w-3xl w-full overflow-hidden border border-slate-200 my-auto animate-view">
+            <div class="px-6 py-4 bg-[#154284] text-white flex items-center justify-between gap-3">
+                <div>
+                    <h3 id="bldHistTitle" class="font-bold text-sm flex items-center gap-2"><i data-lucide="git-commit-horizontal" class="w-4 h-4 text-sky-300"></i>Timeline Siklus Hidup Gedung</h3>
+                    <p id="bldHistSub" class="text-[11px] text-blue-200 mt-0.5">Riwayat kronologis konstruksi, asesmen, pemeliharaan BOS, usulan rehab, dan proyek.</p>
+                </div>
+                <button type="button" data-close-modal="buildingHistoryModal" class="p-1.5 rounded-lg text-blue-200 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="buildingHistoryBody" class="p-6 max-h-[78vh] overflow-y-auto space-y-5 text-xs bg-slate-50/50"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KURVA-S PROYEK & DETEKSI DEVIASI SCM ==================== -->
+    <div id="projectSCurveModal" data-close-backdrop="projectSCurveModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-elevated max-w-3xl w-full overflow-hidden border border-slate-200 my-auto animate-view">
+            <div class="px-6 py-4 bg-[#154284] text-white flex items-center justify-between gap-3">
+                <div>
+                    <h3 id="scurveModalTitle" class="font-bold text-sm flex items-center gap-2"><i data-lucide="trending-up" class="w-4 h-4 text-sky-300"></i>Kurva-S Proyek (Rencana vs Realisasi)</h3>
+                    <p id="scurveModalSub" class="text-[11px] text-blue-200 mt-0.5">Pemantauan deviasi jadwal fisik &amp; peringatan dini Show Cause Meeting (SCM).</p>
+                </div>
+                <button type="button" data-close-modal="projectSCurveModal" class="p-1.5 rounded-lg text-blue-200 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="projectSCurveBody" class="p-6 max-h-[80vh] overflow-y-auto space-y-5 text-xs bg-slate-50/50"></div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL INFORMASI PENGEMBANG ==================== -->
     <div id="devInfoModal" data-close-backdrop="devInfoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl shadow-elevated max-w-md w-full overflow-hidden border border-slate-200 animate-view">
@@ -708,8 +736,8 @@
                 { id: 'rm-8', schoolId: 'sch-20528434', name: 'Toilet Siswa Putra/Putri', type: 'Toilet', capacity: 6, condition: 'Rusak Ringan' }
             ],
             assessments: [
-                { id: 'asm-1', schoolId: 'sch-20528347', buildingId: 'bld-1', buildingName: 'Gedung Kelas 1–3 (Sayap Utara)', totalPct: 54.5, category: 'Rusak Berat', assessor: 'Ir. H. Subairi, M.T.', date: '2026-11-18' },
-                { id: 'asm-2', schoolId: 'sch-20528650', buildingId: 'bld-4', buildingName: 'Gedung Laboratorium IPA & TIK', totalPct: 36.5, category: 'Rusak Sedang', assessor: 'Ir. H. Subairi, M.T.', date: '2026-11-12' }
+                { id: 'asm-1', schoolId: 'sch-20528347', buildingId: 'bld-1', buildingName: 'Gedung Kelas 1–3 (Sayap Utara)', area: 216, totalPct: 54.5, category: 'Rusak Berat', hsbgnPerM2: 4500000, estimatedRab: 529740000, components: { pondasi: 25, struktur: 50, atap: 80, dinding: 45, plafon: 85, lantai: 40, utilitas: 45 }, assessor: 'Ir. H. Subairi, M.T.', date: '2026-11-18' },
+                { id: 'asm-2', schoolId: 'sch-20528650', buildingId: 'bld-4', buildingName: 'Gedung Laboratorium IPA & TIK', area: 320, totalPct: 36.5, category: 'Rusak Sedang', hsbgnPerM2: 4500000, estimatedRab: 525600000, components: { pondasi: 10, struktur: 20, atap: 55, dinding: 30, plafon: 65, lantai: 35, utilitas: 50 }, assessor: 'Ir. H. Subairi, M.T.', date: '2026-11-12' }
             ],
             galleries: [
                 { id: 'gal-1', schoolId: 'sch-20528347', title: 'Kerusakan Plafon & Atap Kelas 1–3', category: 'Kerusakan Fisik', date: '2026-11-18', caption: 'Dokumentasi survei lapangan atap kayu lapuk di sayap utara SDN Margantoko 2.', imageUrl: 'https://placehold.co/800x500/9f1239/ffffff?text=Kerusakan+Atap+SDN+Margantoko+2' },
@@ -738,9 +766,33 @@
                 { id: 'prp-3', schoolId: 'sch-20528650', title: 'Rehabilitasi Sedang Atap & Kelistrikan Lab IPA/TIK', type: 'Rehabilitasi Sedang', damageLevel: 'Rusak Sedang', studentsImpacted: 310, budget: 245000000, priorityScore: 81, status: 'Disetujui', note: 'Disetujui masuk pagu APBD Perubahan.', date: '2026-11-08' }
             ],
             projects: [
-                { id: 'prj-1', schoolId: 'sch-20528650', title: 'Rehabilitasi Atap & Instalasi Lab IPA/TIK', source: 'APBD Kab. Sampang', budget: 245000000, contractor: 'CV. Trunojoyo Karya', progress: 65, status: 'Berjalan', targetDate: '2026-12-20' },
-                { id: 'prj-2', schoolId: 'sch-20528434', title: 'Pembangunan Jamban & Sarana Air Bersih', source: 'DAK Fisik 2026', budget: 165000000, contractor: 'CV. Pantura Mandiri', progress: 80, status: 'Berjalan', targetDate: '2026-12-15' },
-                { id: 'prj-3', schoolId: 'sch-20528752', title: 'Pemeliharaan Gedung Ruang Kelas Utama', source: 'APBD Kab. Sampang', budget: 118000000, contractor: 'CV. Sampang Jaya', progress: 100, status: 'Selesai', targetDate: '2026-10-30' }
+                {
+                    id: 'prj-1', schoolId: 'sch-20528650', title: 'Rehabilitasi Atap & Instalasi Lab IPA/TIK', source: 'APBD Kab. Sampang', budget: 245000000, contractor: 'CV. Trunojoyo Karya', progress: 65, status: 'Berjalan', startDate: '2026-09-15', targetDate: '2026-12-20',
+                    progressLogs: [
+                        { date: '2026-09-15', plan: 0, actual: 0, note: 'SPMK & Mobilisasi Material', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-10-10', plan: 22, actual: 20, note: 'Pembongkaran atap lama selesai', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-11-05', plan: 55, actual: 46, note: 'Pemasangan rangka baja ringan terkendala hujan', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-11-30', plan: 84, actual: 65, note: 'Instalasi listrik & plafon sedang berjalan (deviasi >10%)', actor: 'Ir. H. Subairi, M.T.' }
+                    ]
+                },
+                {
+                    id: 'prj-2', schoolId: 'sch-20528434', title: 'Pembangunan Jamban & Sarana Air Bersih', source: 'DAK Fisik 2026', budget: 165000000, contractor: 'CV. Pantura Mandiri', progress: 80, status: 'Berjalan', startDate: '2026-09-20', targetDate: '2026-12-15',
+                    progressLogs: [
+                        { date: '2026-09-20', plan: 0, actual: 0, note: 'SPMK & Pengukuran Lapangan', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-10-15', plan: 28, actual: 30, note: 'Pondasi & septic tank selesai', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-11-10', plan: 62, actual: 65, note: 'Pemasangan dinding keramik & sanitair', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-11-30', plan: 82, actual: 80, note: 'Finishing saluran air bersih & pengecatan', actor: 'Ir. H. Subairi, M.T.' }
+                    ]
+                },
+                {
+                    id: 'prj-3', schoolId: 'sch-20528752', title: 'Pemeliharaan Gedung Ruang Kelas Utama', source: 'APBD Kab. Sampang', budget: 118000000, contractor: 'CV. Sampang Jaya', progress: 100, status: 'Selesai', startDate: '2026-08-01', targetDate: '2026-10-30',
+                    progressLogs: [
+                        { date: '2026-08-01', plan: 0, actual: 0, note: 'SPMK & Persiapan', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-09-01', plan: 35, actual: 40, note: 'Perbaikan kusen & plafon', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-10-01', plan: 75, actual: 78, note: 'Pengecatan interior & eksterior', actor: 'Ir. H. Subairi, M.T.' },
+                        { date: '2026-10-28', plan: 100, actual: 100, note: 'Serah Terima Pertama (PHO) 100%', actor: 'Ir. H. Subairi, M.T.' }
+                    ]
+                }
             ],
             auditLogs: [
                 { id: 'log-0', timestamp: '2026-11-30T08:00:00.000Z', actor: 'Sistem e-TANEYAN', role: 'Sistem', action: 'INISIALISASI', module: 'Database', detail: 'Inisialisasi basis data Satu Data Sarpras Kabupaten Sampang.' }
@@ -828,10 +880,10 @@
             activeTab: 'beranda',
             openGroups: { g1: true, g2: true, g3: true, g4: true, g5: true, g6: true },
             filters: {
-                gisJenjang: '', gisKec: '',
+                gisJenjang: '', gisKec: '', gisLayer: 'kondisi', gisShowEmergency: true,
                 arsipSchool: '',
                 gedungSearch: '', gedungCond: '',
-                kibCat: 'ALL', kibCond: '', kibSchool: '', kibSearch: '',
+                kibCat: 'ALL', kibCond: '', kibSchool: '', kibSearch: '', kibOpname: '',
                 auditSearch: '',
                 schSearch: '', schKec: '', schJenjang: '',
                 ikhtisarSearch: '', ikhtisarKec: '',
@@ -869,11 +921,12 @@
                 kontak: 'Telepon (0323) 321048 · Laman: disdik.sampangkab.go.id',
                 kepalaDinas: 'Dr. H. Mohammad Fadeli, M.Pd.',
                 nipKepala: '19700412 199512 1 002',
-                tahunAnggaran: '2026'
+                tahunAnggaran: '2026',
+                hsbgnPerM2: 4500000
             }
         };
 
-        let chartCond = null, chartKib = null, chartKec = null, chartTrend = null, leafletMap = null, leafletLayer = null;
+        let chartCond = null, chartKib = null, chartKec = null, chartTrend = null, chartSCurve = null, leafletMap = null, leafletLayer = null;
         let activeKecDetail = null, activeKecCond = 'ALL';
         let activeCrudHandler = null;
         let activeConfirmHandler = null;
@@ -1834,6 +1887,31 @@
             return { bookValue, depPct: Math.round(depRatio * 100), life };
         }
 
+        // --- Kalkulator Kurva-S (Rencana vs Realisasi) & Deteksi Deviasi SCM ---
+        function calcProjectSCurveMetrics(p) {
+            const actual = Math.max(0, Math.min(100, Number(p?.progress) || 0));
+            const targetDt = p?.targetDate ? new Date(p.targetDate) : new Date(Date.now() + 30 * 86400000);
+            const startDt = p?.startDate ? new Date(p.startDate) : new Date(targetDt.getTime() - 90 * 86400000);
+            const now = new Date();
+            const totalMs = Math.max(86400000, targetDt - startDt);
+            const elapsedRatio = Math.max(0, Math.min(1, (now - startDt) / totalMs));
+            // Kurva-S halus (smoothstep 3t^2 - 2t^3) untuk target rencana kumulatif
+            const sCurvePlanned = p?.status === 'Selesai'
+                ? 100
+                : Math.round((3 * elapsedRatio * elapsedRatio - 2 * elapsedRatio * elapsedRatio * elapsedRatio) * 100);
+            const deviation = Number((actual - sCurvePlanned).toFixed(1));
+            const isScm = p?.status !== 'Selesai' && deviation < -10;
+            const isWarn = p?.status !== 'Selesai' && deviation < -5 && deviation >= -10;
+            const badgeHtml = p?.status === 'Selesai'
+                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Selesai (PHO)</span>`
+                : isScm
+                    ? `<span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold animate-pulse">SCM! Deviasi ${deviation}%</span>`
+                    : isWarn
+                        ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold">Waspada ${deviation}%</span>`
+                        : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">On-Track (${deviation >= 0 ? '+' : ''}${deviation}%)</span>`;
+            return { startDt, targetDt, plannedPct: sCurvePlanned, actual, deviation, isScm, isWarn, badgeHtml };
+        }
+
         // --- Notifikasi & Peringatan Dini (Early Warning) ---
         function getSystemAlerts() {
             const alerts = [];
@@ -1871,13 +1949,14 @@
 
             scopedList(state.projects).forEach(p => {
                 if (p.status !== 'Selesai' && p.targetDate) {
+                    const m = calcProjectSCurveMetrics(p);
                     const diffDays = Math.ceil((new Date(p.targetDate) - now) / (1000 * 60 * 60 * 24));
-                    if (diffDays <= 30 && (Number(p.progress) || 0) < 50) {
+                    if (m.isScm || (diffDays <= 30 && (Number(p.progress) || 0) < 50)) {
                         const s = getSchool(p.schoolId);
                         alerts.push({
                             type: 'rose', menu: 'anggaran',
-                            title: `Peringatan Proyek: ${p.title}`,
-                            desc: `${s ? s.name : '-'} · Progres ${p.progress}% (${diffDays < 0 ? `Terlambat ${Math.abs(diffDays)} hari` : `Sisa ${diffDays} hari`})`
+                            title: m.isScm ? `Peringatan SCM (${m.deviation}%): ${p.title}` : `Peringatan Proyek: ${p.title}`,
+                            desc: `${s ? s.name : '-'} · Realisasi ${p.progress}% vs Rencana ${m.plannedPct}% (${diffDays < 0 ? `Terlambat ${Math.abs(diffDays)} hari` : `Sisa ${diffDays} hari`})`
                         });
                     }
                 }
@@ -1921,6 +2000,43 @@
             const sScore = Math.min(30, Math.round((Number(studentsImpacted) || 0) / 5));
             const bScore = (Number(budget) || 0) >= 400000000 ? 20 : (Number(budget) || 0) >= 200000000 ? 15 : 10;
             return Math.min(100, dScore + sScore + bScore);
+        }
+
+        function getHsbgnRate() {
+            return Number(state.settings?.hsbgnPerM2) || 4500000;
+        }
+
+        function calcRehabRab(areaM2, damagePct, hsbgnOverride = null) {
+            const area = Math.max(0, Number(areaM2) || 0);
+            const pct = Math.max(0, Math.min(100, Number(damagePct) || 0));
+            const rate = Number(hsbgnOverride) || getHsbgnRate();
+            return Math.round(area * (pct / 100) * rate);
+        }
+
+        function updateAsesmenCalculatorPreview() {
+            let total = 0;
+            DAMAGE_PARTS.forEach(p => {
+                const v = Number(document.getElementById(`calcRng-${p.id}`)?.value || 0);
+                const lbl = document.getElementById(`calcVal-${p.id}`);
+                if (lbl) lbl.textContent = v + '%';
+                total += v * p.weight;
+            });
+            total = Number(total.toFixed(1));
+            const cat = total < 1 ? 'Baik' : total <= 30 ? 'Rusak Ringan' : total <= 45 ? 'Rusak Sedang' : 'Rusak Berat';
+            const bId = document.getElementById('asesmenBuildingSelect')?.value;
+            const b = state.buildings.find(x => x.id === bId);
+            const area = Number(b?.area) || 0;
+            const hsbgn = getHsbgnRate();
+            const estRab = calcRehabRab(area, total, hsbgn);
+
+            const pctEl = document.getElementById('calcTotalPct');
+            const bdgEl = document.getElementById('calcTotalBadge');
+            const rabEl = document.getElementById('calcEstRab');
+            const formulaEl = document.getElementById('calcRabFormula');
+            if (pctEl) pctEl.textContent = total.toFixed(1) + '%';
+            if (bdgEl) bdgEl.innerHTML = condBadge(cat);
+            if (rabEl) rabEl.textContent = rp(estRab);
+            if (formulaEl) formulaEl.textContent = `Luas ${area} m² × ${total.toFixed(1)}% × HSBGN ${rp(hsbgn)}/m²`;
         }
 
         function refreshIcons() {
@@ -2780,29 +2896,54 @@
                 }
             },
 
-            // 2. PETA SEBARAN GIS (LEAFLET)
+            // 2. PETA SEBARAN GIS (MULTI-LAYER: KONDISI, DEFISIT RKB, OVERLAY DARURAT & NAVIGASI GMAPS)
             peta() {
                 const kecs = [...new Set(state.schools.map(s => s.kecamatan).filter(Boolean))].sort();
+                const layer = state.filters.gisLayer || 'kondisi';
+                const showEmg = state.filters.gisShowEmergency !== false;
+                const openEmgCount = scopedList(state.emergencies || []).filter(e => e.status !== 'Tertangani').length;
+                const legendHtml = layer === 'rkb'
+                    ? `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>RKB Terpenuhi</span>
+                       <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Kurang 1–2 RKB</span>
+                       <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Kurang ≥3 RKB</span>`
+                    : `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Baik</span>
+                       <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Ringan</span>
+                       <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Sedang</span>
+                       <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Berat</span>`;
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-2">
-                                ${!isOp() ? `
-                                    <select data-filter="gisJenjang" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                                        <option value="">Semua Jenjang</option>
-                                        ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.gisJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
-                                    </select>
-                                    ${!isVerifKec() ? `<select data-filter="gisKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                                        <option value="">Semua Kecamatan</option>
-                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.gisKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
-                                    </select>` : `<span class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold">Wilayah: Kec. ${esc(state.sessionUser.kecamatan || '-')}</span>`}
-                                ` : '<span class="text-xs font-semibold text-amber-800">Menampilkan lokasi titik sekolah Anda.</span>'}
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+                                        <button type="button" data-action="gis-layer-mode" data-mode="kondisi" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${layer === 'kondisi' ? 'bg-[#154284] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">Mode Kondisi Bangunan</button>
+                                        <button type="button" data-action="gis-layer-mode" data-mode="rkb" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${layer === 'rkb' ? 'bg-[#154284] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'}">Mode Defisit RKB</button>
+                                    </div>
+                                    <button type="button" data-action="toggle-gis-emergency" class="px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition-colors ${showEmg ? 'bg-rose-50 text-rose-700 border-rose-300' : 'bg-slate-50 text-slate-500 border-slate-200'}">
+                                        <span class="w-2 h-2 rounded-full ${showEmg && openEmgCount > 0 ? 'bg-rose-600 animate-ping' : 'bg-slate-400'}"></span>
+                                        <span>Overlay Darurat (${openEmgCount})</span>
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${!isOp() ? `
+                                        <select data-filter="gisJenjang" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                            <option value="">Semua Jenjang</option>
+                                            ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.gisJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
+                                        </select>
+                                        ${!isVerifKec() ? `<select data-filter="gisKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                            <option value="">Semua Kecamatan</option>
+                                            ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.gisKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                        </select>` : `<span class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold">Wilayah: Kec. ${esc(state.sessionUser.kecamatan || '-')}</span>`}
+                                    ` : '<span class="text-xs font-semibold text-amber-800">Menampilkan lokasi titik sekolah Anda.</span>'}
+                                </div>
                             </div>
-                            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/70">
-                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Baik</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Ringan</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>Sedang</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Berat</span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
+                                    ${legendHtml}
+                                    ${showEmg ? `<span class="flex items-center gap-1.5 text-rose-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 ring-2 ring-rose-300 animate-pulse"></span>Darurat Aktif</span>` : ''}
+                                </div>
+                                <span class="text-[11px] text-slate-400">Klik pin sekolah untuk melihat detail &amp; membuka Navigasi Google Maps</span>
                             </div>
                         </div>
                         <div class="bg-white rounded-2xl p-1.5 border border-slate-200/80 shadow-soft">
@@ -2956,7 +3097,7 @@
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
-                                    <th class="p-3.5">Nama Gedung</th><th class="p-3.5">Satuan Pendidikan</th><th class="p-3.5">Luas / Lantai</th><th class="p-3.5">Tahun Bangun</th><th class="p-3.5">Kondisi</th>${canEdit ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
+                                    <th class="p-3.5">Nama Gedung</th><th class="p-3.5">Satuan Pendidikan</th><th class="p-3.5">Luas / Lantai</th><th class="p-3.5">Tahun Bangun</th><th class="p-3.5">Kondisi</th><th class="p-3.5 text-center">Riwayat &amp; Aksi</th>
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
                                     ${pageItems.map(b => {
@@ -2967,10 +3108,11 @@
                                             <td class="p-3.5">${b.area} m² · ${b.floors || 1} Lt</td>
                                             <td class="p-3.5">${b.year}</td>
                                             <td class="p-3.5"><div class="flex items-center gap-2">${condBadge(b.condition)}<span class="text-[11px] font-bold text-slate-500">${b.damagePct || 0}%</span></div></td>
-                                            ${canEdit ? `<td class="p-3.5 text-center whitespace-nowrap">
-                                                <button type="button" data-action="modal-gedung" data-id="${b.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                                                <button type="button" data-action="delete-record" data-col="buildings" data-id="${b.id}" data-mod="Gedung & Fisik" data-label="${esc(b.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                                            </td>` : ''}
+                                            <td class="p-3.5 text-center whitespace-nowrap">
+                                                <button type="button" data-action="open-building-history" data-id="${b.id}" title="Timeline Siklus Hidup Gedung" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors mr-1"><i data-lucide="history" class="w-3.5 h-3.5"></i>Riwayat</button>
+                                                ${canEdit ? `<button type="button" data-action="modal-gedung" data-id="${b.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                                <button type="button" data-action="delete-record" data-col="buildings" data-id="${b.id}" data-mod="Gedung & Fisik" data-label="${esc(b.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                                            </td>
                                         </tr>`;
                                     }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tidak ada data gedung yang sesuai filter.</td></tr>`}
                                 </tbody>
@@ -3023,7 +3165,7 @@
                 `;
             },
 
-            // 7. ASESMEN KERUSAKAN (KALKULATOR INTERAKTIF)
+            // 7. ASESMEN KERUSAKAN (KALKULATOR 7 KOMPONEN + ESTIMASI RAB HSBGN)
             asesmen() {
                 const blds = scopedList(state.buildings);
                 const hist = [...scopedList(state.assessments)].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -3031,15 +3173,15 @@
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 animate-view">
                         <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-5">
                             <div>
-                                <h3 class="font-bold text-slate-900 text-sm">Kalkulator Tingkat Kerusakan Bangunan</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Geser persentase kerusakan setiap komponen bangunan untuk menghitung skor total &amp; memperbarui kondisi gedung.</p>
+                                <h3 class="font-bold text-slate-900 text-sm">Kalkulator Tingkat Kerusakan Bangunan &amp; Estimasi RAB (HSBGN)</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Geser persentase kerusakan 7 komponen bangunan. Rincian komponen tersimpan ke BAP &amp; Estimasi RAB dihitung otomatis berdasarkan HSBGN Kab. Sampang.</p>
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Gedung Sekolah</label>
                                 <select id="asesmenBuildingSelect" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 text-xs font-semibold">
                                     ${blds.map(b => {
                                         const s = getSchool(b.schoolId);
-                                        return `<option value="${b.id}">${esc(b.name)} — ${s ? esc(s.name) : '-'} (${esc(b.condition)})</option>`;
+                                        return `<option value="${b.id}">${esc(b.name)} (${b.area || 0} m²) — ${s ? esc(s.name) : '-'} [${esc(b.condition)}]</option>`;
                                     }).join('')}
                                 </select>
                             </div>
@@ -3047,35 +3189,53 @@
                                 ${DAMAGE_PARTS.map(p => `
                                     <div class="space-y-1">
                                         <div class="flex justify-between text-xs">
-                                            <span class="font-semibold text-slate-700">${p.label} <span class="text-slate-400">(${Math.round(p.weight * 100)}%)</span></span>
+                                            <span class="font-semibold text-slate-700">${p.label} <span class="text-slate-400">(Bobot ${Math.round(p.weight * 100)}%)</span></span>
                                             <span id="calcVal-${p.id}" class="font-bold text-[#154284]">0%</span>
                                         </div>
                                         <input id="calcRng-${p.id}" data-calc="${p.id}" type="range" min="0" max="100" value="0" class="w-full accent-[#154284] cursor-pointer">
                                     </div>
                                 `).join('')}
                             </div>
-                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                                <div>
-                                    <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Kerusakan</div>
-                                    <div class="flex items-center gap-2.5 mt-1">
-                                        <span id="calcTotalPct" class="text-3xl font-extrabold text-slate-900">0.0%</span>
-                                        <span id="calcTotalBadge">${condBadge('Baik')}</span>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Kerusakan</div>
+                                        <div class="flex items-center gap-2.5 mt-1">
+                                            <span id="calcTotalPct" class="text-3xl font-extrabold text-slate-900">0.0%</span>
+                                            <span id="calcTotalBadge">${condBadge('Baik')}</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-left sm:text-right">
+                                        <div class="text-[11px] font-semibold text-slate-500 uppercase">Estimasi RAB Rehabilitasi</div>
+                                        <div id="calcEstRab" class="text-lg sm:text-xl font-extrabold text-[#154284] mt-0.5">Rp 0</div>
+                                        <div id="calcRabFormula" class="text-[10px] text-slate-500 font-mono">-</div>
                                     </div>
                                 </div>
-                                <button type="button" data-action="save-asesmen" class="px-5 py-2.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-bold shadow-xs">Simpan Hasil Asesmen</button>
+                                <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-[10px] text-slate-500">Standar HSBGN aktif: <strong>${rp(getHsbgnRate())}/m²</strong> (dapat diubah di Konfigurasi Dinas)</span>
+                                    <button type="button" data-action="save-asesmen" class="px-5 py-2.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-bold shadow-xs">Simpan Hasil Asesmen</button>
+                                </div>
                             </div>
                         </div>
 
                         <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
                             <h3 class="font-bold text-slate-900 text-sm">Riwayat Hasil Asesmen (${hist.length})</h3>
-                            <div class="divide-y divide-slate-100 max-h-[470px] overflow-y-auto">
+                            <div class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
                                 ${hist.map(h => {
                                     const s = getSchool(h.schoolId);
+                                    const bld = state.buildings.find(x => x.id === h.buildingId);
+                                    const areaVal = Number(h.area || bld?.area || 0);
+                                    const rabVal = Number(h.estimatedRab) || calcRehabRab(areaVal, h.totalPct, h.hsbgnPerM2);
                                     const canRehab = (isAdmin() || isOp()) && (h.category === 'Rusak Berat' || h.category === 'Rusak Sedang');
+                                    const topComps = h.components
+                                        ? DAMAGE_PARTS.map(p => ({ label: p.label.split(' ')[0], v: Number(h.components[p.id] || 0) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, 3)
+                                        : [];
                                     return `<div class="py-3 text-xs space-y-1.5">
                                         <div class="flex items-center justify-between">${condBadge(h.category)}<span class="font-extrabold text-slate-800">${h.totalPct}%</span></div>
-                                        <div class="font-bold text-slate-900">${esc(h.buildingName)}</div>
-                                        <div class="flex items-center justify-between gap-2">
+                                        <div class="font-bold text-slate-900">${esc(h.buildingName)} ${areaVal ? `<span class="text-[10px] font-normal text-slate-500">(${areaVal} m²)</span>` : ''}</div>
+                                        <div class="text-[11px] font-bold text-[#154284]">Est. RAB (HSBGN): ${rp(rabVal)}</div>
+                                        ${topComps.length ? `<div class="flex flex-wrap gap-1">${topComps.map(c => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] text-slate-600">${esc(c.label)}: <strong>${c.v}%</strong></span>`).join('')}</div>` : ''}
+                                        <div class="flex items-center justify-between gap-2 pt-0.5">
                                             <div class="text-[11px] text-slate-500">${s ? esc(s.name) : '-'} · ${fmtDate(h.date)}</div>
                                             <div class="flex items-center gap-1.5 shrink-0">
                                                 <button type="button" data-action="open-bap-asesmen" data-id="${h.id}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-[#154284] text-slate-700 hover:text-white text-[10px] font-bold transition-colors">BAP + TTD</button>
@@ -3088,6 +3248,7 @@
                         </div>
                     </div>
                 `;
+                updateAsesmenCalculatorPreview();
             },
 
             // 8. ARSIP VISUAL (GALERI + LAZY-LOADING SHARD PER SEKOLAH + LIGHTBOX)
@@ -3233,6 +3394,15 @@
 
             // 9. BUKU INDUK KIB (A–F + VERIFIKASI + PAGINASI + EKSPOR CSV)
             kib() {
+                const baseScoped = scopedList(state.kibAssets).filter(a => isOp() || !state.filters.kibSchool || a.schoolId === state.filters.kibSchool);
+                const cntTotalOp = baseScoped.length;
+                const cntBaikOp = baseScoped.filter(a => a.stockOpname === 'Ada–Baik').length;
+                const cntRusakOp = baseScoped.filter(a => a.stockOpname === 'Ada–Rusak').length;
+                const cntHilangOp = baseScoped.filter(a => a.stockOpname === 'Tidak Ditemukan').length;
+                const cntDoneOp = cntBaikOp + cntRusakOp + cntHilangOp;
+                const cntBelumOp = Math.max(0, cntTotalOp - cntDoneOp);
+                const opPct = cntTotalOp ? Math.round((cntDoneOp / cntTotalOp) * 100) : 0;
+
                 const list = getFilteredKib();
                 const pageSize = state.pagination.pageSize || 50;
                 const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
@@ -3242,9 +3412,34 @@
                 const canEdit = isAdmin() || isOp();
                 const canVerify = isAdmin() || isAnyVerif();
                 const cats = ['ALL', 'KIB A', 'KIB B', 'KIB C', 'KIB D', 'KIB E', 'KIB F'];
+                const curOpFlt = state.filters.kibOpname || '';
 
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-extrabold text-slate-900 flex items-center gap-2">
+                                        <i data-lucide="clipboard-check" class="w-4 h-4 text-[#154284]"></i>
+                                        <span>Progres Sensus Aset (Stock Opname TA ${esc(state.settings.tahunAnggaran)})</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5"><strong class="text-[#154284]">${cntDoneOp} / ${cntTotalOp}</strong> aset tersensus (${opPct}%) · Klik lencana di bawah untuk memfilter cepat</div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" data-action="open-ba-sensus" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs"><i data-lucide="file-signature" class="w-3.5 h-3.5"></i>Cetak BA Sensus + TTD</button>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-[#154284] rounded-full transition-all" style="width:${opPct}%"></div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                <button type="button" data-action="kib-opname-filter" data-val="" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curOpFlt === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua (${cntTotalOp})</button>
+                                <button type="button" data-action="kib-opname-filter" data-val="BELUM" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curOpFlt === 'BELUM' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">Belum Disensus (${cntBelumOp})</button>
+                                <button type="button" data-action="kib-opname-filter" data-val="Ada–Baik" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curOpFlt === 'Ada–Baik' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Ada–Baik (${cntBaikOp})</button>
+                                <button type="button" data-action="kib-opname-filter" data-val="Ada–Rusak" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curOpFlt === 'Ada–Rusak' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Ada–Rusak (${cntRusakOp})</button>
+                                <button type="button" data-action="kib-opname-filter" data-val="Tidak Ditemukan" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curOpFlt === 'Tidak Ditemukan' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Tidak Ditemukan (${cntHilangOp})</button>
+                            </div>
+                        </div>
                         <div class="bg-white p-2 rounded-2xl border border-slate-200/80 shadow-soft flex items-center gap-1.5 overflow-x-auto">
                             ${cats.map(c => `<button type="button" data-action="kib-cat" data-cat="${c}" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${state.filters.kibCat === c ? 'bg-[#154284] text-white' : 'text-slate-600 hover:bg-slate-100'}">${c === 'ALL' ? 'Semua KIB' : c}</button>`).join('')}
                         </div>
@@ -3292,6 +3487,7 @@
                                                 ${a.stockOpname ? `<div class="text-[10px] font-bold mt-1 ${a.stockOpname === 'Ada–Baik' ? 'text-emerald-700' : a.stockOpname === 'Ada–Rusak' ? 'text-amber-700' : 'text-rose-600'}">Sensus: ${esc(a.stockOpname)}</div>` : ''}
                                             </td>
                                             <td class="p-3.5 text-center whitespace-nowrap">
+                                                ${(canEdit && (a.stockOpname === 'Ada–Rusak' || a.stockOpname === 'Tidak Ditemukan')) ? `<button type="button" data-action="workflow-eliminasi-from-kib" data-id="${a.id}" title="Ajukan Eliminasi Aset (1-Klik)" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold inline-flex items-center gap-1 mr-1"><i data-lucide="file-x-2" class="w-3 h-3"></i>Eliminasi</button>` : ''}
                                                 ${canVerify ? `<button type="button" data-action="modal-verify-kib" data-id="${a.id}" title="Verifikasi" class="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100"><i data-lucide="check-check" class="w-3.5 h-3.5"></i></button>` : ''}
                                                 ${isAdmin() ? `<button type="button" data-action="modal-mutasi-kib" data-id="${a.id}" title="Mutasi Antar-Sekolah" class="p-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100"><i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i></button>` : ''}
                                                 ${canEdit ? `<button type="button" data-action="modal-kib" data-id="${a.id}" title="Edit" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>` : ''}
@@ -3427,22 +3623,27 @@
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             ${list.map(p => {
                                 const s = getSchool(p.schoolId);
-                                return `<div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft space-y-4">
+                                const m = calcProjectSCurveMetrics(p);
+                                return `<div class="bg-white rounded-2xl p-5 border ${m.isScm ? 'border-rose-300' : 'border-slate-200/80'} shadow-soft space-y-4">
                                     <div class="flex items-start justify-between gap-2">
                                         <div>
-                                            <span class="px-2 py-0.5 rounded-md bg-blue-50 text-[#154284] font-bold text-[10px]">${esc(p.source)}</span>
-                                            <h4 class="font-bold text-sm text-slate-900 mt-1">${esc(p.title)}</h4>
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                <span class="px-2 py-0.5 rounded-md bg-blue-50 text-[#154284] font-bold text-[10px]">${esc(p.source)}</span>
+                                                ${m.badgeHtml}
+                                            </div>
+                                            <h4 class="font-bold text-sm text-slate-900 mt-1.5">${esc(p.title)}</h4>
                                             <div class="text-xs text-slate-500">${s ? esc(s.name) : '-'} · ${esc(p.contractor)}</div>
                                         </div>
                                         ${statusBadge(p.status)}
                                     </div>
                                     <div class="space-y-1.5">
-                                        <div class="flex justify-between text-xs font-bold">
-                                            <span class="text-slate-600">Progres Fisik Lapangan</span>
-                                            <span id="progTxt-${p.id}" class="text-[#154284]">${p.progress}%</span>
+                                        <div class="flex flex-wrap justify-between gap-1 text-xs font-bold">
+                                            <span class="text-slate-600">Realisasi vs Rencana (${m.plannedPct}%)</span>
+                                            <span id="progTxt-${p.id}" class="${m.isScm ? 'text-rose-600' : 'text-[#154284]'}">${p.progress}%</span>
                                         </div>
-                                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                                            <div id="progBar-${p.id}" class="h-full bg-[#154284] rounded-full transition-all" style="width:${p.progress}%"></div>
+                                        <div class="relative w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                            <div class="absolute inset-y-0 left-0 bg-slate-300/70 rounded-full" style="width:${m.plannedPct}%" title="Target Rencana Hari Ini: ${m.plannedPct}%"></div>
+                                            <div id="progBar-${p.id}" class="relative h-full ${m.isScm ? 'bg-rose-600' : 'bg-[#154284]'} rounded-full transition-all" style="width:${p.progress}%"></div>
                                         </div>
                                         ${canUpdate ? `
                                             <div class="flex items-center gap-3 pt-1">
@@ -3472,8 +3673,9 @@
                                     </div>
                                     <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
                                         <span>Pagu: <strong>${rp(p.budget)}</strong></span>
-                                        <div class="flex items-center gap-2">
+                                        <div class="flex flex-wrap items-center gap-1.5">
                                             <span class="text-slate-500">Target: ${fmtDate(p.targetDate)}</span>
+                                            <button type="button" data-action="open-project-scurve" data-id="${p.id}" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"><i data-lucide="trending-up" class="w-3 h-3"></i>Kurva-S</button>
                                             <button type="button" data-action="wa-notify-proyek" data-id="${p.id}" title="Kirim Update/Pengingat Proyek via WhatsApp" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"><i data-lucide="message-circle" class="w-3 h-3"></i>WA</button>
                                         </div>
                                     </div>
@@ -3876,6 +4078,7 @@
                                     <div class="sm:col-span-2"><label class="block font-bold text-slate-700 mb-1">Kontak / Laman</label><input name="kontak" value="${esc(c.kontak)}" required class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
                                     <div><label class="block font-bold text-slate-700 mb-1">Nama Kepala Dinas</label><input name="kepalaDinas" value="${esc(c.kepalaDinas)}" required class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
                                     <div><label class="block font-bold text-slate-700 mb-1">NIP Kepala Dinas</label><input name="nipKepala" value="${esc(c.nipKepala)}" required class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
+                                    <div class="sm:col-span-2"><label class="block font-bold text-slate-700 mb-1">Standar HSBGN Kabupaten Sampang (Rp / m² — untuk Estimasi RAB Otomatis)</label><input name="hsbgnPerM2" type="number" step="50000" value="${Number(c.hsbgnPerM2) || 4500000}" required class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold text-[#154284]"></div>
                                 </div>
                                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold">Simpan Konfigurasi Dinas</button>
                             </form>
@@ -4351,28 +4554,59 @@ service cloud.firestore {
                 if (state.filters.gisJenjang) list = list.filter(s => s.jenjang === state.filters.gisJenjang);
                 if (state.filters.gisKec) list = list.filter(s => s.kecamatan === state.filters.gisKec);
             }
+            const layer = state.filters.gisLayer || 'kondisi';
+            const showEmg = state.filters.gisShowEmergency !== false;
+            const openEmgBySchool = new Map();
+            (state.emergencies || []).filter(e => e.status !== 'Tertangani').forEach(e => {
+                if (!openEmgBySchool.has(e.schoolId)) openEmgBySchool.set(e.schoolId, []);
+                openEmgBySchool.get(e.schoolId).push(e);
+            });
+
             const bounds = [];
             list.forEach(s => {
                 if (!s.lat || !s.lng) return;
                 const worst = schoolWorstCondition(s.id);
-                const color = worst === 'Rusak Berat' ? '#e11d48' : worst === 'Rusak Sedang' ? '#f97316' : worst === 'Rusak Ringan' ? '#f59e0b' : '#10b981';
+                const gap = calcSchoolGap(s);
+                const emgs = openEmgBySchool.get(s.id) || [];
+                const hasEmg = showEmg && emgs.length > 0;
+
+                let color = worst === 'Rusak Berat' ? '#e11d48' : worst === 'Rusak Sedang' ? '#f97316' : worst === 'Rusak Ringan' ? '#f59e0b' : '#10b981';
+                if (layer === 'rkb') {
+                    color = gap.rkbGap >= 3 ? '#e11d48' : gap.rkbGap >= 1 ? '#f59e0b' : '#10b981';
+                }
+                if (hasEmg) color = '#be123c';
+
+                const pinRing = hasEmg
+                    ? `<div style="position:relative;width:30px;height:30px;"><div style="position:absolute;inset:-4px;border-radius:9999px;background:rgba(225,29,72,0.35);animation:ping 1.2s cubic-bezier(0,0,0.2,1) infinite;"></div><div style="position:relative;background:${color};width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 5px 14px rgba(190,18,60,0.5);display:flex;align-items:center;justify-content:center;"><div style="color:#fff;font-weight:900;font-size:12px;transform:rotate(45deg);">!</div></div></div>`
+                    : `<div style="background:${color};width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><div style="width:7px;height:7px;background:#fff;border-radius:50%;transform:rotate(45deg);"></div></div>`;
+
                 const icon = L.divIcon({
                     className: 'custom-pin',
-                    html: `<div style="background:${color};width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;"><div style="width:7px;height:7px;background:#fff;border-radius:50%;transform:rotate(45deg);"></div></div>`,
-                    iconSize: [28, 28], iconAnchor: [14, 28], popupAnchor: [0, -28]
+                    html: pinRing,
+                    iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -30]
                 });
                 const bCount = state.buildings.filter(b => b.schoolId === s.id).length;
                 const kCount = state.kibAssets.filter(a => a.schoolId === s.id).length;
-                const m = L.marker([Number(s.lat), Number(s.lng)], { icon, worstCond: worst }).bindPopup(`
-                    <div class="min-w-[220px] text-xs space-y-2">
+                const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.lat + ',' + s.lng)}`;
+                const emgBoxHtml = hasEmg
+                    ? `<div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-[10px] space-y-0.5"><div class="font-extrabold uppercase">🚨 Darurat Aktif (${emgs.length})</div><div class="font-semibold">${esc(emgs[0].title)}</div></div>`
+                    : '';
+
+                const m = L.marker([Number(s.lat), Number(s.lng)], { icon, worstCond: hasEmg ? 'Rusak Berat' : worst }).bindPopup(`
+                    <div class="min-w-[235px] text-xs space-y-2">
                         <div>
                             <span class="px-2 py-0.5 rounded bg-blue-50 text-[#154284] font-bold text-[10px]">${esc(s.jenjang)}</span>
                             <div class="font-extrabold text-slate-900 text-sm mt-1">${esc(s.name)}</div>
                             <div class="text-[11px] text-slate-500">NPSN ${esc(s.npsn)} · Kec. ${esc(s.kecamatan)}</div>
                         </div>
+                        ${emgBoxHtml}
                         <div class="flex justify-between pt-2 border-t border-slate-100"><span>Gedung: <strong>${bCount}</strong></span><span>Aset KIB: <strong>${kCount}</strong></span></div>
                         <div class="flex items-center justify-between"><span>Kondisi:</span>${condBadge(worst)}</div>
-                        <button type="button" data-action="goto-school-kib" data-id="${s.id}" class="w-full py-1.5 rounded-lg bg-[#154284] text-white font-semibold">Lihat Buku Induk KIB →</button>
+                        <div class="flex items-center justify-between"><span>Kebutuhan RKB:</span>${gap.rkbGap > 0 ? `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold text-[10px]">Kurang ${gap.rkbGap} RKB</span>` : `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">Terpenuhi</span>`}</div>
+                        <div class="grid grid-cols-2 gap-1.5 pt-1">
+                            <a href="${gmapsUrl}" target="_blank" rel="noopener" class="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] text-center">Rute G-Maps ↗</a>
+                            <button type="button" data-action="goto-school-kib" data-id="${s.id}" class="py-1.5 px-2 rounded-lg bg-[#154284] hover:bg-[#0f3166] text-white font-semibold text-[11px]">Lihat KIB →</button>
+                        </div>
                     </div>
                 `).addTo(leafletLayer);
                 bounds.push([Number(s.lat), Number(s.lng)]);
@@ -4387,6 +4621,8 @@ service cloud.firestore {
             if (state.filters.kibCat !== 'ALL') list = list.filter(a => a.category === state.filters.kibCat);
             if (!isOp() && state.filters.kibSchool) list = list.filter(a => a.schoolId === state.filters.kibSchool);
             if (state.filters.kibCond) list = list.filter(a => a.condition === state.filters.kibCond);
+            if (state.filters.kibOpname === 'BELUM') list = list.filter(a => !a.stockOpname);
+            else if (state.filters.kibOpname) list = list.filter(a => a.stockOpname === state.filters.kibOpname);
             if (state.filters.kibSearch.trim()) {
                 const q = state.filters.kibSearch.toLowerCase();
                 list = list.filter(a => {
@@ -5127,22 +5363,60 @@ service cloud.firestore {
         function openBapModal(type, id, forceResign = false) {
             const cfg = state.settings;
             const todayStr = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-            let title = '', rowsHtml = '', sch = null, party1Role = 'Tim Pemeriksa / Verifikator', party1Name = state.sessionUser?.name || '-', summaryText = '';
+            let title = '', rowsHtml = '', extraTableHtml = '', sch = null, party1Role = 'Tim Pemeriksa / Verifikator', party1Name = state.sessionUser?.name || '-', summaryText = '';
 
             if (type === 'asesmen') {
                 const h = state.assessments.find(x => x.id === id);
                 if (!h) return;
                 sch = getSchool(h.schoolId);
+                const bld = state.buildings.find(x => x.id === h.buildingId);
+                const areaVal = Number(h.area || bld?.area || 0);
+                const hsbgnRate = Number(h.hsbgnPerM2) || getHsbgnRate();
+                const rabVal = Number(h.estimatedRab) || calcRehabRab(areaVal, h.totalPct, hsbgnRate);
                 title = 'BERITA ACARA PEMERIKSAAN TINGKAT KERUSAKAN BANGUNAN';
                 party1Name = h.assessor || state.sessionUser?.name || '-';
-                summaryText = `${h.buildingName} — ${h.totalPct}% (${h.category})`;
+                summaryText = `${h.buildingName} (${areaVal} m²) — ${h.totalPct}% (${h.category}) · Est. RAB ${rpCompact(rabVal)}`;
                 rowsHtml = `
                     <tr><td class="p-2 border border-slate-300 font-semibold w-1/3">Satuan Pendidikan</td><td class="p-2 border border-slate-300">${sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : '-'}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Alamat / Kecamatan</td><td class="p-2 border border-slate-300">${sch ? `${esc(sch.address)} · Kec. ${esc(sch.kecamatan)}` : '-'}</td></tr>
-                    <tr><td class="p-2 border border-slate-300 font-semibold">Objek Bangunan</td><td class="p-2 border border-slate-300 font-bold">${esc(h.buildingName)}</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Objek Bangunan / Luas</td><td class="p-2 border border-slate-300 font-bold">${esc(h.buildingName)} (${areaVal} m²)</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Tanggal Pemeriksaan</td><td class="p-2 border border-slate-300">${fmtDate(h.date)}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Hasil Persentase Kerusakan</td><td class="p-2 border border-slate-300 font-extrabold text-rose-700">${h.totalPct}% (${esc(h.category)})</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Estimasi RAB Rehabilitasi (HSBGN)</td><td class="p-2 border border-slate-300"><strong class="text-[#154284]">${rp(rabVal)}</strong> <span class="text-[10px] text-slate-500">(${areaVal} m² × ${h.totalPct}% × ${rp(hsbgnRate)}/m²)</span></td></tr>
                 `;
+                if (h.components) {
+                    extraTableHtml = `
+                        <div class="space-y-1.5">
+                            <div class="text-[11px] font-bold uppercase text-slate-700">Rincian Penilaian 7 Komponen Bangunan:</div>
+                            <table class="w-full border-collapse border border-slate-300 text-[11px]">
+                                <thead><tr class="bg-slate-100 font-bold">
+                                    <th class="p-1.5 border border-slate-300 text-center w-8">No</th>
+                                    <th class="p-1.5 border border-slate-300 text-left">Komponen Bangunan</th>
+                                    <th class="p-1.5 border border-slate-300 text-center w-20">Bobot</th>
+                                    <th class="p-1.5 border border-slate-300 text-center w-24">Kerusakan</th>
+                                    <th class="p-1.5 border border-slate-300 text-right w-28">Nilai Terbobot</th>
+                                </tr></thead>
+                                <tbody>
+                                    ${DAMAGE_PARTS.map((p, idx) => {
+                                        const pct = Number(h.components[p.id] || 0);
+                                        const weighted = (pct * p.weight).toFixed(2);
+                                        return `<tr>
+                                            <td class="p-1.5 border border-slate-300 text-center">${idx + 1}</td>
+                                            <td class="p-1.5 border border-slate-300 font-medium">${esc(p.label)}</td>
+                                            <td class="p-1.5 border border-slate-300 text-center">${Math.round(p.weight * 100)}%</td>
+                                            <td class="p-1.5 border border-slate-300 text-center font-semibold">${pct}%</td>
+                                            <td class="p-1.5 border border-slate-300 text-right font-bold">${weighted}%</td>
+                                        </tr>`;
+                                    }).join('')}
+                                    <tr class="bg-slate-50 font-extrabold">
+                                        <td colspan="4" class="p-1.5 border border-slate-300 text-right">TOTAL TINGKAT KERUSAKAN BANGUNAN</td>
+                                        <td class="p-1.5 border border-slate-300 text-right text-rose-700">${h.totalPct}%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
             } else if (type === 'bast') {
                 const m = state.mutations.find(x => x.id === id);
                 if (!m) return;
@@ -5159,6 +5433,27 @@ service cloud.firestore {
                     <tr><td class="p-2 border border-slate-300 font-semibold">Sekolah Tujuan (Pihak II)</td><td class="p-2 border border-slate-300 font-bold text-emerald-700">${st ? `${esc(st.name)} (NPSN ${esc(st.npsn)})` : '-'}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Volume / Nilai Aset</td><td class="p-2 border border-slate-300">${esc(m.quantity)} · ${rp(m.value)}</td></tr>
                     <tr><td class="p-2 border border-slate-300 font-semibold">Alasan Mutasi &amp; Tanggal</td><td class="p-2 border border-slate-300">${esc(m.reason)} (${fmtDate(m.date)})</td></tr>
+                `;
+            } else if (type === 'sensus') {
+                const schools = scopedSchools().filter(s => isOp() || !state.filters.kibSchool || s.id === state.filters.kibSchool);
+                const allowedIds = new Set(schools.map(s => s.id));
+                const assets = scopedList(state.kibAssets).filter(a => allowedIds.has(a.schoolId));
+                const cBaik = assets.filter(a => a.stockOpname === 'Ada–Baik').length;
+                const cRusak = assets.filter(a => a.stockOpname === 'Ada–Rusak').length;
+                const cHilang = assets.filter(a => a.stockOpname === 'Tidak Ditemukan').length;
+                const cBelum = Math.max(0, assets.length - (cBaik + cRusak + cHilang));
+                sch = schools.length === 1 ? schools[0] : null;
+                party1Role = 'Tim Sensus / Pengurus Barang';
+                party1Name = state.sessionUser?.name || '-';
+                title = `BERITA ACARA HASIL SENSUS ASET (STOCK OPNAME) TA ${state.settings.tahunAnggaran}`;
+                summaryText = `Sensus ${assets.length} Aset KIB (${cBaik} Ada–Baik, ${cRusak} Ada–Rusak, ${cHilang} Hilang, ${cBelum} Belum Disensus)`;
+                rowsHtml = `
+                    <tr><td class="p-2 border border-slate-300 font-semibold w-1/3">Cakupan Sensus</td><td class="p-2 border border-slate-300 font-bold">${sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : `${schools.length} Satuan Pendidikan`}</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Total Aset KIB Tercatat</td><td class="p-2 border border-slate-300 font-bold">${assets.length.toLocaleString('id-ID')} Item</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Ada – Kondisi Baik</td><td class="p-2 border border-slate-300 font-bold text-emerald-700">${cBaik} Item</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Ada – Kondisi Rusak</td><td class="p-2 border border-slate-300 font-bold text-amber-700">${cRusak} Item</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Tidak Ditemukan / Hilang</td><td class="p-2 border border-slate-300 font-bold text-rose-700">${cHilang} Item</td></tr>
+                    <tr><td class="p-2 border border-slate-300 font-semibold">Belum Disensus</td><td class="p-2 border border-slate-300">${cBelum} Item</td></tr>
                 `;
             } else if (type === 'bar') {
                 const schools = scopedSchools();
@@ -5279,6 +5574,7 @@ service cloud.firestore {
                 </div>
                 <p class="leading-relaxed">Pada hari ini, <strong>${todayStr}</strong>, telah dilaksanakan pemeriksaan lapangan secara objektif dan akuntabel melalui sistem <strong>e-TANEYAN Kabupaten Sampang</strong> dengan rincian sebagai berikut:</p>
                 <table class="w-full border-collapse border border-slate-300 text-xs"><tbody>${rowsHtml}</tbody></table>
+                ${extraTableHtml}
                 <p class="leading-relaxed">Demikian Berita Acara Pemeriksaan ini dibuat dengan sebenar-benarnya untuk dipergunakan sebagaimana mestinya dalam proses verifikasi, penganggaran DAK/APBD, dan penatausahaan aset daerah.</p>
                 ${sigSectionHtml}
             `;
@@ -5409,6 +5705,259 @@ service cloud.firestore {
                 </button>
             `).join('') || `<div class="p-8 text-center text-xs text-emerald-700 font-semibold">Semua data terverifikasi &amp; tidak ada peringatan dini.</div>`;
             openModal('notifModal');
+        }
+
+        function openBuildingHistoryModal(buildingId) {
+            const b = state.buildings.find(x => x.id === buildingId);
+            if (!b) return;
+            const sch = getSchool(b.schoolId);
+            const curYear = Number(state.settings?.tahunAnggaran) || new Date().getFullYear();
+            const bTokens = String(b.name || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !['gedung', 'ruang', 'kelas', 'blok', 'dan'].includes(w));
+            const matchesBuilding = (text, refBldId = '') => {
+                if (refBldId && refBldId === b.id) return true;
+                const low = String(text || '').toLowerCase();
+                if (!low) return false;
+                if (low.includes(String(b.name || '').toLowerCase())) return true;
+                return bTokens.length > 0 && bTokens.some(tk => low.includes(tk));
+            };
+
+            const events = [];
+            // 1. Tahun Bangun Awal
+            events.push({
+                date: `${b.year || 2010}-01-01`,
+                dateLabel: `Tahun ${b.year || '-'}`,
+                kind: 'Konstruksi Awal',
+                color: 'bg-slate-700',
+                badgeCls: 'bg-slate-100 text-slate-700',
+                title: `Pembangunan Awal ${b.name}`,
+                detail: `Luas ${b.area || 0} m² · ${b.floors || 1} Lantai · Usia bangunan ±${Math.max(0, curYear - (Number(b.year) || curYear))} tahun.`
+            });
+
+            // 2. Riwayat Asesmen Kerusakan
+            const asms = state.assessments.filter(a => a.schoolId === b.schoolId && matchesBuilding(a.buildingName, a.buildingId));
+            asms.forEach(a => {
+                const rabVal = Number(a.estimatedRab) || calcRehabRab(a.area || b.area, a.totalPct, a.hsbgnPerM2);
+                events.push({
+                    date: a.date || '2026-01-01',
+                    dateLabel: fmtDate(a.date),
+                    kind: 'Asesmen Kerusakan',
+                    color: a.category === 'Rusak Berat' ? 'bg-rose-600' : a.category === 'Rusak Sedang' ? 'bg-orange-500' : 'bg-amber-500',
+                    badgeCls: 'bg-rose-50 text-rose-700',
+                    title: `Asesmen Lapangan: ${a.totalPct}% (${a.category})`,
+                    detail: `Pemeriksa: ${a.assessor || '-'} · Est. RAB (HSBGN): ${rp(rabVal)}`
+                });
+            });
+
+            // 3. Log Pemeliharaan Berkala (Dana BOS)
+            const mnts = (state.maintenances || []).filter(m => m.schoolId === b.schoolId && matchesBuilding(m.buildingName));
+            const totalBosCost = mnts.reduce((s, m) => s + (Number(m.cost) || 0), 0);
+            mnts.forEach(m => {
+                events.push({
+                    date: m.date || '2026-01-01',
+                    dateLabel: fmtDate(m.date),
+                    kind: 'Pemeliharaan BOS',
+                    color: 'bg-emerald-600',
+                    badgeCls: 'bg-emerald-50 text-emerald-700',
+                    title: `${m.workType} (${rp(m.cost)})`,
+                    detail: `Sumber: ${m.fundSource} · ${m.notes || 'Pemeliharaan rutin berkala.'}`
+                });
+            });
+
+            // 4. Laporan Darurat / Kebencanaan
+            const emgs = (state.emergencies || []).filter(e => e.schoolId === b.schoolId && matchesBuilding(`${e.title} ${e.affectedRooms} ${e.description}`));
+            emgs.forEach(e => {
+                events.push({
+                    date: e.date || '2026-01-01',
+                    dateLabel: fmtDate(e.date),
+                    kind: 'Laporan Darurat',
+                    color: 'bg-rose-700',
+                    badgeCls: 'bg-rose-600 text-white',
+                    title: `DARURAT (${e.severity}): ${e.title}`,
+                    detail: `${e.incidentType} · Status: ${e.status}${e.actionNote ? ` · Tindak Lanjut: ${e.actionNote}` : ''}`
+                });
+            });
+
+            // 5. Pengajuan Rehab
+            const props = state.proposals.filter(p => p.schoolId === b.schoolId && matchesBuilding(p.title, p.buildingId));
+            props.forEach(p => {
+                events.push({
+                    date: p.date || '2026-01-01',
+                    dateLabel: fmtDate(p.date),
+                    kind: 'Pengajuan Rehab',
+                    color: 'bg-amber-500',
+                    badgeCls: 'bg-amber-50 text-amber-800',
+                    title: `${p.title} (${p.status})`,
+                    detail: `Estimasi RAB: ${rp(p.budget)} · Skor Prioritas: ${p.priorityScore || 0}/100`
+                });
+            });
+
+            // 6. Proyek DAK/APBD
+            const propIds = new Set(props.map(p => p.id));
+            const projs = state.projects.filter(p => p.schoolId === b.schoolId && (propIds.has(p.proposalId) || matchesBuilding(p.title)));
+            const totalProjBudget = projs.reduce((s, p) => s + (Number(p.budget) || 0), 0);
+            projs.forEach(p => {
+                events.push({
+                    date: p.targetDate || '2026-01-01',
+                    dateLabel: `Target ${fmtDate(p.targetDate)}`,
+                    kind: 'Proyek DAK/APBD',
+                    color: 'bg-[#154284]',
+                    badgeCls: 'bg-[#eaf1fb] text-[#154284]',
+                    title: `${p.title} — ${p.progress}% (${p.status})`,
+                    detail: `Sumber: ${p.source} · Pagu: ${rp(p.budget)} · Kontraktor: ${p.contractor}`
+                });
+            });
+
+            events.sort((a, z) => String(z.date || '').localeCompare(String(a.date || '')));
+
+            // Deteksi Anti-Duplikasi / Tumpang Tindih Anggaran
+            const ongoingProj = projs.find(p => p.status === 'Berjalan');
+            const recentDoneProj = projs.find(p => {
+                if (p.status !== 'Selesai') return false;
+                const yr = Number(String(p.targetDate || '').slice(0, 4)) || curYear;
+                return (curYear - yr) <= 3;
+            });
+            const overlapAlertHtml = ongoingProj
+                ? `<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 flex items-start gap-2.5"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i><div><strong>Peringatan Anti-Tumpang Tindih Anggaran:</strong> Gedung ini sedang memiliki proyek <strong>${esc(ongoingProj.title)}</strong> (${ongoingProj.progress}%) yang masih <em>Berjalan</em>. Hindari pengajuan rehab ganda pada objek yang sama.</div></div>`
+                : recentDoneProj
+                    ? `<div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-[#154284] flex items-start gap-2.5"><i data-lucide="shield-alert" class="w-4 h-4 shrink-0 mt-0.5"></i><div><strong>Catatan Audit Anggaran:</strong> Gedung ini baru selesai direhabilitasi melalui <strong>${esc(recentDoneProj.title)}</strong> (${fmtDate(recentDoneProj.targetDate)}). Pastikan pengajuan baru bukan duplikasi pekerjaan dalam 3 tahun terakhir.</div></div>`
+                    : '';
+
+            document.getElementById('bldHistTitle').innerHTML = `<i data-lucide="git-commit-horizontal" class="w-4 h-4 text-sky-300"></i>${esc(b.name)}`;
+            document.getElementById('bldHistSub').textContent = `${sch ? `${sch.name} (NPSN ${sch.npsn}) · Kec. ${sch.kecamatan}` : '-'} · ${b.area || 0} m² · ${b.floors || 1} Lantai · Tahun ${b.year}`;
+
+            document.getElementById('buildingHistoryBody').innerHTML = `
+                ${overlapAlertHtml}
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Kondisi Saat Ini</div><div class="mt-1">${condBadge(b.condition)} <strong class="ml-1 text-slate-700">${b.damagePct || 0}%</strong></div></div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Total Asesmen</div><div class="font-extrabold text-sm text-slate-900 mt-1">${asms.length} Kali</div></div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Total Biaya BOS</div><div class="font-extrabold text-sm text-emerald-700 mt-1">${rpCompact(totalBosCost)}</div></div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Total Pagu Proyek</div><div class="font-extrabold text-sm text-[#154284] mt-1">${rpCompact(totalProjBudget)}</div></div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Jejak Kronologis Siklus Hidup (${events.length} Peristiwa)</h4>
+                        <span class="text-[10px] text-slate-400">Terbaru di atas</span>
+                    </div>
+                    <div class="relative pl-6 border-l-2 border-slate-200 space-y-4">
+                        ${events.map(ev => `
+                            <div class="relative">
+                                <span class="w-3 h-3 rounded-full ${ev.color} ring-4 ring-white absolute -left-[31px] top-1"></span>
+                                <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70 space-y-1">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${ev.badgeCls}">${esc(ev.kind)}</span>
+                                        <span class="font-mono text-[10px] text-slate-400">${esc(ev.dateLabel)}</span>
+                                    </div>
+                                    <div class="font-bold text-slate-900">${esc(ev.title)}</div>
+                                    <div class="text-[11px] text-slate-600">${esc(ev.detail)}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            openModal('buildingHistoryModal');
+        }
+
+        function openProjectSCurveModal(projectId) {
+            const p = state.projects.find(x => x.id === projectId);
+            if (!p) return;
+            const sch = getSchool(p.schoolId);
+            const m = calcProjectSCurveMetrics(p);
+            const canUpdate = isAdmin() || isAnyVerif();
+            const logs = [...(p.progressLogs || [])].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+            if (!logs.length) {
+                logs.push(
+                    { date: m.startDt.toISOString().slice(0, 10), plan: 0, actual: 0, note: 'Mulai Pekerjaan', actor: 'Sistem' },
+                    { date: new Date().toISOString().slice(0, 10), plan: m.plannedPct, actual: m.actual, note: 'Progres saat ini', actor: state.sessionUser?.name || 'Sistem' }
+                );
+            }
+
+            document.getElementById('scurveModalTitle').innerHTML = `<i data-lucide="trending-up" class="w-4 h-4 text-sky-300"></i>Kurva-S: ${esc(p.title)}`;
+            document.getElementById('scurveModalSub').textContent = `${sch ? sch.name : '-'} · ${p.contractor} · ${p.source} · Pagu ${rp(p.budget)}`;
+
+            const scmBanner = m.isScm
+                ? `<div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 flex items-start gap-2.5"><i data-lucide="alert-octagon" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i><div><strong>Peringatan Kritis — Show Cause Meeting (SCM):</strong> Realisasi fisik (<strong>${m.actual}%</strong>) tertinggal <strong>${Math.abs(m.deviation)}%</strong> dari target rencana (<strong>${m.plannedPct}%</strong>). Segera jadwalkan rapat pembuktian (SCM) bersama kontraktor <strong>${esc(p.contractor)}</strong>.</div></div>`
+                : '';
+
+            document.getElementById('projectSCurveBody').innerHTML = `
+                ${scmBanner}
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Rencana Hari Ini</div><div class="font-extrabold text-base text-slate-900 mt-0.5">${m.plannedPct}%</div></div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Realisasi Fisik</div><div class="font-extrabold text-base ${m.isScm ? 'text-rose-600' : 'text-[#154284]'} mt-0.5">${m.actual}%</div></div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Deviasi Jadwal</div><div class="font-extrabold text-base ${m.deviation < -10 ? 'text-rose-600' : m.deviation < 0 ? 'text-amber-600' : 'text-emerald-600'} mt-0.5">${m.deviation >= 0 ? '+' : ''}${m.deviation}%</div></div>
+                    <div class="p-3 rounded-xl bg-white border border-slate-200"><div class="text-[10px] text-slate-500">Status Evaluasi</div><div class="mt-1">${m.badgeHtml}</div></div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Grafik Kurva-S (Kumulatif Rencana vs Realisasi)</h4>
+                        <span class="text-[10px] text-slate-400">Periode: ${fmtDate(m.startDt.toISOString().slice(0, 10))} s.d. ${fmtDate(p.targetDate)}</span>
+                    </div>
+                    <div class="relative h-[230px]"><canvas id="projectSCurveCanvas"></canvas></div>
+                </div>
+
+                ${canUpdate ? `
+                    <form id="scurveLogForm" data-form="scurve-log" data-project-id="${p.id}" class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+                        <div class="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Catat Log Progres Berkala (Mingguan / Bulanan)</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                            <div class="sm:col-span-3"><label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal</label><input name="date" type="date" value="${new Date().toISOString().slice(0, 10)}" required class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs"></div>
+                            <div class="sm:col-span-2"><label class="block text-[10px] font-bold text-slate-600 mb-1">Realisasi (%)</label><input name="actual" type="number" min="0" max="100" value="${m.actual}" required class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-[#154284]"></div>
+                            <div class="sm:col-span-5"><label class="block text-[10px] font-bold text-slate-600 mb-1">Catatan Lapangan / Kendala</label><input name="note" type="text" placeholder="Mis. Pemasangan atap 75%, cuaca cerah" required class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-xs"></div>
+                            <div class="sm:col-span-2 flex items-end"><button type="submit" class="w-full py-1.5 px-3 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold text-xs">Simpan Log</button></div>
+                        </div>
+                    </form>
+                ` : ''}
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead><tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold text-slate-500 uppercase">
+                            <th class="p-3">Tanggal</th><th class="p-3 text-center">Rencana</th><th class="p-3 text-center">Realisasi</th><th class="p-3 text-center">Deviasi</th><th class="p-3">Catatan Lapangan &amp; Pencatat</th>
+                        </tr></thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${[...logs].reverse().map(lg => {
+                                const dev = Number(((Number(lg.actual) || 0) - (Number(lg.plan) || 0)).toFixed(1));
+                                return `<tr class="hover:bg-slate-50/70">
+                                    <td class="p-3 whitespace-nowrap font-mono text-[11px]">${fmtDate(lg.date)}</td>
+                                    <td class="p-3 text-center font-semibold text-slate-600">${lg.plan}%</td>
+                                    <td class="p-3 text-center font-extrabold text-[#154284]">${lg.actual}%</td>
+                                    <td class="p-3 text-center font-bold ${dev < -10 ? 'text-rose-600' : dev < 0 ? 'text-amber-600' : 'text-emerald-600'}">${dev >= 0 ? '+' : ''}${dev}%</td>
+                                    <td class="p-3"><div class="text-slate-800">${esc(lg.note || '-')}</div><div class="text-[10px] text-slate-400">Oleh: ${esc(lg.actor || '-')}</div></td>
+                                </tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+            openModal('projectSCurveModal');
+
+            if (chartSCurve) { chartSCurve.destroy(); chartSCurve = null; }
+            const canvas = document.getElementById('projectSCurveCanvas');
+            if (canvas && window.Chart) {
+                const chartLabels = logs.map(l => fmtDate(l.date));
+                const planData = logs.map(l => Number(l.plan) || 0);
+                const actData = logs.map(l => Number(l.actual) || 0);
+                if (p.targetDate && logs[logs.length - 1]?.date < p.targetDate && p.status !== 'Selesai') {
+                    chartLabels.push(`Target (${fmtDate(p.targetDate)})`);
+                    planData.push(100);
+                    actData.push(null);
+                }
+                chartSCurve = new Chart(canvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: chartLabels,
+                        datasets: [
+                            { label: 'Target Rencana (%)', data: planData, borderColor: '#64748b', borderDash: [6, 4], backgroundColor: 'transparent', tension: 0.35, borderWidth: 2, pointRadius: 4 },
+                            { label: 'Realisasi Fisik (%)', data: actData, borderColor: m.isScm ? '#e11d48' : '#154284', backgroundColor: m.isScm ? 'rgba(225,29,72,0.12)' : 'rgba(21,66,132,0.12)', tension: 0.35, fill: true, borderWidth: 3, pointRadius: 5 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true, max: 100, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } },
+                        plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } }
+                    }
+                });
+            }
         }
 
         function openSyncQueueModal() {
@@ -6002,13 +6551,14 @@ service cloud.firestore {
                     showToast(isVerifKec() ? `Tahap 1 tersimpan (${fd.verificationStatus}).` : `Pengesahan KIB tersimpan (${fd.verificationStatus}).`, 'success');
                 });
             } else if (action === 'modal-eliminasi') {
-                openCrudModal('Ajukan Eliminasi / Penghapusan Aset', [
-                    schoolSelectField(),
-                    { name: 'assetCode', label: 'Kode Barang', value: '', req: true },
-                    { name: 'assetName', label: 'Nama Aset', value: '', req: true },
-                    { name: 'qty', label: 'Jumlah / Volume', value: '', req: true },
-                    { name: 'bookValue', label: 'Nilai Buku (Rp)', type: 'number', value: 0, req: true },
-                    { name: 'reason', label: 'Alasan Penghapusan', type: 'textarea', value: '', req: true, full: true }
+                const pre = (id && typeof id === 'object') ? id : {};
+                openCrudModal(pre.assetCode ? 'Ajukan Eliminasi dari Hasil Sensus KIB' : 'Ajukan Eliminasi / Penghapusan Aset', [
+                    schoolSelectField(pre.schoolId || ''),
+                    { name: 'assetCode', label: 'Kode Barang', value: pre.assetCode || '', req: true },
+                    { name: 'assetName', label: 'Nama Aset', value: pre.assetName || '', req: true },
+                    { name: 'qty', label: 'Jumlah / Volume', value: pre.qty || '', req: true },
+                    { name: 'bookValue', label: 'Nilai Buku (Rp)', type: 'number', value: pre.bookValue ?? 0, req: true },
+                    { name: 'reason', label: 'Alasan Penghapusan', type: 'textarea', value: pre.reason || '', req: true, full: true }
                 ], async (fd) => {
                     await saveRecord('disposals', null, { ...fd, bookValue: Number(fd.bookValue), status: 'Menunggu', date: new Date().toISOString().slice(0, 10) }, 'USULAN', 'Eliminasi Aset', `Pengajuan eliminasi "${fd.assetName}".`);
                     showToast('Pengajuan eliminasi dikirim.', 'success');
@@ -6069,10 +6619,11 @@ service cloud.firestore {
                     { name: 'source', label: 'Sumber Dana', type: 'select', options: ['DAK Fisik 2026', 'APBD Kab. Sampang', 'APBN'], value: 'DAK Fisik 2026' },
                     { name: 'budget', label: 'Pagu Anggaran (Rp)', type: 'number', value: pre.budget || 200000000, req: true },
                     { name: 'contractor', label: 'Pelaksana / Kontraktor', value: '', req: true },
+                    { name: 'startDate', label: 'Tanggal Mulai (SPMK)', type: 'date', value: new Date().toISOString().slice(0, 10), req: true },
                     { name: 'targetDate', label: 'Target Selesai', type: 'date', value: '2026-12-20', req: true }
                 ], async (fd) => {
                     const prjId = `projects-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-                    await saveRecord('projects', prjId, { ...fd, budget: Number(fd.budget), progress: 0, status: 'Berjalan', proposalId: pre.proposalId || '' }, 'TAMBAH', 'Pagu & Konstruksi', `Tambah paket proyek "${fd.title}".`);
+                    await saveRecord('projects', prjId, { ...fd, budget: Number(fd.budget), progress: 0, status: 'Berjalan', proposalId: pre.proposalId || '', progressLogs: [{ date: fd.startDate || new Date().toISOString().slice(0, 10), plan: 0, actual: 0, note: 'SPMK / Mulai Pekerjaan', actor: state.sessionUser?.name || 'Admin' }] }, 'TAMBAH', 'Pagu & Konstruksi', `Tambah paket proyek "${fd.title}".`);
                     if (pre.proposalId) {
                         await saveRecord('proposals', pre.proposalId, { projectId: prjId }, null, null, null);
                     }
@@ -6374,15 +6925,24 @@ service cloud.firestore {
                 const b = state.buildings.find(x => x.id === bId);
                 if (!b) return showToast('Pilih gedung terlebih dahulu.', 'error');
                 let total = 0;
-                DAMAGE_PARTS.forEach(p => { total += Number(document.getElementById(`calcRng-${p.id}`)?.value || 0) * p.weight; });
+                const components = {};
+                DAMAGE_PARTS.forEach(p => {
+                    const v = Number(document.getElementById(`calcRng-${p.id}`)?.value || 0);
+                    components[p.id] = v;
+                    total += v * p.weight;
+                });
                 total = Number(total.toFixed(1));
                 const cat = total < 1 ? 'Baik' : total <= 30 ? 'Rusak Ringan' : total <= 45 ? 'Rusak Sedang' : 'Rusak Berat';
+                const area = Number(b.area) || 0;
+                const hsbgnPerM2 = getHsbgnRate();
+                const estimatedRab = calcRehabRab(area, total, hsbgnPerM2);
                 await saveRecord('buildings', b.id, { condition: cat, damagePct: total }, null, null, null);
                 await saveRecord('assessments', null, {
                     schoolId: b.schoolId, buildingId: b.id, buildingName: b.name,
-                    totalPct: total, category: cat, assessor: state.sessionUser.name, date: new Date().toISOString().slice(0, 10)
-                }, 'ASESMEN', 'Asesmen Kerusakan', `Asesmen "${b.name}": ${total}% (${cat}).`);
-                showToast(`Asesmen ${total}% (${cat}) tersimpan & memperbarui status gedung.`, 'success');
+                    area, totalPct: total, category: cat, components, hsbgnPerM2, estimatedRab,
+                    assessor: state.sessionUser.name, date: new Date().toISOString().slice(0, 10)
+                }, 'ASESMEN', 'Asesmen Kerusakan', `Asesmen "${b.name}": ${total}% (${cat}), Est. RAB ${rp(estimatedRab)}.`);
+                showToast(`Asesmen ${total}% (${cat}) & Est. RAB ${rpCompact(estimatedRab)} tersimpan!`, 'success');
             } else if (act === 'delete-record') {
                 const { col, id, mod, label } = actBtn.dataset;
                 openConfirm(`Hapus Data ${mod}?`, `Anda akan menghapus permanen "${label}".`, async () => {
@@ -6405,13 +6965,17 @@ service cloud.firestore {
                 const h = state.assessments.find(x => x.id === actBtn.dataset.id);
                 if (!h) return;
                 const sch = getSchool(h.schoolId);
+                const bld = state.buildings.find(x => x.id === h.buildingId);
+                const areaVal = Number(h.area || bld?.area || 180);
+                const autoBudget = Number(h.estimatedRab) || calcRehabRab(areaVal, h.totalPct, h.hsbgnPerM2);
                 openModalByAction('modal-usulan', {
                     schoolId: h.schoolId,
+                    buildingId: h.buildingId || '',
                     title: `Rehabilitasi ${h.category === 'Rusak Berat' ? 'Berat' : 'Sedang'} ${h.buildingName}`,
                     type: h.category === 'Rusak Berat' ? 'Rehabilitasi Berat' : 'Rehabilitasi Sedang',
                     damageLevel: h.category,
                     studentsImpacted: sch?.students ? Math.round(sch.students * 0.5) : 90,
-                    budget: h.category === 'Rusak Berat' ? 450000000 : 225000000
+                    budget: autoBudget || (h.category === 'Rusak Berat' ? 450000000 : 225000000)
                 });
             } else if (act === 'workflow-proyek-from-usulan') {
                 const p = state.proposals.find(x => x.id === actBtn.dataset.id);
@@ -6600,6 +7164,37 @@ service cloud.firestore {
             } else if (act === 'open-bar-semester') {
                 const semKey = `${state.settings.tahunAnggaran}-${new Date().getMonth() < 6 ? 'S1' : 'S2'}-${isOp() ? state.sessionUser.schoolId : 'KAB'}`;
                 openBapModal('bar', semKey);
+            } else if (act === 'open-building-history') {
+                openBuildingHistoryModal(actBtn.dataset.id);
+            } else if (act === 'open-project-scurve') {
+                openProjectSCurveModal(actBtn.dataset.id);
+            } else if (act === 'gis-layer-mode') {
+                state.filters.gisLayer = actBtn.dataset.mode || 'kondisi';
+                renderActiveView();
+            } else if (act === 'toggle-gis-emergency') {
+                state.filters.gisShowEmergency = !(state.filters.gisShowEmergency !== false);
+                renderActiveView();
+            } else if (act === 'kib-opname-filter') {
+                state.filters.kibOpname = actBtn.dataset.val || '';
+                state.pagination.kibPage = 1;
+                renderActiveView();
+            } else if (act === 'open-ba-sensus') {
+                const scopeKey = isOp() ? state.sessionUser.schoolId : (state.filters.kibSchool || 'KAB');
+                openBapModal('sensus', `sensus-${state.settings.tahunAnggaran}-${scopeKey}`);
+            } else if (act === 'workflow-eliminasi-from-kib') {
+                const a = state.kibAssets.find(x => x.id === actBtn.dataset.id);
+                if (!a) return;
+                const bv = calcAssetBookValue(a);
+                openModalByAction('modal-eliminasi', {
+                    schoolId: a.schoolId,
+                    assetCode: a.code,
+                    assetName: a.name,
+                    qty: a.quantity,
+                    bookValue: bv.bookValue,
+                    reason: a.stockOpname === 'Tidak Ditemukan'
+                        ? `Hasil Sensus Aset (Stock Opname TA ${state.settings.tahunAnggaran}): Fisik aset tidak ditemukan di lokasi.`
+                        : `Hasil Sensus Aset (Stock Opname TA ${state.settings.tahunAnggaran}): Kondisi fisik rusak berat / tidak ekonomis diperbaiki.`
+                });
             } else if (act === 'open-dev-info') {
                 openModal('devInfoModal');
             } else if (act.startsWith('modal-')) {
@@ -6625,8 +7220,31 @@ service cloud.firestore {
                 } catch (err) {
                     showToast('Gagal menyimpan: ' + err.message, 'error');
                 }
+            } else if (type === 'scurve-log') {
+                const pid = form.dataset.projectId;
+                const p = state.projects.find(x => x.id === pid);
+                if (!p) return;
+                const fd = Object.fromEntries(new FormData(form).entries());
+                const actPct = Math.max(0, Math.min(100, Number(fd.actual) || 0));
+                const logDate = fd.date || new Date().toISOString().slice(0, 10);
+                const m = calcProjectSCurveMetrics(p);
+                const totalMs = Math.max(86400000, m.targetDt - m.startDt);
+                const r = Math.max(0, Math.min(1, (new Date(logDate) - m.startDt) / totalMs));
+                const planAtDate = Math.round((3 * r * r - 2 * r * r * r) * 100);
+                const nextLogs = [...(p.progressLogs || []).filter(x => x.date !== logDate), {
+                    date: logDate,
+                    plan: planAtDate,
+                    actual: actPct,
+                    note: fd.note || 'Pembaruan progres berkala',
+                    actor: state.sessionUser?.name || 'Verifikator'
+                }].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+                const status = actPct >= 100 ? 'Selesai' : 'Berjalan';
+                await saveRecord('projects', pid, { progress: actPct, status, progressLogs: nextLogs }, 'LOG_KURVA_S', 'Pagu & Konstruksi', `Log Kurva-S "${p.title}" (${logDate}): Realisasi ${actPct}% vs Rencana ${planAtDate}%.`);
+                showToast(`Log Kurva-S tersimpan (${actPct}%).`, 'success');
+                openProjectSCurveModal(pid);
             } else if (type === 'konfigurasi') {
                 const fd = Object.fromEntries(new FormData(form).entries());
+                if (fd.hsbgnPerM2 !== undefined) fd.hsbgnPerM2 = Number(fd.hsbgnPerM2) || 4500000;
                 state.settings = { ...state.settings, ...fd };
                 scheduleShardSync('master');
                 await logAudit('UBAH', 'Konfigurasi Dinas', 'Memperbarui identitas instansi & Kop Surat resmi.');
@@ -6664,7 +7282,7 @@ service cloud.firestore {
                 if (inp) { inp.value = ''; inp.focus(); }
                 renderGlobalSearch('');
             } else if (e.key === 'Escape') {
-                ['globalSearchModal', 'notifModal', 'syncQueueModal', 'devInfoModal'].forEach(closeModal);
+                ['globalSearchModal', 'notifModal', 'syncQueueModal', 'devInfoModal', 'buildingHistoryModal', 'projectSCurveModal'].forEach(closeModal);
             }
         });
 
@@ -6675,19 +7293,7 @@ service cloud.firestore {
                 return;
             }
             if (t.dataset.calc) {
-                let total = 0;
-                DAMAGE_PARTS.forEach(p => {
-                    const v = Number(document.getElementById(`calcRng-${p.id}`)?.value || 0);
-                    const lbl = document.getElementById(`calcVal-${p.id}`);
-                    if (lbl) lbl.textContent = v + '%';
-                    total += v * p.weight;
-                });
-                total = Number(total.toFixed(1));
-                const cat = total < 1 ? 'Baik' : total <= 30 ? 'Rusak Ringan' : total <= 45 ? 'Rusak Sedang' : 'Rusak Berat';
-                const pctEl = document.getElementById('calcTotalPct');
-                const bdgEl = document.getElementById('calcTotalBadge');
-                if (pctEl) pctEl.textContent = total.toFixed(1) + '%';
-                if (bdgEl) bdgEl.innerHTML = condBadge(cat);
+                updateAsesmenCalculatorPreview();
                 return;
             }
             if (t.dataset.progressId) {
@@ -6710,6 +7316,10 @@ service cloud.firestore {
 
         document.addEventListener('change', async (e) => {
             const t = e.target;
+            if (t.id === 'asesmenBuildingSelect') {
+                updateAsesmenCalculatorPreview();
+                return;
+            }
             if (t.id === 'dapodikXlsxInput' && t.files?.[0]) {
                 await handleDapodikImport(t.files[0]);
                 t.value = '';
@@ -6779,7 +7389,16 @@ service cloud.firestore {
                 const pct = Number(t.value);
                 const status = pct >= 100 ? 'Selesai' : 'Berjalan';
                 const prj = state.projects.find(x => x.id === pid);
-                await saveRecord('projects', pid, { progress: pct, status }, 'UBAH', 'Pagu & Konstruksi', `Progres "${prj?.title}" diperbarui menjadi ${pct}%.`);
+                const today = new Date().toISOString().slice(0, 10);
+                const m = prj ? calcProjectSCurveMetrics(prj) : { plannedPct: pct };
+                const nextLogs = [...(prj?.progressLogs || []).filter(x => x.date !== today), {
+                    date: today,
+                    plan: m.plannedPct,
+                    actual: pct,
+                    note: 'Pembaruan cepat via slider progres',
+                    actor: state.sessionUser?.name || 'Verifikator'
+                }].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+                await saveRecord('projects', pid, { progress: pct, status, progressLogs: nextLogs }, 'UBAH', 'Pagu & Konstruksi', `Progres "${prj?.title}" diperbarui menjadi ${pct}%.`);
                 showToast(`Progres fisik disimpan: ${pct}%`, 'success');
             }
         });
