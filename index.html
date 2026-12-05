@@ -908,6 +908,7 @@
             sessionUser: null,
             activeTab: 'beranda',
             openGroups: { g1: true, g2: true, g3: true, g4: true, g5: true, g6: true },
+            chartPanels: {},
             filters: {
                 gisJenjang: '', gisKec: '', gisLayer: 'kondisi', gisShowEmergency: true,
                 arsipSchool: '',
@@ -918,9 +919,21 @@
                 kibCat: 'ALL', kibCond: '', kibSchool: '', kibSearch: '', kibOpname: '',
                 auditSearch: '',
                 schSearch: '', schKec: '', schJenjang: '',
-                ikhtisarSearch: '', ikhtisarKec: '',
+                ikhtisarSearch: '', ikhtisarKec: '', ikhtisarJenjang: '', ikhtisarCond: '', ikhtisarSitePlan: '',
                 profilSchoolId: '', profilSearch: '', profilKec: '',
-                lapKec: '',
+                lahanSearch: '', lahanKec: '', lahanOwnership: '', lahanLegal: '', lahanCert: '',
+                asesmenSearch: '', asesmenCat: '', asesmenKec: '',
+                arsipSearch: '', arsipCat: '', arsipKec: '',
+                pemeliharaanSearch: '', pemeliharaanFund: '', pemeliharaanKec: '', pemeliharaanSort: 'date',
+                eliminasiSearch: '', eliminasiStatus: '', eliminasiKec: '', eliminasiSort: 'date',
+                usulanSearch: '', usulanStatus: '', usulanType: '', usulanDamage: '', usulanKec: '', usulanProj: '', usulanMinScore: '',
+                daruratSearch: '', daruratSeverity: '', daruratStatus: '', daruratType: '', daruratKec: '',
+                anggaranSearch: '', anggaranSource: '', anggaranStatus: '', anggaranScm: '', anggaranKec: '',
+                lapKec: '', lapJenjang: '', lapCond: '',
+                wilayahSearch: '', wilayahHasSchool: '', wilayahSort: 'kode',
+                schLocked: '', schSitePlan: '', schGis: '',
+                userSearch: '', userRole: '', userStatus: '', userKec: '',
+                auditModule: '', auditAction: '', auditRole: '',
                 printPaper: 'A4'
             },
             pagination: {
@@ -962,6 +975,7 @@
         };
 
         let chartCond = null, chartKib = null, chartKec = null, chartTrend = null, chartSCurve = null, leafletMap = null, leafletLayer = null;
+        const moduleCharts = {};
         let activeKecDetail = null, activeKecCond = 'ALL';
         let activeCrudHandler = null;
         let activeConfirmHandler = null;
@@ -2369,6 +2383,15 @@
             if (bdgEl) bdgEl.innerHTML = condBadge(cat);
             if (rabEl) rabEl.textContent = rp(estRab);
             if (formulaEl) formulaEl.textContent = `Luas ${area} m² × ${total.toFixed(1)}% × HSBGN ${rp(hsbgn)}/m²`;
+            if (moduleCharts.asesmenRadar) {
+                const vals = DAMAGE_PARTS.map(p => Number(document.getElementById(`calcRng-${p.id}`)?.value || 0));
+                const ds = moduleCharts.asesmenRadar.data.datasets[0];
+                ds.data = vals;
+                const col = total > 45 ? '#e11d48' : total > 30 ? '#f97316' : total >= 1 ? '#f59e0b' : '#10b981';
+                ds.borderColor = col;
+                ds.backgroundColor = col + '28';
+                moduleCharts.asesmenRadar.update('none');
+            }
         }
 
         function refreshIcons() {
@@ -2727,11 +2750,182 @@
             renderActiveView();
         }
 
+        function destroyModuleCharts() {
+            Object.keys(moduleCharts).forEach(k => {
+                try { moduleCharts[k]?.destroy(); } catch (e) {}
+                delete moduleCharts[k];
+            });
+        }
+
+        function isChartPanelOpen(panelKey) {
+            return state.chartPanels[panelKey] !== false;
+        }
+
+        function renderCollapsibleChartShell(panelKey, title, subtitle, innerHtml, badgeText = 'Grafik Interaktif') {
+            const open = isChartPanelOpen(panelKey);
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
+                    <div class="px-5 py-3.5 bg-slate-50/70 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#154284] shrink-0"></i>
+                                <h3 class="font-bold text-slate-900 text-xs sm:text-sm">${esc(title)}</h3>
+                                ${badgeText ? `<span class="px-2 py-0.5 rounded-full bg-[#eaf1fb] text-[#154284] text-[10px] font-bold">${esc(badgeText)}</span>` : ''}
+                            </div>
+                            ${subtitle ? `<p class="text-[11px] text-slate-500 mt-0.5">${esc(subtitle)}</p>` : ''}
+                        </div>
+                        <button type="button" data-action="toggle-chart-panel" data-panel="${esc(panelKey)}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#eaf1fb] text-slate-700 hover:text-[#154284] border border-slate-200 text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors shrink-0">
+                            <i data-lucide="${open ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+                            <span>${open ? 'Sembunyikan Grafik' : 'Tampilkan Grafik'}</span>
+                        </button>
+                    </div>
+                    <div class="${open ? 'p-5' : 'hidden'}">${innerHtml}</div>
+                </div>
+            `;
+        }
+
+        function mountModuleChart(key, canvasId, config) {
+            if (moduleCharts[key]) {
+                try { moduleCharts[key].destroy(); } catch (e) {}
+                delete moduleCharts[key];
+            }
+            const el = document.getElementById(canvasId);
+            if (!el || !window.Chart) return null;
+            const opts = {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...(config.options || {}),
+                animation: isSilentRender ? false : (config.options?.animation !== undefined ? config.options.animation : undefined)
+            };
+            moduleCharts[key] = new Chart(el.getContext('2d'), { ...config, options: opts });
+            return moduleCharts[key];
+        }
+
+        function mountGedungTypeChart() {
+            if (!isChartPanelOpen('gedung')) return;
+            const rows = BUILDING_TYPES.map(t => ({ type: t, ...analyzeBuildingTypeCoverage(t, false).stats }));
+            mountModuleChart('gedungTypes', 'chartGedungTypesCanvas', {
+                type: 'bar',
+                data: {
+                    labels: rows.map(r => r.type.replace(/^Gedung |^Bangunan |^Tempat Ibadah \/ /i, '')),
+                    datasets: [
+                        { label: 'Belum Memiliki', data: rows.map(r => r.belumCount), backgroundColor: '#e11d48', borderRadius: 4, maxBarThickness: 18 },
+                        { label: 'Kondisi Rusak', data: rows.map(r => r.rusakCount), backgroundColor: '#f59e0b', borderRadius: 4, maxBarThickness: 18 },
+                        { label: 'Kondisi Baik', data: rows.map(r => r.baikCount), backgroundColor: '#10b981', borderRadius: 4, maxBarThickness: 18 }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    interaction: { mode: 'index', intersect: false },
+                    onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                    onClick: (ev, els) => {
+                        if (!els.length) return;
+                        const picked = rows[els[0].index]?.type;
+                        if (!picked) return;
+                        state.filters.gedungType = state.filters.gedungType === picked ? '' : picked;
+                        state.filters.gedungGapMode = 'all';
+                        if (state.filters.gedungCond === 'Baik') state.filters.gedungCond = '';
+                        state.pagination.gedungPage = 1;
+                        renderActiveView();
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => rows[items[0]?.dataIndex]?.type || '',
+                                footer: () => 'Klik batang untuk melihat daftar sekolah prioritas'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
+                        y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function mountRuangTypeChart() {
+            if (!isChartPanelOpen('ruang')) return;
+            const rows = ROOM_TYPES.map(t => ({ type: t, ...analyzeRoomTypeCoverage(t, false).stats }));
+            mountModuleChart('ruangTypes', 'chartRuangTypesCanvas', {
+                type: 'bar',
+                data: {
+                    labels: rows.map(r => r.type),
+                    datasets: [
+                        { label: 'Belum Memiliki', data: rows.map(r => r.belumCount), backgroundColor: '#e11d48', borderRadius: 4, maxBarThickness: 18 },
+                        { label: 'Kondisi Rusak', data: rows.map(r => r.rusakCount), backgroundColor: '#f59e0b', borderRadius: 4, maxBarThickness: 18 },
+                        { label: 'Kondisi Baik', data: rows.map(r => r.baikCount), backgroundColor: '#10b981', borderRadius: 4, maxBarThickness: 18 }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    interaction: { mode: 'index', intersect: false },
+                    onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                    onClick: (ev, els) => {
+                        if (!els.length) return;
+                        const picked = rows[els[0].index]?.type;
+                        if (!picked) return;
+                        state.filters.ruangType = state.filters.ruangType === picked ? '' : picked;
+                        state.filters.ruangGapMode = 'all';
+                        if (state.filters.ruangCond === 'Baik') state.filters.ruangCond = '';
+                        state.pagination.ruangPage = 1;
+                        renderActiveView();
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 11, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                footer: () => 'Klik batang untuk melihat daftar sekolah prioritas'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
+                        y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function mountAsesmenRadarChart() {
+            const vals = DAMAGE_PARTS.map(p => Number(document.getElementById(`calcRng-${p.id}`)?.value || 0));
+            mountModuleChart('asesmenRadar', 'chartAsesmenRadarCanvas', {
+                type: 'radar',
+                data: {
+                    labels: ['Pondasi', 'Struktur', 'Atap', 'Dinding', 'Plafon', 'Lantai', 'Utilitas'],
+                    datasets: [{
+                        label: 'Tingkat Kerusakan (%)',
+                        data: vals,
+                        backgroundColor: 'rgba(225, 29, 72, 0.16)',
+                        borderColor: '#e11d48',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#154284',
+                        pointBorderColor: '#ffffff',
+                        pointRadius: 3.5
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { stepSize: 25, backdropColor: 'transparent', font: { size: 9 } },
+                            pointLabels: { font: { size: 10, weight: 'bold' }, color: '#334155' },
+                            grid: { color: '#e2e8f0' }
+                        }
+                    }
+                }
+            });
+        }
+
         function renderActiveView(silent = false) {
             const mainEl = document.getElementById('mainContent');
             const fn = RENDERERS[state.activeTab] || RENDERERS.beranda;
             isSilentRender = Boolean(silent);
             if (mainEl) mainEl.classList.toggle('no-view-anim', isSilentRender);
+            destroyModuleCharts();
             try {
                 fn();
                 updateNotifBell();
@@ -2817,7 +3011,7 @@
                                 <div class="text-[11px] text-slate-500">Data real-time tersinkronisasi per shard NPSN · Siap untuk audit &amp; perencanaan DAK/APBD</div>
                             </div>
                             <button type="button" data-action="export-multisheet-xlsx" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
-                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Ekspor Buku Kerja Excel (5 Sheet)
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Ekspor Buku Kerja Excel (7 Sheet)
                             </button>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -3574,6 +3768,23 @@
                             </div>
                         </div>
 
+                        ${renderCollapsibleChartShell(
+                            'profil',
+                            'Ringkasan Visual Kondisi Bangunan & Aset KIB Sekolah',
+                            `Profil analitik khusus ${s.name} (NPSN ${s.npsn})`,
+                            `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-5 flex flex-col">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Sebaran Kondisi Gedung (${blds.length} Unit)</div>
+                                    <div class="relative h-[200px]"><canvas id="chartProfilCondCanvas"></canvas></div>
+                                </div>
+                                <div class="lg:col-span-7 flex flex-col">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Nilai Aset KIB A–F (Juta Rupiah)</div>
+                                    <div class="relative h-[200px]"><canvas id="chartProfilKibCanvas"></canvas></div>
+                                </div>
+                            </div>`,
+                            'Analitik Sekolah'
+                        )}
+
                         <!-- DAFTAR BANGUNAN DI SEKOLAH INI -->
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
                             <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
@@ -3610,31 +3821,100 @@
                         </div>
                     </div>
                 `;
+
+                if (isChartPanelOpen('profil')) {
+                    const pCondLabels = ['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'];
+                    const pCondData = pCondLabels.map(c => blds.filter(b => b.condition === c).length);
+                    mountModuleChart('profilCond', 'chartProfilCondCanvas', {
+                        type: 'doughnut',
+                        data: {
+                            labels: pCondLabels,
+                            datasets: [{ data: pCondData, backgroundColor: ['#10b981', '#f59e0b', '#f97316', '#e11d48'], borderWidth: 2, borderColor: '#ffffff' }]
+                        },
+                        options: {
+                            cutout: '62%',
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } } }
+                        }
+                    });
+
+                    const pKibCats = ['KIB A', 'KIB B', 'KIB C', 'KIB D', 'KIB E', 'KIB F'];
+                    const pKibVals = pKibCats.map(c => Number((kibs.filter(k => k.category === c).reduce((acc, a) => acc + (Number(a.value) || 0), 0) / 1e6).toFixed(1)));
+                    mountModuleChart('profilKib', 'chartProfilKibCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: pKibCats,
+                            datasets: [{ label: 'Nilai (Juta Rp)', data: pKibVals, backgroundColor: '#154284', borderRadius: 6, maxBarThickness: 36 }]
+                        },
+                        options: {
+                            plugins: { legend: { display: false } },
+                            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                        }
+                    });
+                }
             },
 
-            // 3. IKHTISAR FASILITAS
+            // 3. IKHTISAR FASILITAS (DENGAN FILTER INTERAKTIF LENGKAP)
             ikhtisar() {
-                let schools = scopedSchools();
-                const kecs = [...new Set(state.schools.map(s => s.kecamatan).filter(Boolean))].sort();
-                if (!isOp() && state.filters.ikhtisarKec) schools = schools.filter(s => s.kecamatan === state.filters.ikhtisarKec);
+                const baseSchools = scopedSchools();
+                const kecs = [...new Set(baseSchools.map(s => s.kecamatan).filter(Boolean))].sort();
+                let preCond = [...baseSchools];
+                if (!isOp() && !isVerifKec() && state.filters.ikhtisarKec) preCond = preCond.filter(s => s.kecamatan === state.filters.ikhtisarKec);
+                if (!isOp() && state.filters.ikhtisarJenjang) preCond = preCond.filter(s => s.jenjang === state.filters.ikhtisarJenjang);
+                if (state.filters.ikhtisarSitePlan === 'ada') preCond = preCond.filter(s => Boolean(getSchoolSitePlan(s.id)));
+                else if (state.filters.ikhtisarSitePlan === 'belum') preCond = preCond.filter(s => !getSchoolSitePlan(s.id));
                 if (state.filters.ikhtisarSearch.trim()) {
                     const q = state.filters.ikhtisarSearch.toLowerCase();
-                    schools = schools.filter(s => `${s.name} ${s.npsn} ${s.kecamatan} ${s.address || ''}`.toLowerCase().includes(q));
+                    preCond = preCond.filter(s => `${s.name} ${s.npsn} ${s.kecamatan} ${s.principal || ''} ${s.address || ''}`.toLowerCase().includes(q));
                 }
+
+                const condCounts = { 'Rusak Berat': 0, 'Rusak Sedang': 0, 'Rusak Ringan': 0, 'Baik': 0 };
+                preCond.forEach(s => {
+                    const w = schoolWorstCondition(s.id);
+                    if (condCounts[w] !== undefined) condCounts[w]++;
+                });
+
+                let schools = state.filters.ikhtisarCond
+                    ? preCond.filter(s => schoolWorstCondition(s.id) === state.filters.ikhtisarCond)
+                    : preCond;
+
+                const hasActive = Boolean(state.filters.ikhtisarSearch || state.filters.ikhtisarKec || state.filters.ikhtisarJenjang || state.filters.ikhtisarCond || state.filters.ikhtisarSitePlan);
                 const totalMatched = schools.length;
                 const displayed = schools.slice(0, 36);
                 const canEditSp = (isAdmin() || isOp()) && !isMySchoolLocked();
+                const curCond = state.filters.ikhtisarCond || '';
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        ${!isOp() ? `<div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
-                                <input type="text" data-filter="ikhtisarSearch" value="${esc(state.filters.ikhtisarSearch)}" placeholder="Cari nama sekolah, NPSN, alamat..." class="flex-1 min-w-[180px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                                ${!isVerifKec() ? `<select data-filter="ikhtisarKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
-                                    <option value="">Semua Kecamatan (${kecs.length})</option>
-                                    ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.ikhtisarKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
-                                </select>` : ''}
+                        ${!isOp() ? `<div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+                                    <input type="text" data-filter="ikhtisarSearch" value="${esc(state.filters.ikhtisarSearch)}" placeholder="Cari nama sekolah, NPSN, alamat..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    <select data-filter="ikhtisarJenjang" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Jenjang</option>
+                                        ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.ikhtisarJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
+                                    </select>
+                                    ${!isVerifKec() ? `<select data-filter="ikhtisarKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan (${kecs.length})</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.ikhtisarKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    <select data-filter="ikhtisarSitePlan" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Site Plan</option>
+                                        <option value="ada" ${state.filters.ikhtisarSitePlan === 'ada' ? 'selected' : ''}>Sudah Ada Site Plan</option>
+                                        <option value="belum" ${state.filters.ikhtisarSitePlan === 'belum' ? 'selected' : ''}>Belum Ada Site Plan</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs text-slate-500">
+                                    <span>Menampilkan <strong class="text-slate-900">${displayed.length}</strong> dari <strong>${totalMatched}</strong> sekolah</span>
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="ikhtisarSearch,ikhtisarKec,ikhtisarJenjang,ikhtisarCond,ikhtisarSitePlan" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">Reset</button>` : ''}
+                                </div>
                             </div>
-                            <div class="text-xs text-slate-500">Menampilkan <strong class="text-slate-900">${displayed.length}</strong> dari <strong>${totalMatched}</strong> sekolah</div>
+                            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 text-[11px]">
+                                <button type="button" data-action="set-filter" data-key="ikhtisarCond" data-val="" class="px-3 py-1 rounded-xl font-bold transition-colors ${curCond === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua Kondisi (${preCond.length})</button>
+                                <button type="button" data-action="set-filter" data-key="ikhtisarCond" data-val="Rusak Berat" class="px-3 py-1 rounded-xl font-bold transition-colors ${curCond === 'Rusak Berat' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Rusak Berat (${condCounts['Rusak Berat']})</button>
+                                <button type="button" data-action="set-filter" data-key="ikhtisarCond" data-val="Rusak Sedang" class="px-3 py-1 rounded-xl font-bold transition-colors ${curCond === 'Rusak Sedang' ? 'bg-orange-500 text-white' : 'bg-orange-50 text-orange-700 hover:bg-orange-100'}">Rusak Sedang (${condCounts['Rusak Sedang']})</button>
+                                <button type="button" data-action="set-filter" data-key="ikhtisarCond" data-val="Rusak Ringan" class="px-3 py-1 rounded-xl font-bold transition-colors ${curCond === 'Rusak Ringan' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Rusak Ringan (${condCounts['Rusak Ringan']})</button>
+                                <button type="button" data-action="set-filter" data-key="ikhtisarCond" data-val="Baik" class="px-3 py-1 rounded-xl font-bold transition-colors ${curCond === 'Baik' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Baik (${condCounts['Baik']})</button>
+                            </div>
                         </div>` : ''}
                         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                         ${displayed.map(s => {
@@ -3682,9 +3962,41 @@
                 `;
             },
 
-            // 4. BIDANG & LAHAN (LEGALITAS SERTIFIKAT + STATUS SENGKETA + IMPOR DAPODIK)
+            // 4. BIDANG & LAHAN (LEGALITAS SERTIFIKAT + FILTER INTERAKTIF + IMPOR DAPODIK)
             lahan() {
-                const list = scopedList(state.lands);
+                const allScoped = scopedList(state.lands);
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+                const normLegal = (l) => l.legalStatus || 'Aman / Bersertifikat';
+
+                let preLegal = [...allScoped];
+                if (!isOp() && !isVerifKec() && state.filters.lahanKec) {
+                    preLegal = preLegal.filter(l => getSchool(l.schoolId)?.kecamatan === state.filters.lahanKec);
+                }
+                if (state.filters.lahanOwnership) {
+                    preLegal = preLegal.filter(l => l.ownership === state.filters.lahanOwnership);
+                }
+                if (state.filters.lahanCert === 'ada') preLegal = preLegal.filter(l => Boolean(l.certImageUrl));
+                else if (state.filters.lahanCert === 'belum') preLegal = preLegal.filter(l => !l.certImageUrl);
+                if (state.filters.lahanSearch.trim()) {
+                    const q = state.filters.lahanSearch.toLowerCase();
+                    preLegal = preLegal.filter(l => {
+                        const s = getSchool(l.schoolId);
+                        return `${l.name} ${l.certNo || ''} ${l.ownership || ''} ${s?.name || ''} ${s?.npsn || ''} ${s?.kecamatan || ''}`.toLowerCase().includes(q);
+                    });
+                }
+
+                const cntAman = preLegal.filter(l => normLegal(l) === 'Aman / Bersertifikat').length;
+                const cntBpn = preLegal.filter(l => normLegal(l) === 'Proses BPN').length;
+                const cntSengketa = preLegal.filter(l => normLegal(l) === 'Sengketa / Bermasalah').length;
+
+                const list = state.filters.lahanLegal
+                    ? preLegal.filter(l => normLegal(l) === state.filters.lahanLegal)
+                    : preLegal;
+
+                const totalArea = list.reduce((s, x) => s + (Number(x.area) || 0), 0);
+                const totalVal = list.reduce((s, x) => s + (Number(x.value) || 0), 0);
+                const hasActive = Boolean(state.filters.lahanSearch || state.filters.lahanKec || state.filters.lahanOwnership || state.filters.lahanLegal || state.filters.lahanCert);
+                const curLegal = state.filters.lahanLegal || '';
                 const canEdit = isAdmin() || isOp();
                 const legalBadge = (st) => {
                     const v = st || 'Aman / Bersertifikat';
@@ -3693,16 +4005,60 @@
                         : 'bg-emerald-50 text-emerald-700 border-emerald-200';
                     return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${cls}">${esc(v)}</span>`;
                 };
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Total Bidang Lahan: <strong class="text-slate-900">${list.length} Bidang (${list.reduce((s,x)=>s+(Number(x.area)||0),0).toLocaleString('id-ID')} m²)</strong></div>
-                            ${canEdit ? `<div class="flex flex-wrap items-center gap-2">
-                                <button type="button" data-action="import-dapodik-xlsx" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-up" class="w-3.5 h-3.5"></i>Impor Sarpras Dapodik (.xlsx)</button>
-                                <input type="file" id="dapodikXlsxInput" accept=".xlsx,.xls" class="hidden">
-                                <button type="button" data-action="modal-lahan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Lahan</button>
-                            </div>` : ''}
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="lahanSearch" value="${esc(state.filters.lahanSearch)}" placeholder="Cari lahan, no. sertifikat, sekolah, NPSN..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="lahanKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.lahanKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    <select data-filter="lahanOwnership" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Status Hak</option>
+                                        ${['Hak Pakai Pemkab', 'Hibah Desa', 'Wakaf', 'Pinjam Pakai'].map(o => `<option value="${o}" ${state.filters.lahanOwnership === o ? 'selected' : ''}>${o}</option>`).join('')}
+                                    </select>
+                                    <select data-filter="lahanCert" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Lampiran</option>
+                                        <option value="ada" ${state.filters.lahanCert === 'ada' ? 'selected' : ''}>Ada Scan Sertifikat</option>
+                                        <option value="belum" ${state.filters.lahanCert === 'belum' ? 'selected' : ''}>Belum Ada Scan</option>
+                                    </select>
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="lahanSearch,lahanKec,lahanOwnership,lahanLegal,lahanCert" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                ${canEdit ? `<div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" data-action="import-dapodik-xlsx" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-up" class="w-3.5 h-3.5"></i>Impor Sarpras Dapodik (.xlsx)</button>
+                                    <input type="file" id="dapodikXlsxInput" accept=".xlsx,.xls" class="hidden">
+                                    <button type="button" data-action="modal-lahan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Lahan</button>
+                                </div>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-action="set-filter" data-key="lahanLegal" data-val="" class="px-3 py-1 rounded-xl font-bold transition-colors ${curLegal === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua (${preLegal.length})</button>
+                                    <button type="button" data-action="set-filter" data-key="lahanLegal" data-val="Aman / Bersertifikat" class="px-3 py-1 rounded-xl font-bold transition-colors ${curLegal === 'Aman / Bersertifikat' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Aman / Bersertifikat (${cntAman})</button>
+                                    <button type="button" data-action="set-filter" data-key="lahanLegal" data-val="Proses BPN" class="px-3 py-1 rounded-xl font-bold transition-colors ${curLegal === 'Proses BPN' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Proses BPN (${cntBpn})</button>
+                                    <button type="button" data-action="set-filter" data-key="lahanLegal" data-val="Sengketa / Bermasalah" class="px-3 py-1 rounded-xl font-bold transition-colors ${curLegal === 'Sengketa / Bermasalah' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Sengketa (${cntSengketa})</button>
+                                </div>
+                                <div class="text-xs text-slate-600">Hasil: <strong class="text-slate-900">${list.length} Bidang</strong> · Luas: <strong class="text-slate-900">${totalArea.toLocaleString('id-ID')} m²</strong> · Nilai: <strong class="text-[#154284]">${rpCompact(totalVal)}</strong></div>
+                            </div>
                         </div>
+                        ${renderCollapsibleChartShell(
+                            'lahan',
+                            'Analisis Legalitas & Luas Bidang Lahan',
+                            'Klik irisan legalitas atau batang status hak untuk menyaring tabel lahan secara instan',
+                            `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-5">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Proporsi Status Legalitas (${list.length} Bidang)</div>
+                                    <div class="relative h-[210px]"><canvas id="chartLahanLegalCanvas"></canvas></div>
+                                </div>
+                                <div class="lg:col-span-7">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Total Luas Lahan (m²) per Status Hak</div>
+                                    <div class="relative h-[210px]"><canvas id="chartLahanOwnCanvas"></canvas></div>
+                                </div>
+                            </div>`,
+                            'Klik untuk Filter'
+                        )}
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
@@ -3728,12 +4084,56 @@
                                                 <button type="button" data-action="delete-record" data-col="lands" data-id="${l.id}" data-mod="Bidang & Lahan" data-label="${esc(l.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                                             </td>` : ''}
                                         </tr>`;
-                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Belum ada data lahan.</td></tr>`}
+                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tidak ada data lahan yang sesuai filter.</td></tr>`}
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 `;
+
+                if (isChartPanelOpen('lahan')) {
+                    const legalKeys = ['Aman / Bersertifikat', 'Proses BPN', 'Sengketa / Bermasalah'];
+                    const legalData = legalKeys.map(k => list.filter(l => normLegal(l) === k).length);
+                    mountModuleChart('lahanLegal', 'chartLahanLegalCanvas', {
+                        type: 'doughnut',
+                        data: {
+                            labels: legalKeys,
+                            datasets: [{ data: legalData, backgroundColor: ['#10b981', '#f59e0b', '#e11d48'], borderWidth: 2, borderColor: '#ffffff' }]
+                        },
+                        options: {
+                            cutout: '62%',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = legalKeys[els[0].index];
+                                state.filters.lahanLegal = state.filters.lahanLegal === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } } }
+                        }
+                    });
+
+                    const ownKeys = ['Hak Pakai Pemkab', 'Hibah Desa', 'Wakaf', 'Pinjam Pakai'];
+                    const ownAreas = ownKeys.map(o => list.filter(l => l.ownership === o).reduce((sum, l) => sum + (Number(l.area) || 0), 0));
+                    mountModuleChart('lahanOwn', 'chartLahanOwnCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: ownKeys,
+                            datasets: [{ label: 'Luas (m²)', data: ownAreas, backgroundColor: '#154284', hoverBackgroundColor: '#1d56a8', borderRadius: 8, maxBarThickness: 42 }]
+                        },
+                        options: {
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = ownKeys[els[0].index];
+                                state.filters.lahanOwnership = state.filters.lahanOwnership === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: { legend: { display: false } },
+                            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                        }
+                    });
+                }
             },
 
             // 5. GEDUNG & FISIK (DENGAN JENIS BANGUNAN, ANALISIS KESENJANGAN SEKOLAH & PAGINASI)
@@ -3812,6 +4212,13 @@
                                 </div>
                             </div>
 
+                            ${renderCollapsibleChartShell(
+                                'gedung',
+                                'Grafik Ketersediaan & Kondisi per 10 Jenis Bangunan',
+                                'Perbandingan sekolah Belum Memiliki, Kondisi Rusak, dan Kondisi Baik · Klik batang untuk langsung memfilter jenis bangunan',
+                                `<div class="relative h-[300px]"><canvas id="chartGedungTypesCanvas"></canvas></div>`,
+                                'Klik Batang → Filter Sekolah'
+                            )}
                             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                                 <table class="w-full text-left border-collapse text-xs">
                                     <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
@@ -3871,6 +4278,7 @@
                             </div>
                         </div>
                     `;
+                    mountGedungTypeChart();
                     return;
                 }
 
@@ -3906,6 +4314,13 @@
                             </div>
                             ${canEdit ? `<button type="button" data-action="modal-gedung" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Gedung</button>` : ''}
                         </div>
+                        ${renderCollapsibleChartShell(
+                                'gedung',
+                                'Grafik Ketersediaan & Kondisi per 10 Jenis Bangunan',
+                                'Perbandingan sekolah Belum Memiliki, Kondisi Rusak, dan Kondisi Baik · Klik batang untuk langsung memfilter jenis bangunan',
+                                `<div class="relative h-[300px]"><canvas id="chartGedungTypesCanvas"></canvas></div>`,
+                                'Klik Batang → Filter Sekolah'
+                            )}
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
@@ -3937,6 +4352,7 @@
                         </div>
                     </div>
                 `;
+                mountGedungTypeChart();
             },
 
             // 6. UNIT RUANG (DENGAN JENIS RUANG, ANALISIS KESENJANGAN SEKOLAH & PAGINASI)
@@ -4015,6 +4431,13 @@
                                 </div>
                             </div>
 
+                            ${renderCollapsibleChartShell(
+                                'ruang',
+                                'Grafik Ketersediaan & Kondisi per 10 Jenis Ruang',
+                                'Perbandingan sekolah Belum Memiliki, Kondisi Rusak, dan Kondisi Baik · Klik batang untuk langsung memfilter jenis ruang',
+                                `<div class="relative h-[300px]"><canvas id="chartRuangTypesCanvas"></canvas></div>`,
+                                'Klik Batang → Filter Sekolah'
+                            )}
                             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                                 <table class="w-full text-left border-collapse text-xs">
                                     <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
@@ -4074,6 +4497,7 @@
                             </div>
                         </div>
                     `;
+                    mountRuangTypeChart();
                     return;
                 }
 
@@ -4114,6 +4538,13 @@
                                 <button type="button" data-action="modal-ruang" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Ruang</button>
                             </div>` : ''}
                         </div>
+                        ${renderCollapsibleChartShell(
+                                'ruang',
+                                'Grafik Ketersediaan & Kondisi per 10 Jenis Ruang',
+                                'Perbandingan sekolah Belum Memiliki, Kondisi Rusak, dan Kondisi Baik · Klik batang untuk langsung memfilter jenis ruang',
+                                `<div class="relative h-[300px]"><canvas id="chartRuangTypesCanvas"></canvas></div>`,
+                                'Klik Batang → Filter Sekolah'
+                            )}
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
@@ -4141,12 +4572,38 @@
                         </div>
                     </div>
                 `;
+                mountRuangTypeChart();
             },
 
-            // 7. ASESMEN KERUSAKAN (KALKULATOR 7 KOMPONEN + ESTIMASI RAB HSBGN)
+            // 7. ASESMEN KERUSAKAN (KALKULATOR 7 KOMPONEN + FILTER RIWAYAT & ESTIMASI RAB HSBGN)
             asesmen() {
                 const blds = scopedList(state.buildings);
-                const hist = [...scopedList(state.assessments)].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+                let preCat = [...scopedList(state.assessments)].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                if (!isOp() && !isVerifKec() && state.filters.asesmenKec) {
+                    preCat = preCat.filter(h => getSchool(h.schoolId)?.kecamatan === state.filters.asesmenKec);
+                }
+                if (state.filters.asesmenSearch.trim()) {
+                    const q = state.filters.asesmenSearch.toLowerCase();
+                    preCat = preCat.filter(h => {
+                        const s = getSchool(h.schoolId);
+                        return `${h.buildingName || ''} ${h.assessor || ''} ${h.category || ''} ${s?.name || ''} ${s?.npsn || ''}`.toLowerCase().includes(q);
+                    });
+                }
+                const cntCat = { 'Rusak Berat': 0, 'Rusak Sedang': 0, 'Rusak Ringan': 0, 'Baik': 0 };
+                preCat.forEach(h => { if (cntCat[h.category] !== undefined) cntCat[h.category]++; });
+
+                const hist = state.filters.asesmenCat
+                    ? preCat.filter(h => h.category === state.filters.asesmenCat)
+                    : preCat;
+                const totalEstRab = hist.reduce((sum, h) => {
+                    const bld = state.buildings.find(x => x.id === h.buildingId);
+                    const areaVal = Number(h.area || bld?.area || 0);
+                    return sum + (Number(h.estimatedRab) || calcRehabRab(areaVal, h.totalPct, h.hsbgnPerM2));
+                }, 0);
+                const curCat = state.filters.asesmenCat || '';
+                const hasActive = Boolean(state.filters.asesmenSearch || state.filters.asesmenCat || state.filters.asesmenKec);
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 animate-view">
                         <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-5">
@@ -4174,6 +4631,13 @@
                                     </div>
                                 `).join('')}
                             </div>
+                            <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold text-slate-700">Radar Profil Kerusakan 7 Komponen (Real-Time)</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-[#eaf1fb] text-[#154284] text-[10px] font-bold">Sinkron Slider</span>
+                                </div>
+                                <div class="relative h-[220px]"><canvas id="chartAsesmenRadarCanvas"></canvas></div>
+                            </div>
                             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-3">
                                     <div>
@@ -4196,9 +4660,29 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
-                            <h3 class="font-bold text-slate-900 text-sm">Riwayat Hasil Asesmen (${hist.length})</h3>
-                            <div class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+                        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-bold text-slate-900 text-sm">Riwayat Hasil Asesmen (${hist.length})</h3>
+                                <span class="text-[11px] font-bold text-[#154284]">Total RAB: ${rpCompact(totalEstRab)}</span>
+                            </div>
+                            <div class="space-y-2 pb-2 border-b border-slate-100">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <input type="text" data-filter="asesmenSearch" value="${esc(state.filters.asesmenSearch)}" placeholder="Cari gedung, sekolah, asesor..." class="flex-1 min-w-[130px] px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="asesmenKec" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kec.</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.asesmenKec === k ? 'selected' : ''}>${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="asesmenSearch,asesmenCat,asesmenKec" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">Reset</button>` : ''}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1 text-[10px]">
+                                    <button type="button" data-action="set-filter" data-key="asesmenCat" data-val="" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curCat === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua (${preCat.length})</button>
+                                    <button type="button" data-action="set-filter" data-key="asesmenCat" data-val="Rusak Berat" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curCat === 'Rusak Berat' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Berat (${cntCat['Rusak Berat']})</button>
+                                    <button type="button" data-action="set-filter" data-key="asesmenCat" data-val="Rusak Sedang" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curCat === 'Rusak Sedang' ? 'bg-orange-500 text-white' : 'bg-orange-50 text-orange-700 hover:bg-orange-100'}">Sedang (${cntCat['Rusak Sedang']})</button>
+                                    <button type="button" data-action="set-filter" data-key="asesmenCat" data-val="Rusak Ringan" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curCat === 'Rusak Ringan' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Ringan (${cntCat['Rusak Ringan']})</button>
+                                    <button type="button" data-action="set-filter" data-key="asesmenCat" data-val="Baik" class="px-2.5 py-1 rounded-lg font-bold transition-colors ${curCat === 'Baik' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Baik (${cntCat['Baik']})</button>
+                                </div>
+                            </div>
+                            <div class="divide-y divide-slate-100 max-h-[480px] overflow-y-auto">
                                 ${hist.map(h => {
                                     const s = getSchool(h.schoolId);
                                     const bld = state.buildings.find(x => x.id === h.buildingId);
@@ -4221,18 +4705,36 @@
                                             </div>
                                         </div>
                                     </div>`;
-                                }).join('') || `<div class="py-8 text-center text-xs text-slate-400">Belum ada riwayat asesmen.</div>`}
+                                }).join('') || `<div class="py-8 text-center text-xs text-slate-400">Tidak ada riwayat asesmen yang sesuai filter.</div>`}
                             </div>
                         </div>
                     </div>
                 `;
+                mountAsesmenRadarChart();
                 updateAsesmenCalculatorPreview();
             },
 
-            // 8. ARSIP VISUAL (GALERI + LAZY-LOADING SHARD PER SEKOLAH + LIGHTBOX)
+            // 8. ARSIP VISUAL (GALERI + LAZY-LOADING + FILTER INTERAKTIF + LIGHTBOX)
             arsip() {
-                let list = scopedList(state.galleries);
-                if (!isOp() && state.filters.arsipSchool) list = list.filter(g => g.schoolId === state.filters.arsipSchool);
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+                let preCat = scopedList(state.galleries);
+                if (!isOp() && state.filters.arsipSchool) preCat = preCat.filter(g => g.schoolId === state.filters.arsipSchool);
+                if (!isOp() && !isVerifKec() && state.filters.arsipKec) {
+                    preCat = preCat.filter(g => getSchool(g.schoolId)?.kecamatan === state.filters.arsipKec);
+                }
+                if (state.filters.arsipSearch.trim()) {
+                    const q = state.filters.arsipSearch.toLowerCase();
+                    preCat = preCat.filter(g => {
+                        const s = getSchool(g.schoolId);
+                        return `${g.title} ${g.category || ''} ${g.caption || ''} ${s?.name || ''} ${s?.npsn || ''}`.toLowerCase().includes(q);
+                    });
+                }
+                const arsipCats = ['Kerusakan Fisik', 'Bangunan Baik', 'Progres Proyek', 'Inventaris KIB'];
+                const catCounts = Object.fromEntries(arsipCats.map(c => [c, preCat.filter(g => g.category === c).length]));
+                const list = state.filters.arsipCat ? preCat.filter(g => g.category === state.filters.arsipCat) : preCat;
+                const curCat = state.filters.arsipCat || '';
+                const hasActive = Boolean(state.filters.arsipSchool || state.filters.arsipKec || state.filters.arsipSearch || state.filters.arsipCat);
+
                 const unloadedGals = !isOp() ? getUnloadedRemoteGalleryShards() : [];
                 const lazyBarHtml = isLoadingGallery
                     ? `<div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 text-[#154284] text-xs font-semibold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#154284] animate-ping"></span><span>Sedang mengunduh arsip foto dari Firestore (Lazy-Load)...</span></div>`
@@ -4244,15 +4746,29 @@
                         : '';
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-2">
-                                ${!isOp() ? `<select data-filter="arsipSchool" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 max-w-xs">
-                                    <option value="">Semua Sekolah (Termuat)</option>
-                                    ${scopedSchools().map(s => `<option value="${s.id}" ${state.filters.arsipSchool === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
-                                </select>` : ''}
-                                <span class="text-xs text-slate-600">Total: <strong>${list.length} Foto</strong></span>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="arsipSearch" value="${esc(state.filters.arsipSearch)}" placeholder="Cari judul foto, keterangan, sekolah..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="arsipKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.arsipKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    ${!isOp() ? `<select data-filter="arsipSchool" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 max-w-xs">
+                                        <option value="">Semua Sekolah (Termuat)</option>
+                                        ${scopedSchools().map(s => `<option value="${s.id}" ${state.filters.arsipSchool === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+                                    </select>` : ''}
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="arsipSearch,arsipSchool,arsipKec,arsipCat" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                <button type="button" data-action="modal-arsip" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5"></i>Unggah Foto</button>
                             </div>
-                            <button type="button" data-action="modal-arsip" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5"></i>Unggah Foto</button>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-action="set-filter" data-key="arsipCat" data-val="" class="px-3 py-1 rounded-xl font-bold transition-colors ${curCat === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua (${preCat.length})</button>
+                                    ${arsipCats.map(c => `<button type="button" data-action="set-filter" data-key="arsipCat" data-val="${esc(c)}" class="px-3 py-1 rounded-xl font-bold transition-colors ${curCat === c ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${esc(c)} (${catCounts[c]})</button>`).join('')}
+                                </div>
+                                <span class="text-xs text-slate-600">Menampilkan: <strong>${list.length} Foto</strong></span>
+                            </div>
                         </div>
                         ${lazyBarHtml}
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -4278,23 +4794,83 @@
                                         </div>
                                     </div>
                                 `;
-                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Belum ada foto dokumentasi.</div>`}
+                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Tidak ada foto dokumentasi yang sesuai filter.</div>`}
                         </div>
                     </div>
                 `;
             },
 
-            // 8B. LOG PEMELIHARAAN BERKALA (DANA BOS)
+            // 8B. LOG PEMELIHARAAN BERKALA (DANA BOS + FILTER INTERAKTIF)
             pemeliharaan() {
-                const list = [...scopedList(state.maintenances || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+                const fundSources = ['BOS Reguler', 'BOS Kinerja', 'Komite / Swadaya', 'APBD Pemeliharaan'];
+                let preFund = [...scopedList(state.maintenances || [])];
+                if (!isOp() && !isVerifKec() && state.filters.pemeliharaanKec) {
+                    preFund = preFund.filter(m => getSchool(m.schoolId)?.kecamatan === state.filters.pemeliharaanKec);
+                }
+                if (state.filters.pemeliharaanSearch.trim()) {
+                    const q = state.filters.pemeliharaanSearch.toLowerCase();
+                    preFund = preFund.filter(m => {
+                        const s = getSchool(m.schoolId);
+                        return `${m.buildingName || ''} ${m.workType || ''} ${m.fundSource || ''} ${m.notes || ''} ${s?.name || ''} ${s?.npsn || ''}`.toLowerCase().includes(q);
+                    });
+                }
+                const fundCounts = Object.fromEntries(fundSources.map(f => [f, preFund.filter(m => m.fundSource === f).length]));
+                let list = state.filters.pemeliharaanFund ? preFund.filter(m => m.fundSource === state.filters.pemeliharaanFund) : preFund;
+
+                if (state.filters.pemeliharaanSort === 'cost_desc') {
+                    list.sort((a, b) => (Number(b.cost) || 0) - (Number(a.cost) || 0));
+                } else {
+                    list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                }
+
                 const totalCost = list.reduce((s, m) => s + (Number(m.cost) || 0), 0);
+                const curFund = state.filters.pemeliharaanFund || '';
+                const hasActive = Boolean(state.filters.pemeliharaanSearch || state.filters.pemeliharaanKec || state.filters.pemeliharaanFund || (state.filters.pemeliharaanSort && state.filters.pemeliharaanSort !== 'date'));
                 const canEdit = isAdmin() || isOp();
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Total Pemeliharaan Rutin BOS: <strong class="text-slate-900">${list.length} Kegiatan</strong> · Total Biaya: <strong class="text-[#154284]">${rp(totalCost)}</strong></div>
-                            ${canEdit ? `<button type="button" data-action="modal-pemeliharaan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Catat Pemeliharaan BOS</button>` : ''}
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="pemeliharaanSearch" value="${esc(state.filters.pemeliharaanSearch)}" placeholder="Cari objek gedung, pekerjaan, sekolah..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="pemeliharaanKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.pemeliharaanKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    <select data-filter="pemeliharaanSort" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="date" ${state.filters.pemeliharaanSort !== 'cost_desc' ? 'selected' : ''}>Urut: Terbaru</option>
+                                        <option value="cost_desc" ${state.filters.pemeliharaanSort === 'cost_desc' ? 'selected' : ''}>Urut: Biaya Terbesar</option>
+                                    </select>
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="pemeliharaanSearch,pemeliharaanKec,pemeliharaanFund" data-defaults='{"pemeliharaanSort":"date"}' class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                ${canEdit ? `<button type="button" data-action="modal-pemeliharaan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Catat Pemeliharaan BOS</button>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-action="set-filter" data-key="pemeliharaanFund" data-val="" class="px-3 py-1 rounded-xl font-bold transition-colors ${curFund === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua (${preFund.length})</button>
+                                    ${fundSources.map(f => `<button type="button" data-action="set-filter" data-key="pemeliharaanFund" data-val="${esc(f)}" class="px-3 py-1 rounded-xl font-bold transition-colors ${curFund === f ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">${esc(f)} (${fundCounts[f]})</button>`).join('')}
+                                </div>
+                                <div class="text-xs text-slate-600">Hasil: <strong class="text-slate-900">${list.length} Kegiatan</strong> · Total Biaya: <strong class="text-[#154284]">${rp(totalCost)}</strong></div>
+                            </div>
                         </div>
+                        ${renderCollapsibleChartShell(
+                            'pemeliharaan',
+                            'Grafik Serapan Biaya Pemeliharaan & Proporsi Sumber Dana',
+                            'Menampilkan tren belanja pemeliharaan rutin per bulan serta distribusi biaya berdasarkan sumber dana',
+                            `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-7">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Tren Serapan Biaya per Bulan (Juta Rp)</div>
+                                    <div class="relative h-[210px]"><canvas id="chartPemMonthCanvas"></canvas></div>
+                                </div>
+                                <div class="lg:col-span-5">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Proporsi Biaya per Sumber Dana (Klik untuk Filter)</div>
+                                    <div class="relative h-[210px]"><canvas id="chartPemFundCanvas"></canvas></div>
+                                </div>
+                            </div>`,
+                            'Real-Time Filter'
+                        )}
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
@@ -4314,26 +4890,141 @@
                                                 <button type="button" data-action="delete-record" data-col="maintenances" data-id="${m.id}" data-mod="Pemeliharaan BOS" data-label="${esc(m.workType)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                                             </td>` : ''}
                                         </tr>`;
-                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Belum ada catatan pemeliharaan berkala Dana BOS.</td></tr>`}
+                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tidak ada catatan pemeliharaan yang sesuai filter.</td></tr>`}
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 `;
+
+                if (isChartPanelOpen('pemeliharaan')) {
+                    const monthMap = new Map();
+                    list.forEach(m => {
+                        const ym = String(m.date || '').slice(0, 7) || 'Lainnya';
+                        monthMap.set(ym, (monthMap.get(ym) || 0) + (Number(m.cost) || 0));
+                    });
+                    const months = [...monthMap.keys()].sort();
+                    mountModuleChart('pemMonth', 'chartPemMonthCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: months.length ? months : ['Belum Ada Data'],
+                            datasets: [{ label: 'Biaya (Juta Rp)', data: months.length ? months.map(k => Number((monthMap.get(k) / 1e6).toFixed(2))) : [0], backgroundColor: '#154284', borderRadius: 8, maxBarThickness: 40 }]
+                        },
+                        options: {
+                            plugins: { legend: { display: false } },
+                            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                        }
+                    });
+
+                    const fundCostData = fundSources.map(f => Number((list.filter(m => m.fundSource === f).reduce((s, x) => s + (Number(x.cost) || 0), 0) / 1e6).toFixed(2)));
+                    mountModuleChart('pemFund', 'chartPemFundCanvas', {
+                        type: 'doughnut',
+                        data: {
+                            labels: fundSources,
+                            datasets: [{ data: fundCostData, backgroundColor: ['#10b981', '#0ea5e9', '#f59e0b', '#154284'], borderWidth: 2, borderColor: '#ffffff' }]
+                        },
+                        options: {
+                            cutout: '62%',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = fundSources[els[0].index];
+                                state.filters.pemeliharaanFund = state.filters.pemeliharaanFund === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: {
+                                legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } },
+                                tooltip: { callbacks: { label: (ctx) => ` ${ctx.label}: Rp ${ctx.parsed} Jt` } }
+                            }
+                        }
+                    });
+                }
             },
 
-            // 8C. LAPORAN DARURAT / KEBENCANAAN (FOTO GPS WAJIB + NOTIF WA)
+            // 8C. LAPORAN DARURAT / KEBENCANAAN (FOTO GPS WAJIB + FILTER INTERAKTIF + NOTIF WA)
             darurat() {
-                const list = [...scopedList(state.emergencies || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+                const incidentTypes = ['Atap / Plafon Ambruk', 'Angin Kencang / Puting Beliung', 'Banjir / Genangan', 'Kebakaran', 'Retak Struktur / Gempa', 'Lainnya'];
+                let base = [...scopedList(state.emergencies || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                if (!isOp() && !isVerifKec() && state.filters.daruratKec) {
+                    base = base.filter(e => getSchool(e.schoolId)?.kecamatan === state.filters.daruratKec);
+                }
+                if (state.filters.daruratType) {
+                    base = base.filter(e => e.incidentType === state.filters.daruratType);
+                }
+                if (state.filters.daruratSearch.trim()) {
+                    const q = state.filters.daruratSearch.toLowerCase();
+                    base = base.filter(e => {
+                        const s = getSchool(e.schoolId);
+                        return `${e.title || ''} ${e.incidentType || ''} ${e.affectedRooms || ''} ${e.description || ''} ${s?.name || ''} ${s?.npsn || ''}`.toLowerCase().includes(q);
+                    });
+                }
+
+                const cntKritis = base.filter(e => e.severity === 'Kritis').length;
+                const cntTinggi = base.filter(e => e.severity === 'Tinggi').length;
+                const cntSedang = base.filter(e => e.severity === 'Sedang').length;
+                const cntOpen = base.filter(e => e.status !== 'Tertangani').length;
+                const cntDone = base.filter(e => e.status === 'Tertangani').length;
+
+                let list = base;
+                if (state.filters.daruratSeverity) list = list.filter(e => e.severity === state.filters.daruratSeverity);
+                if (state.filters.daruratStatus === 'OPEN') list = list.filter(e => e.status !== 'Tertangani');
+                else if (state.filters.daruratStatus) list = list.filter(e => e.status === state.filters.daruratStatus);
+
+                const curSev = state.filters.daruratSeverity || '';
+                const curSt = state.filters.daruratStatus || '';
+                const hasActive = Boolean(state.filters.daruratSearch || state.filters.daruratKec || state.filters.daruratType || curSev || curSt);
                 const canReport = isAdmin() || isOp() || isVerifKec();
                 const canHandle = isAdmin() || isAnyVerif();
                 const sevCls = { 'Kritis': 'bg-rose-600 text-white', 'Tinggi': 'bg-orange-500 text-white', 'Sedang': 'bg-amber-400 text-slate-950' };
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="bg-white p-4 rounded-2xl border border-rose-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-700">Total Laporan Darurat: <strong class="text-rose-700">${list.length} Laporan</strong> (${list.filter(e => e.status !== 'Tertangani').length} Belum Tertangani)</div>
-                            ${canReport ? `<button type="button" data-action="modal-darurat" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs"><i data-lucide="siren" class="w-3.5 h-3.5"></i>Buat Laporan Darurat (Foto GPS)</button>` : ''}
+                        <div class="bg-white p-4 rounded-2xl border border-rose-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="daruratSearch" value="${esc(state.filters.daruratSearch)}" placeholder="Cari judul, sekolah, ruang terdampak..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    <select data-filter="daruratType" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Jenis Kejadian</option>
+                                        ${incidentTypes.map(t => `<option value="${esc(t)}" ${state.filters.daruratType === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+                                    </select>
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="daruratKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.daruratKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="daruratSearch,daruratType,daruratKec,daruratSeverity,daruratStatus" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                ${canReport ? `<button type="button" data-action="modal-darurat" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs"><i data-lucide="siren" class="w-3.5 h-3.5"></i>Buat Laporan Darurat (Foto GPS)</button>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-rose-100 text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-action="set-filter" data-key="daruratSeverity" data-val="" class="px-2.5 py-1 rounded-xl font-bold transition-colors ${curSev === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua Tingkat (${base.length})</button>
+                                    <button type="button" data-action="set-filter" data-key="daruratSeverity" data-val="Kritis" class="px-2.5 py-1 rounded-xl font-bold transition-colors ${curSev === 'Kritis' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Kritis (${cntKritis})</button>
+                                    <button type="button" data-action="set-filter" data-key="daruratSeverity" data-val="Tinggi" class="px-2.5 py-1 rounded-xl font-bold transition-colors ${curSev === 'Tinggi' ? 'bg-orange-500 text-white' : 'bg-orange-50 text-orange-700 hover:bg-orange-100'}">Tinggi (${cntTinggi})</button>
+                                    <button type="button" data-action="set-filter" data-key="daruratSeverity" data-val="Sedang" class="px-2.5 py-1 rounded-xl font-bold transition-colors ${curSev === 'Sedang' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Sedang (${cntSedang})</button>
+                                    <span class="mx-1 text-slate-300">|</span>
+                                    <button type="button" data-action="set-filter" data-key="daruratStatus" data-val="${curSt === 'OPEN' ? '' : 'OPEN'}" class="px-2.5 py-1 rounded-xl font-bold transition-colors ${curSt === 'OPEN' ? 'bg-rose-700 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Belum Tertangani (${cntOpen})</button>
+                                    <button type="button" data-action="set-filter" data-key="daruratStatus" data-val="${curSt === 'Tertangani' ? '' : 'Tertangani'}" class="px-2.5 py-1 rounded-xl font-bold transition-colors ${curSt === 'Tertangani' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Tertangani (${cntDone})</button>
+                                </div>
+                                <div class="text-xs text-slate-600">Tampil: <strong class="text-rose-700">${list.length} Laporan</strong></div>
+                            </div>
                         </div>
+                        ${renderCollapsibleChartShell(
+                            'darurat',
+                            'Pola Kejadian Darurat & Tingkat Kegawatan',
+                            'Klik batang jenis kejadian atau irisan tingkat kegawatan untuk menyaring laporan darurat',
+                            `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-7">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Sebaran Jenis Kejadian (${list.length} Laporan)</div>
+                                    <div class="relative h-[200px]"><canvas id="chartDaruratTypeCanvas"></canvas></div>
+                                </div>
+                                <div class="lg:col-span-5">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Proporsi Tingkat Kegawatan</div>
+                                    <div class="relative h-[200px]"><canvas id="chartDaruratSevCanvas"></canvas></div>
+                                </div>
+                            </div>`,
+                            'Klik untuk Filter'
+                        )}
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             ${list.map(em => {
                                 const s = getSchool(em.schoolId);
@@ -4364,10 +5055,54 @@
                                         </div>
                                     </div>
                                 </div>`;
-                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-emerald-700 font-semibold">Tidak ada laporan darurat atau kebencanaan aktif.</div>`}
+                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Tidak ada laporan darurat yang sesuai filter.</div>`}
                         </div>
                     </div>
                 `;
+
+                if (isChartPanelOpen('darurat')) {
+                    const typeCounts = incidentTypes.map(t => list.filter(e => e.incidentType === t).length);
+                    mountModuleChart('daruratType', 'chartDaruratTypeCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: incidentTypes,
+                            datasets: [{ label: 'Jumlah Laporan', data: typeCounts, backgroundColor: '#be123c', borderRadius: 6, maxBarThickness: 20 }]
+                        },
+                        options: {
+                            indexAxis: 'y',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = incidentTypes[els[0].index];
+                                state.filters.daruratType = state.filters.daruratType === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: { legend: { display: false } },
+                            scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+                        }
+                    });
+
+                    const sevKeys = ['Kritis', 'Tinggi', 'Sedang'];
+                    const sevData = sevKeys.map(k => list.filter(e => e.severity === k).length);
+                    mountModuleChart('daruratSev', 'chartDaruratSevCanvas', {
+                        type: 'doughnut',
+                        data: {
+                            labels: sevKeys,
+                            datasets: [{ data: sevData, backgroundColor: ['#e11d48', '#f97316', '#f59e0b'], borderWidth: 2, borderColor: '#ffffff' }]
+                        },
+                        options: {
+                            cutout: '62%',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = sevKeys[els[0].index];
+                                state.filters.daruratSeverity = state.filters.daruratSeverity === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } } }
+                        }
+                    });
+                }
             },
 
             // 9. BUKU INDUK KIB (A–F + VERIFIKASI + PAGINASI + EKSPOR CSV)
@@ -4445,6 +5180,22 @@
                                 ${canEdit ? `<button type="button" data-action="modal-kib" class="px-3.5 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah KIB</button>` : ''}
                             </div>
                         </div>
+                        ${renderCollapsibleChartShell(
+                            'kib',
+                            'Visualisasi Penyusutan Aset KIB A–F & Progres Stock Opname',
+                            'Perbandingan Nilai Perolehan vs Nilai Buku (terfilter) dan status sensus fisik aset · Klik grafik untuk memfilter',
+                            `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-7">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Nilai Perolehan vs Nilai Buku per KIB (Juta Rp)</div>
+                                    <div class="relative h-[220px]"><canvas id="chartKibValCanvas"></canvas></div>
+                                </div>
+                                <div class="lg:col-span-5">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Distribusi Status Stock Opname (${cntTotalOp} Aset)</div>
+                                    <div class="relative h-[220px]"><canvas id="chartKibOpnameCanvas"></canvas></div>
+                                </div>
+                            </div>`,
+                            'Klik untuk Filter'
+                        )}
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
@@ -4502,19 +5253,133 @@
                         })()}
                     </div>
                 `;
+
+                if (isChartPanelOpen('kib')) {
+                    const kibCatsOnly = ['KIB A', 'KIB B', 'KIB C', 'KIB D', 'KIB E', 'KIB F'];
+                    const origVals = kibCatsOnly.map(c => Number((list.filter(a => a.category === c).reduce((s, a) => s + (Number(a.value) || 0), 0) / 1e6).toFixed(1)));
+                    const bookVals = kibCatsOnly.map(c => Number((list.filter(a => a.category === c).reduce((s, a) => s + calcAssetBookValue(a).bookValue, 0) / 1e6).toFixed(1)));
+                    mountModuleChart('kibVal', 'chartKibValCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: kibCatsOnly,
+                            datasets: [
+                                { label: 'Nilai Perolehan (Jt)', data: origVals, backgroundColor: '#154284', borderRadius: 6, maxBarThickness: 24 },
+                                { label: 'Nilai Buku (Jt)', data: bookVals, backgroundColor: '#10b981', borderRadius: 6, maxBarThickness: 24 }
+                            ]
+                        },
+                        options: {
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = kibCatsOnly[els[0].index];
+                                state.filters.kibCat = state.filters.kibCat === picked ? 'ALL' : picked;
+                                state.pagination.kibPage = 1;
+                                renderActiveView();
+                            },
+                            plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } } },
+                            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                        }
+                    });
+
+                    const opKeys = ['Ada–Baik', 'Ada–Rusak', 'Tidak Ditemukan', 'BELUM'];
+                    const opLabels = ['Ada–Baik', 'Ada–Rusak', 'Tidak Ditemukan', 'Belum Disensus'];
+                    mountModuleChart('kibOpname', 'chartKibOpnameCanvas', {
+                        type: 'doughnut',
+                        data: {
+                            labels: opLabels,
+                            datasets: [{ data: [cntBaikOp, cntRusakOp, cntHilangOp, cntBelumOp], backgroundColor: ['#10b981', '#f59e0b', '#e11d48', '#94a3b8'], borderWidth: 2, borderColor: '#ffffff' }]
+                        },
+                        options: {
+                            cutout: '62%',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = opKeys[els[0].index];
+                                state.filters.kibOpname = state.filters.kibOpname === picked ? '' : picked;
+                                state.pagination.kibPage = 1;
+                                renderActiveView();
+                            },
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } } }
+                        }
+                    });
+                }
             },
 
-            // 10. ELIMINASI ASET
+            // 10. ELIMINASI ASET (DENGAN FILTER INTERAKTIF)
             eliminasi() {
-                const list = scopedList(state.disposals);
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+                let preSt = [...scopedList(state.disposals)];
+                if (!isOp() && !isVerifKec() && state.filters.eliminasiKec) {
+                    preSt = preSt.filter(d => getSchool(d.schoolId)?.kecamatan === state.filters.eliminasiKec);
+                }
+                if (state.filters.eliminasiSearch.trim()) {
+                    const q = state.filters.eliminasiSearch.toLowerCase();
+                    preSt = preSt.filter(d => {
+                        const s = getSchool(d.schoolId);
+                        return `${d.assetCode || ''} ${d.assetName || ''} ${d.reason || ''} ${s?.name || ''} ${s?.npsn || ''}`.toLowerCase().includes(q);
+                    });
+                }
+                const statuses = ['Menunggu', 'Direkomendasikan Kec.', 'Disetujui', 'Ditolak'];
+                const stCounts = Object.fromEntries(statuses.map(st => [st, preSt.filter(d => d.status === st).length]));
+
+                let list = state.filters.eliminasiStatus ? preSt.filter(d => d.status === state.filters.eliminasiStatus) : preSt;
+                if (state.filters.eliminasiSort === 'value_desc') {
+                    list.sort((a, b) => (Number(b.bookValue) || 0) - (Number(a.bookValue) || 0));
+                } else {
+                    list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+                }
+
+                const totalBookVal = list.reduce((sum, d) => sum + (Number(d.bookValue) || 0), 0);
+                const curSt = state.filters.eliminasiStatus || '';
+                const hasActive = Boolean(state.filters.eliminasiSearch || state.filters.eliminasiKec || curSt || (state.filters.eliminasiSort && state.filters.eliminasiSort !== 'date'));
                 const canAdd = isAdmin() || isOp();
                 const canApprove = isAdmin() || isAnyVerif();
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Usulan Penghapusan Aset: <strong class="text-slate-900">${list.length} Berkas</strong></div>
-                            ${canAdd ? `<button type="button" data-action="modal-eliminasi" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-x-2" class="w-3.5 h-3.5"></i>Ajukan Eliminasi</button>` : ''}
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="eliminasiSearch" value="${esc(state.filters.eliminasiSearch)}" placeholder="Cari kode, nama aset, sekolah, alasan..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="eliminasiKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.eliminasiKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    <select data-filter="eliminasiSort" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="date" ${state.filters.eliminasiSort !== 'value_desc' ? 'selected' : ''}>Urut: Terbaru</option>
+                                        <option value="value_desc" ${state.filters.eliminasiSort === 'value_desc' ? 'selected' : ''}>Urut: Nilai Buku Terbesar</option>
+                                    </select>
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="eliminasiSearch,eliminasiKec,eliminasiStatus" data-defaults='{"eliminasiSort":"date"}' class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                ${canAdd ? `<button type="button" data-action="modal-eliminasi" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-x-2" class="w-3.5 h-3.5"></i>Ajukan Eliminasi</button>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-action="set-filter" data-key="eliminasiStatus" data-val="" class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua (${preSt.length})</button>
+                                    <button type="button" data-action="set-filter" data-key="eliminasiStatus" data-val="Menunggu" class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === 'Menunggu' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Menunggu (${stCounts['Menunggu']})</button>
+                                    <button type="button" data-action="set-filter" data-key="eliminasiStatus" data-val="Direkomendasikan Kec." class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === 'Direkomendasikan Kec.' ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-700 hover:bg-sky-100'}">Rekom. Kec (${stCounts['Direkomendasikan Kec.']})</button>
+                                    <button type="button" data-action="set-filter" data-key="eliminasiStatus" data-val="Disetujui" class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === 'Disetujui' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Disetujui (${stCounts['Disetujui']})</button>
+                                    <button type="button" data-action="set-filter" data-key="eliminasiStatus" data-val="Ditolak" class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === 'Ditolak' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Ditolak (${stCounts['Ditolak']})</button>
+                                </div>
+                                <div class="text-xs text-slate-600">Hasil: <strong class="text-slate-900">${list.length} Berkas</strong> · Nilai Buku: <strong class="text-[#154284]">${rpCompact(totalBookVal)}</strong></div>
+                            </div>
                         </div>
+                        ${renderCollapsibleChartShell(
+                            'eliminasi',
+                            'Ringkasan Visual Status & Nilai Buku Eliminasi Aset',
+                            'Klik status pada grafik untuk memfilter berkas penghapusan aset',
+                            `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-5">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Jumlah Berkas per Status (${list.length})</div>
+                                    <div class="relative h-[200px]"><canvas id="chartElimStatusCanvas"></canvas></div>
+                                </div>
+                                <div class="lg:col-span-7">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Total Nilai Buku per Status (Juta Rp)</div>
+                                    <div class="relative h-[200px]"><canvas id="chartElimValCanvas"></canvas></div>
+                                </div>
+                            </div>`,
+                            'Klik untuk Filter'
+                        )}
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             ${list.map(d => {
                                 const s = getSchool(d.schoolId);
@@ -4533,26 +5398,144 @@
                                         </div>
                                     </div>
                                 </div>`;
-                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Belum ada pengajuan eliminasi aset.</div>`}
+                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Tidak ada berkas eliminasi yang sesuai filter.</div>`}
                         </div>
                     </div>
                 `;
+
+                if (isChartPanelOpen('eliminasi')) {
+                    const eColors = ['#f59e0b', '#0ea5e9', '#10b981', '#e11d48'];
+                    const eCounts = statuses.map(st => list.filter(d => d.status === st).length);
+                    const eVals = statuses.map(st => Number((list.filter(d => d.status === st).reduce((s, x) => s + (Number(x.bookValue) || 0), 0) / 1e6).toFixed(2)));
+                    mountModuleChart('elimStatus', 'chartElimStatusCanvas', {
+                        type: 'doughnut',
+                        data: {
+                            labels: statuses,
+                            datasets: [{ data: eCounts, backgroundColor: eColors, borderWidth: 2, borderColor: '#ffffff' }]
+                        },
+                        options: {
+                            cutout: '62%',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = statuses[els[0].index];
+                                state.filters.eliminasiStatus = state.filters.eliminasiStatus === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } } }
+                        }
+                    });
+                    mountModuleChart('elimVal', 'chartElimValCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: statuses,
+                            datasets: [{ label: 'Nilai Buku (Juta Rp)', data: eVals, backgroundColor: eColors, borderRadius: 8, maxBarThickness: 42 }]
+                        },
+                        options: {
+                            plugins: { legend: { display: false } },
+                            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                        }
+                    });
+                }
             },
 
-            // 11. PENGAJUAN REHAB (SKORING PRIORITAS OTOMATIS)
+            // 11. PENGAJUAN REHAB (SKORING PRIORITAS OTOMATIS + FILTER INTERAKTIF)
             usulan() {
-                const list = [...scopedList(state.proposals)].sort((a, b) => (b.priorityScore || 0) - (a.priorityScore || 0));
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+                let preSt = [...scopedList(state.proposals)].sort((a, b) => (b.priorityScore || 0) - (a.priorityScore || 0));
+                if (!isOp() && !isVerifKec() && state.filters.usulanKec) {
+                    preSt = preSt.filter(p => getSchool(p.schoolId)?.kecamatan === state.filters.usulanKec);
+                }
+                if (state.filters.usulanType) preSt = preSt.filter(p => p.type === state.filters.usulanType);
+                if (state.filters.usulanDamage) preSt = preSt.filter(p => p.damageLevel === state.filters.usulanDamage);
+                if (state.filters.usulanProj === 'belum') preSt = preSt.filter(p => !p.projectId);
+                else if (state.filters.usulanProj === 'sudah') preSt = preSt.filter(p => Boolean(p.projectId));
+                if (state.filters.usulanMinScore) {
+                    const minSc = Number(state.filters.usulanMinScore) || 0;
+                    preSt = preSt.filter(p => (Number(p.priorityScore) || 0) >= minSc);
+                }
+                if (state.filters.usulanSearch.trim()) {
+                    const q = state.filters.usulanSearch.toLowerCase();
+                    preSt = preSt.filter(p => {
+                        const s = getSchool(p.schoolId);
+                        return `${p.title || ''} ${p.type || ''} ${p.damageLevel || ''} ${s?.name || ''} ${s?.npsn || ''}`.toLowerCase().includes(q);
+                    });
+                }
+
+                const statuses = ['Menunggu', 'Direkomendasikan Kec.', 'Disetujui', 'Ditolak'];
+                const stCounts = Object.fromEntries(statuses.map(st => [st, preSt.filter(p => p.status === st).length]));
+                const list = state.filters.usulanStatus ? preSt.filter(p => p.status === state.filters.usulanStatus) : preSt;
+
+                const totalRab = list.reduce((s, p) => s + (Number(p.budget) || 0), 0);
+                const totalStudents = list.reduce((s, p) => s + (Number(p.studentsImpacted) || 0), 0);
+                const curSt = state.filters.usulanStatus || '';
+                const hasActive = Boolean(state.filters.usulanSearch || state.filters.usulanKec || state.filters.usulanType || state.filters.usulanDamage || state.filters.usulanProj || state.filters.usulanMinScore || curSt);
                 const canAdd = isAdmin() || isOp();
                 const canReview = isAdmin() || isAnyVerif();
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Diurutkan otomatis berdasarkan <strong>Skor Prioritas Tertinggi</strong> (${list.length} Usulan)</div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                ${canReview ? `<button type="button" data-action="open-budget-sim" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs"><i data-lucide="calculator" class="w-3.5 h-3.5"></i>Simulator Pagu Otomatis</button>` : ''}
-                                ${canAdd ? `<button type="button" data-action="modal-usulan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>Buat Pengajuan Rehab</button>` : ''}
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="usulanSearch" value="${esc(state.filters.usulanSearch)}" placeholder="Cari judul usulan, sekolah, NPSN..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    <select data-filter="usulanType" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kegiatan</option>
+                                        ${['Rehabilitasi Berat', 'Rehabilitasi Sedang', 'Pembangunan RKB', 'Pembangunan Sanitasi'].map(t => `<option value="${t}" ${state.filters.usulanType === t ? 'selected' : ''}>${t}</option>`).join('')}
+                                    </select>
+                                    <select data-filter="usulanDamage" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kerusakan</option>
+                                        ${['Rusak Berat', 'Rusak Sedang', 'Rusak Ringan'].map(d => `<option value="${d}" ${state.filters.usulanDamage === d ? 'selected' : ''}>${d}</option>`).join('')}
+                                    </select>
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="usulanKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.usulanKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    <select data-filter="usulanMinScore" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Skor</option>
+                                        <option value="90" ${state.filters.usulanMinScore === '90' ? 'selected' : ''}>Skor ≥ 90 (Sangat Mendesak)</option>
+                                        <option value="80" ${state.filters.usulanMinScore === '80' ? 'selected' : ''}>Skor ≥ 80 (Prioritas Tinggi)</option>
+                                        <option value="70" ${state.filters.usulanMinScore === '70' ? 'selected' : ''}>Skor ≥ 70</option>
+                                    </select>
+                                    <select data-filter="usulanProj" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Status Proyek</option>
+                                        <option value="belum" ${state.filters.usulanProj === 'belum' ? 'selected' : ''}>Belum Jadi Proyek</option>
+                                        <option value="sudah" ${state.filters.usulanProj === 'sudah' ? 'selected' : ''}>Sudah Jadi Proyek</option>
+                                    </select>
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="usulanSearch,usulanStatus,usulanType,usulanDamage,usulanKec,usulanProj,usulanMinScore" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${canReview ? `<button type="button" data-action="open-budget-sim" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs"><i data-lucide="calculator" class="w-3.5 h-3.5"></i>Simulator Pagu</button>` : ''}
+                                    ${canAdd ? `<button type="button" data-action="modal-usulan" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>Buat Pengajuan</button>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-action="set-filter" data-key="usulanStatus" data-val="" class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua (${preSt.length})</button>
+                                    <button type="button" data-action="set-filter" data-key="usulanStatus" data-val="Menunggu" class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === 'Menunggu' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Menunggu (${stCounts['Menunggu']})</button>
+                                    <button type="button" data-action="set-filter" data-key="usulanStatus" data-val="Direkomendasikan Kec." class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === 'Direkomendasikan Kec.' ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-700 hover:bg-sky-100'}">Rekom. Kec (${stCounts['Direkomendasikan Kec.']})</button>
+                                    <button type="button" data-action="set-filter" data-key="usulanStatus" data-val="Disetujui" class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === 'Disetujui' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Disetujui (${stCounts['Disetujui']})</button>
+                                    <button type="button" data-action="set-filter" data-key="usulanStatus" data-val="Ditolak" class="px-3 py-1 rounded-xl font-bold transition-colors ${curSt === 'Ditolak' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Ditolak (${stCounts['Ditolak']})</button>
+                                </div>
+                                <div class="text-xs text-slate-600">Tampil: <strong>${list.length} Usulan</strong> · RAB: <strong class="text-[#154284]">${rpCompact(totalRab)}</strong> · Terdampak: <strong>${totalStudents.toLocaleString('id-ID')} Siswa</strong></div>
                             </div>
                         </div>
+                        ${renderCollapsibleChartShell(
+                            'usulan',
+                            'Analisis Kebutuhan RAB & Sebaran Jenis Kegiatan Usulan Rehab',
+                            'Klik batang status atau irisan kegiatan untuk menyaring daftar usulan prioritas',
+                            `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-7">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Total Estimasi RAB per Status Verifikasi (Juta Rp)</div>
+                                    <div class="relative h-[220px]"><canvas id="chartUsulanStatusCanvas"></canvas></div>
+                                </div>
+                                <div class="lg:col-span-5">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Sebaran Jenis Kegiatan (${list.length} Usulan)</div>
+                                    <div class="relative h-[220px]"><canvas id="chartUsulanTypeCanvas"></canvas></div>
+                                </div>
+                            </div>`,
+                            'Klik untuk Filter'
+                        )}
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             ${list.map(p => {
                                 const s = getSchool(p.schoolId);
@@ -4580,24 +5563,155 @@
                                         </div>
                                     </div>
                                 </div>`;
-                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Belum ada pengajuan rehabilitasi.</div>`}
+                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Tidak ada usulan rehabilitasi yang sesuai filter.</div>`}
                         </div>
                     </div>
                 `;
+
+                if (isChartPanelOpen('usulan')) {
+                    const uColors = ['#f59e0b', '#0ea5e9', '#10b981', '#e11d48'];
+                    const uRabBySt = statuses.map(st => Number((list.filter(p => p.status === st).reduce((sum, p) => sum + (Number(p.budget) || 0), 0) / 1e6).toFixed(1)));
+                    const uCntBySt = statuses.map(st => list.filter(p => p.status === st).length);
+                    mountModuleChart('usulanStatus', 'chartUsulanStatusCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: statuses,
+                            datasets: [{ label: 'Estimasi RAB (Juta Rp)', data: uRabBySt, backgroundColor: uColors, borderRadius: 8, maxBarThickness: 44 }]
+                        },
+                        options: {
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = statuses[els[0].index];
+                                state.filters.usulanStatus = state.filters.usulanStatus === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    callbacks: {
+                                        label: (ctx) => ` RAB: Rp ${ctx.parsed.y} Jt (${uCntBySt[ctx.dataIndex]} Usulan)`
+                                    }
+                                }
+                            },
+                            scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                        }
+                    });
+
+                    const uTypes = ['Rehabilitasi Berat', 'Rehabilitasi Sedang', 'Pembangunan RKB', 'Pembangunan Sanitasi'];
+                    const uTypeData = uTypes.map(t => list.filter(p => p.type === t).length);
+                    mountModuleChart('usulanType', 'chartUsulanTypeCanvas', {
+                        type: 'doughnut',
+                        data: {
+                            labels: uTypes,
+                            datasets: [{ data: uTypeData, backgroundColor: ['#e11d48', '#f97316', '#154284', '#10b981'], borderWidth: 2, borderColor: '#ffffff' }]
+                        },
+                        options: {
+                            cutout: '62%',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = uTypes[els[0].index];
+                                state.filters.usulanType = state.filters.usulanType === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } } }
+                        }
+                    });
+                }
             },
 
-            // 12. PAGU & KONSTRUKSI (SLIDER PROGRES FISIK INTERAKTIF)
+            // 12. PAGU & KONSTRUKSI (SLIDER PROGRES FISIK + FILTER SCM INTERAKTIF)
             anggaran() {
-                const list = scopedList(state.projects);
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+                const allSources = [...new Set(['DAK Fisik 2026', 'APBD Kab. Sampang', 'APBN', ...scopedList(state.projects).map(p => p.source).filter(Boolean)])];
+                let preScm = scopedList(state.projects);
+                if (!isOp() && !isVerifKec() && state.filters.anggaranKec) {
+                    preScm = preScm.filter(p => getSchool(p.schoolId)?.kecamatan === state.filters.anggaranKec);
+                }
+                if (state.filters.anggaranSource) preScm = preScm.filter(p => p.source === state.filters.anggaranSource);
+                if (state.filters.anggaranStatus) preScm = preScm.filter(p => p.status === state.filters.anggaranStatus);
+                if (state.filters.anggaranSearch.trim()) {
+                    const q = state.filters.anggaranSearch.toLowerCase();
+                    preScm = preScm.filter(p => {
+                        const s = getSchool(p.schoolId);
+                        return `${p.title || ''} ${p.contractor || ''} ${p.source || ''} ${s?.name || ''} ${s?.npsn || ''}`.toLowerCase().includes(q);
+                    });
+                }
+
+                const classifyScm = (p) => {
+                    if (p.status === 'Selesai') return 'selesai';
+                    const m = calcProjectSCurveMetrics(p);
+                    if (m.isScm) return 'scm';
+                    if (m.isWarn) return 'waspada';
+                    return 'ontrack';
+                };
+                const cntScm = preScm.filter(p => classifyScm(p) === 'scm').length;
+                const cntWarn = preScm.filter(p => classifyScm(p) === 'waspada').length;
+                const cntOk = preScm.filter(p => classifyScm(p) === 'ontrack').length;
+                const cntDone = preScm.filter(p => classifyScm(p) === 'selesai').length;
+
+                const list = state.filters.anggaranScm
+                    ? preScm.filter(p => classifyScm(p) === state.filters.anggaranScm)
+                    : preScm;
+
                 const totalBudget = list.reduce((s, p) => s + (Number(p.budget) || 0), 0);
+                const avgProg = list.length ? Math.round(list.reduce((s, p) => s + (Number(p.progress) || 0), 0) / list.length) : 0;
+                const curScm = state.filters.anggaranScm || '';
+                const hasActive = Boolean(state.filters.anggaranSearch || state.filters.anggaranSource || state.filters.anggaranStatus || state.filters.anggaranKec || curScm);
                 const canUpdate = isAdmin() || isAnyVerif();
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <input type="file" id="projPhotoInput" accept="image/*" class="hidden">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Total Pagu Proyek DAK/APBD: <strong class="text-[#154284] text-sm">${rp(totalBudget)}</strong> (${list.length} Paket)</div>
-                            ${isAdmin() ? `<button type="button" data-action="modal-proyek" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Proyek</button>` : ''}
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="anggaranSearch" value="${esc(state.filters.anggaranSearch)}" placeholder="Cari paket proyek, kontraktor, sekolah..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    <select data-filter="anggaranSource" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Sumber Dana</option>
+                                        ${allSources.map(srcName => `<option value="${esc(srcName)}" ${state.filters.anggaranSource === srcName ? 'selected' : ''}>${esc(srcName)}</option>`).join('')}
+                                    </select>
+                                    <select data-filter="anggaranStatus" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Status</option>
+                                        <option value="Berjalan" ${state.filters.anggaranStatus === 'Berjalan' ? 'selected' : ''}>Berjalan</option>
+                                        <option value="Selesai" ${state.filters.anggaranStatus === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                                    </select>
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="anggaranKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.anggaranKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="anggaranSearch,anggaranSource,anggaranStatus,anggaranScm,anggaranKec" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                ${isAdmin() ? `<button type="button" data-action="modal-proyek" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Proyek</button>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-action="set-filter" data-key="anggaranScm" data-val="" class="px-3 py-1 rounded-xl font-bold transition-colors ${curScm === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua (${preScm.length})</button>
+                                    <button type="button" data-action="set-filter" data-key="anggaranScm" data-val="scm" class="px-3 py-1 rounded-xl font-bold transition-colors ${curScm === 'scm' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Kritis SCM (${cntScm})</button>
+                                    <button type="button" data-action="set-filter" data-key="anggaranScm" data-val="waspada" class="px-3 py-1 rounded-xl font-bold transition-colors ${curScm === 'waspada' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Waspada (${cntWarn})</button>
+                                    <button type="button" data-action="set-filter" data-key="anggaranScm" data-val="ontrack" class="px-3 py-1 rounded-xl font-bold transition-colors ${curScm === 'ontrack' ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-700 hover:bg-sky-100'}">On-Track (${cntOk})</button>
+                                    <button type="button" data-action="set-filter" data-key="anggaranScm" data-val="selesai" class="px-3 py-1 rounded-xl font-bold transition-colors ${curScm === 'selesai' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Selesai PHO (${cntDone})</button>
+                                </div>
+                                <div class="text-xs text-slate-600">Total Pagu: <strong class="text-[#154284]">${rp(totalBudget)}</strong> (${list.length} Paket · Rata-rata Progres <strong>${avgProg}%</strong>)</div>
+                            </div>
                         </div>
+                        ${renderCollapsibleChartShell(
+                            'anggaran',
+                            'Monitoring Fisik (Rencana vs Realisasi) & Proporsi Pagu Sumber Dana',
+                            'Batang merah menandakan deviasi kritis SCM (< -10%) · Klik batang paket untuk membuka Kurva-S, atau klik sumber dana untuk memfilter',
+                            `<div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                <div class="lg:col-span-7">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Rencana vs Realisasi Fisik per Paket (%)</div>
+                                    <div class="relative h-[230px]"><canvas id="chartAngProgCanvas"></canvas></div>
+                                </div>
+                                <div class="lg:col-span-5">
+                                    <div class="text-xs font-bold text-slate-700 mb-2">Pagu Anggaran per Sumber Dana (Juta Rp)</div>
+                                    <div class="relative h-[230px]"><canvas id="chartAngSourceCanvas"></canvas></div>
+                                </div>
+                            </div>`,
+                            'Klik Paket → Kurva-S'
+                        )}
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             ${list.map(p => {
                                 const s = getSchool(p.schoolId);
@@ -4658,46 +5772,126 @@
                                         </div>
                                     </div>
                                 </div>`;
-                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Belum ada paket proyek.</div>`}
+                            }).join('') || `<div class="col-span-full bg-white p-10 rounded-2xl text-center text-xs text-slate-400">Tidak ada paket proyek yang sesuai filter.</div>`}
                         </div>
                     </div>
                 `;
+
+                if (isChartPanelOpen('anggaran')) {
+                    const topProjs = list.slice(0, 10);
+                    const pLabels = topProjs.map(p => (p.title.length > 26 ? p.title.slice(0, 26) + '…' : p.title));
+                    const pMetrics = topProjs.map(p => calcProjectSCurveMetrics(p));
+                    const pColors = topProjs.map((p, idx) => {
+                        if (p.status === 'Selesai') return '#10b981';
+                        if (pMetrics[idx].isScm) return '#e11d48';
+                        if (pMetrics[idx].isWarn) return '#f59e0b';
+                        return '#154284';
+                    });
+                    mountModuleChart('angProg', 'chartAngProgCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: pLabels.length ? pLabels : ['Belum Ada Paket'],
+                            datasets: [
+                                { label: 'Rencana (%)', data: topProjs.length ? pMetrics.map(m => m.plannedPct) : [0], backgroundColor: '#cbd5e1', borderRadius: 5, maxBarThickness: 20 },
+                                { label: 'Realisasi (%)', data: topProjs.length ? topProjs.map(p => Number(p.progress) || 0) : [0], backgroundColor: topProjs.length ? pColors : ['#154284'], borderRadius: 5, maxBarThickness: 20 }
+                            ]
+                        },
+                        options: {
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length && topProjs.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length || !topProjs[els[0].index]) return;
+                                openProjectSCurveModal(topProjs[els[0].index].id);
+                            },
+                            plugins: {
+                                legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } },
+                                tooltip: {
+                                    callbacks: {
+                                        title: (items) => topProjs[items[0]?.dataIndex]?.title || '',
+                                        footer: (items) => {
+                                            const m = pMetrics[items[0]?.dataIndex];
+                                            return m ? `Deviasi: ${m.deviation >= 0 ? '+' : ''}${m.deviation}% · Klik untuk buka Kurva-S` : '';
+                                        }
+                                    }
+                                }
+                            },
+                            scales: { y: { beginAtZero: true, max: 100, grid: { color: '#f1f5f9' } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+                        }
+                    });
+
+                    const srcTotals = allSources.map(srcName => Number((list.filter(p => p.source === srcName).reduce((s, p) => s + (Number(p.budget) || 0), 0) / 1e6).toFixed(1)));
+                    mountModuleChart('angSource', 'chartAngSourceCanvas', {
+                        type: 'doughnut',
+                        data: {
+                            labels: allSources,
+                            datasets: [{ data: srcTotals, backgroundColor: ['#154284', '#10b981', '#0ea5e9', '#f59e0b', '#6366f1'], borderWidth: 2, borderColor: '#ffffff' }]
+                        },
+                        options: {
+                            cutout: '62%',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = allSources[els[0].index];
+                                state.filters.anggaranSource = state.filters.anggaranSource === picked ? '' : picked;
+                                renderActiveView();
+                            },
+                            plugins: {
+                                legend: { position: 'right', labels: { boxWidth: 10, font: { size: 11 } } },
+                                tooltip: { callbacks: { label: (ctx) => ` ${ctx.label}: Rp ${ctx.parsed} Jt` } }
+                            }
+                        }
+                    });
+                }
             },
 
-            // 13. REKAPITULASI CETAK (KOP SURAT RESMI + WINDOW.PRINT)
+            // 13. REKAPITULASI CETAK (KOP SURAT RESMI + FILTER JENJANG/KONDISI + WINDOW.PRINT)
             laporan() {
-                const kecs = [...new Set(state.schools.map(s => s.kecamatan).filter(Boolean))].sort();
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
                 let schools = scopedSchools();
-                if (!isOp() && state.filters.lapKec) schools = schools.filter(s => s.kecamatan === state.filters.lapKec);
+                if (!isOp() && !isVerifKec() && state.filters.lapKec) schools = schools.filter(s => s.kecamatan === state.filters.lapKec);
+                if (!isOp() && state.filters.lapJenjang) schools = schools.filter(s => s.jenjang === state.filters.lapJenjang);
+                if (state.filters.lapCond) schools = schools.filter(s => schoolWorstCondition(s.id) === state.filters.lapCond);
                 const allowedIds = new Set(schools.map(s => s.id));
                 const assets = scopedList(state.kibAssets).filter(a => allowedIds.has(a.schoolId));
                 const buildings = scopedList(state.buildings).filter(b => allowedIds.has(b.schoolId));
+                const hasLapFilter = Boolean(state.filters.lapKec || state.filters.lapJenjang || state.filters.lapCond);
                 const cfg = state.settings;
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="no-print bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Pratinjau dokumen laporan resmi dengan Kop Surat &amp; <strong>QR Code Validasi Digital</strong>.</div>
-                            <div class="flex items-center gap-2">
-                                ${(!isOp() && !isVerifKec()) ? `<select data-filter="lapKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                                    <option value="">Semua Kecamatan</option>
-                                    ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.lapKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
-                                </select>` : ''}
-                                <select data-filter="printPaper" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                                    <option value="A4" ${state.filters.printPaper === 'A4' ? 'selected' : ''}>Kertas A4</option>
-                                    <option value="F4" ${state.filters.printPaper === 'F4' ? 'selected' : ''}>Kertas Folio (F4)</option>
-                                </select>
-                                <button type="button" data-action="open-bar-semester" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
-                                    <i data-lucide="file-signature" class="w-4 h-4"></i>BAR Semesteran + TTD
-                                </button>
-                                <button type="button" data-action="export-ebmd-xlsx" class="px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
-                                    <i data-lucide="table-2" class="w-4 h-4"></i>Ekspor e-BMD
-                                </button>
-                                <button type="button" data-action="export-multisheet-xlsx" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
-                                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Excel 5-Sheet
-                                </button>
-                                <button type="button" data-action="print-report" class="px-4 py-2.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs">
-                                    <i data-lucide="printer" class="w-4 h-4"></i>Cetak / Simpan PDF
-                                </button>
+                        <div class="no-print bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${(!isOp() && !isVerifKec()) ? `<select data-filter="lapKec" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.lapKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>` : ''}
+                                    ${!isOp() ? `<select data-filter="lapJenjang" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                        <option value="">Semua Jenjang</option>
+                                        ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.lapJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
+                                    </select>` : ''}
+                                    <select data-filter="lapCond" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                        <option value="">Semua Kondisi Terburuk</option>
+                                        ${['Rusak Berat', 'Rusak Sedang', 'Rusak Ringan', 'Baik'].map(c => `<option value="${c}" ${state.filters.lapCond === c ? 'selected' : ''}>${c}</option>`).join('')}
+                                    </select>
+                                    <select data-filter="printPaper" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                                        <option value="A4" ${state.filters.printPaper === 'A4' ? 'selected' : ''}>Kertas A4</option>
+                                        <option value="F4" ${state.filters.printPaper === 'F4' ? 'selected' : ''}>Kertas Folio (F4)</option>
+                                    </select>
+                                    ${hasLapFilter ? `<button type="button" data-action="reset-module-filters" data-keys="lapKec,lapJenjang,lapCond" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" data-action="open-bar-semester" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+                                        <i data-lucide="file-signature" class="w-4 h-4"></i>BAR Semesteran + TTD
+                                    </button>
+                                    <button type="button" data-action="export-ebmd-xlsx" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+                                        <i data-lucide="table-2" class="w-4 h-4"></i>Ekspor e-BMD
+                                    </button>
+                                    <button type="button" data-action="export-multisheet-xlsx" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs">
+                                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Excel 7-Sheet
+                                    </button>
+                                    <button type="button" data-action="print-report" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-bold inline-flex items-center gap-2 shadow-xs">
+                                        <i data-lucide="printer" class="w-4 h-4"></i>Cetak / Simpan PDF
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -4814,39 +6008,102 @@
                 }
             },
 
-            // 14. PETA ADMINISTRASI (MASTER KECAMATAN + CRUD)
+            // 14. PETA ADMINISTRASI (MASTER KECAMATAN + FILTER & URUTAN INTERAKTIF + CRUD)
             wilayah() {
+                let rows = state.regions.map(r => ({
+                    ...r,
+                    schCount: state.schools.filter(s => String(s.kecamatan).toLowerCase() === String(r.kecamatan).toLowerCase()).length
+                }));
+                if (state.filters.wilayahSearch.trim()) {
+                    const q = state.filters.wilayahSearch.toLowerCase();
+                    rows = rows.filter(r => `${r.kode || ''} ${r.kecamatan || ''} ${r.koordinator || ''} ${r.wilayah || ''}`.toLowerCase().includes(q));
+                }
+                if (state.filters.wilayahHasSchool === 'ada') rows = rows.filter(r => r.schCount > 0);
+                else if (state.filters.wilayahHasSchool === 'kosong') rows = rows.filter(r => r.schCount === 0);
+
+                if (state.filters.wilayahSort === 'schools_desc') rows.sort((a, b) => b.schCount - a.schCount);
+                else if (state.filters.wilayahSort === 'desa_desc') rows.sort((a, b) => (Number(b.desaCount) || 0) - (Number(a.desaCount) || 0));
+                else rows.sort((a, b) => String(a.kode || '').localeCompare(String(b.kode || '')));
+
+                const hasActive = Boolean(state.filters.wilayahSearch || state.filters.wilayahHasSchool || (state.filters.wilayahSort && state.filters.wilayahSort !== 'kode'));
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Master Kecamatan Kabupaten Sampang: <strong>${state.regions.length} Wilayah</strong></div>
+                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                <input type="text" data-filter="wilayahSearch" value="${esc(state.filters.wilayahSearch)}" placeholder="Cari kode BPS, kecamatan, desa, PIC..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                <select data-filter="wilayahHasSchool" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Wilayah</option>
+                                    <option value="ada" ${state.filters.wilayahHasSchool === 'ada' ? 'selected' : ''}>Sudah Ada Sekolah Terdata</option>
+                                    <option value="kosong" ${state.filters.wilayahHasSchool === 'kosong' ? 'selected' : ''}>Belum Ada Sekolah Terdata</option>
+                                </select>
+                                <select data-filter="wilayahSort" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="kode" ${state.filters.wilayahSort === 'kode' || !state.filters.wilayahSort ? 'selected' : ''}>Urut: Kode BPS</option>
+                                    <option value="schools_desc" ${state.filters.wilayahSort === 'schools_desc' ? 'selected' : ''}>Urut: Sekolah Terbanyak</option>
+                                    <option value="desa_desc" ${state.filters.wilayahSort === 'desa_desc' ? 'selected' : ''}>Urut: Desa Terbanyak</option>
+                                </select>
+                                ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="wilayahSearch,wilayahHasSchool" data-defaults='{"wilayahSort":"kode"}' class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                <span class="text-xs text-slate-600">Tampil: <strong>${rows.length} / ${state.regions.length} Kecamatan</strong></span>
+                            </div>
                             ${isAdmin() ? `<button type="button" data-action="modal-wilayah" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Kecamatan</button>` : ''}
                         </div>
+                        ${renderCollapsibleChartShell(
+                            'wilayah',
+                            'Distribusi Jumlah Sekolah Terdata per Kecamatan',
+                            'Klik batang kecamatan untuk langsung membuka Direktori Sekolah pada kecamatan tersebut',
+                            `<div class="relative h-[300px]"><canvas id="chartWilayahCanvas"></canvas></div>`,
+                            'Klik Batang → Direktori'
+                        )}
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
-                                    <th class="p-3.5">Kode BPS</th><th class="p-3.5">Kecamatan</th><th class="p-3.5">Jml Desa/Kel</th><th class="p-3.5">Sekolah Terdata</th><th class="p-3.5">PIC Kecamatan</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
+                                    <th class="p-3.5">Kode BPS</th><th class="p-3.5">Kecamatan</th><th class="p-3.5">Jml Desa/Kel</th><th class="p-3.5">Sekolah Terdata</th><th class="p-3.5">PIC Kecamatan</th><th class="p-3.5 text-center">Navigasi &amp; Aksi</th>
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    ${state.regions.map(r => {
-                                        const schCount = state.schools.filter(s => String(s.kecamatan).toLowerCase() === String(r.kecamatan).toLowerCase()).length;
-                                        return `<tr class="hover:bg-slate-50/70">
-                                            <td class="p-3.5 font-mono text-[11px] font-semibold text-[#154284]">${esc(r.kode)}</td>
-                                            <td class="p-3.5"><div class="font-bold text-slate-900">Kec. ${esc(r.kecamatan)}</div><div class="text-[11px] text-slate-500">${esc(r.wilayah || '')}</div></td>
-                                            <td class="p-3.5 font-semibold">${r.desaCount || 0} Desa/Kel</td>
-                                            <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#154284] font-bold">${schCount} Sekolah</span></td>
-                                            <td class="p-3.5">${esc(r.koordinator)}</td>
-                                            ${isAdmin() ? `<td class="p-3.5 text-center whitespace-nowrap">
-                                                <button type="button" data-action="modal-wilayah" data-id="${r.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                                                <button type="button" data-action="delete-record" data-col="regions" data-id="${r.id}" data-mod="Peta Administrasi" data-label="Kec. ${esc(r.kecamatan)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                                            </td>` : ''}
-                                        </tr>`;
-                                    }).join('')}
+                                    ${rows.map(r => `<tr class="hover:bg-slate-50/70">
+                                        <td class="p-3.5 font-mono text-[11px] font-semibold text-[#154284]">${esc(r.kode)}</td>
+                                        <td class="p-3.5"><div class="font-bold text-slate-900">Kec. ${esc(r.kecamatan)}</div><div class="text-[11px] text-slate-500">${esc(r.wilayah || '')}</div></td>
+                                        <td class="p-3.5 font-semibold">${r.desaCount || 0} Desa/Kel</td>
+                                        <td class="p-3.5"><button type="button" data-action="goto-kec-sekolah" data-kec="${esc(r.kecamatan)}" class="px-2.5 py-0.5 rounded-full bg-blue-50 hover:bg-[#154284] text-[#154284] hover:text-white font-bold transition-colors">${r.schCount} Sekolah →</button></td>
+                                        <td class="p-3.5">${esc(r.koordinator)}</td>
+                                        <td class="p-3.5 text-center whitespace-nowrap">
+                                            <button type="button" data-action="goto-kec-peta" data-kec="${esc(r.kecamatan)}" title="Lihat di Peta GIS" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors mr-1"><i data-lucide="compass" class="w-3 h-3"></i>Peta</button>
+                                            ${isAdmin() ? `<button type="button" data-action="modal-wilayah" data-id="${r.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                            <button type="button" data-action="delete-record" data-col="regions" data-id="${r.id}" data-mod="Peta Administrasi" data-label="Kec. ${esc(r.kecamatan)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                                        </td>
+                                    </tr>`).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tidak ada wilayah kecamatan yang sesuai filter.</td></tr>`}
                                 </tbody>
                             </table>
                         </div>
                     </div>
                 `;
+
+                if (isChartPanelOpen('wilayah')) {
+                    const sortedBySch = [...rows].sort((a, b) => b.schCount - a.schCount);
+                    mountModuleChart('wilayahSchools', 'chartWilayahCanvas', {
+                        type: 'bar',
+                        data: {
+                            labels: sortedBySch.map(r => `Kec. ${r.kecamatan}`),
+                            datasets: [{ label: 'Sekolah Terdata', data: sortedBySch.map(r => r.schCount), backgroundColor: '#154284', hoverBackgroundColor: '#1d56a8', borderRadius: 6, maxBarThickness: 18 }]
+                        },
+                        options: {
+                            indexAxis: 'y',
+                            onHover: (ev, els) => { if (ev?.native?.target) ev.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+                            onClick: (ev, els) => {
+                                if (!els.length) return;
+                                const picked = sortedBySch[els[0].index]?.kecamatan;
+                                if (!picked) return;
+                                state.filters.schKec = picked;
+                                switchMenu('sekolah');
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: { callbacks: { footer: () => 'Klik batang untuk membuka Direktori Sekolah' } }
+                            },
+                            scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+                        }
+                    });
+                }
             },
 
             // 15. KLASIFIKASI SATUAN (REFERENSI JENJANG & KIB A–F)
@@ -4938,37 +6195,62 @@
                 `;
             },
 
-            // 16. DIREKTORI SEKOLAH (MASTER SEKOLAH + AUTO-SYNC ./npsn.json + FILTER + LOCK)
+            // 16. DIREKTORI SEKOLAH (MASTER SEKOLAH + AUTO-SYNC ./npsn.json + FILTER LENGKAP + LOCK)
             sekolah() {
                 const kecs = [...new Set(state.schools.map(s => s.kecamatan).filter(Boolean))].sort();
                 let list = [...state.schools];
                 if (state.filters.schKec) list = list.filter(s => s.kecamatan === state.filters.schKec);
                 if (state.filters.schJenjang) list = list.filter(s => s.jenjang === state.filters.schJenjang);
+                if (state.filters.schLocked === 'locked') list = list.filter(s => Boolean(s.isLocked));
+                else if (state.filters.schLocked === 'open') list = list.filter(s => !s.isLocked);
+                if (state.filters.schSitePlan === 'ada') list = list.filter(s => Boolean(getSchoolSitePlan(s.id)));
+                else if (state.filters.schSitePlan === 'belum') list = list.filter(s => !getSchoolSitePlan(s.id));
+                if (state.filters.schGis === 'ada') list = list.filter(s => Boolean(s.lat && s.lng));
+                else if (state.filters.schGis === 'belum') list = list.filter(s => !s.lat || !s.lng);
                 if (state.filters.schSearch.trim()) {
                     const q = state.filters.schSearch.toLowerCase();
                     list = list.filter(s => `${s.npsn} ${s.name} ${s.kecamatan} ${s.address || ''} ${s.principal || ''}`.toLowerCase().includes(q));
                 }
                 const shown = list.slice(0, 60);
+                const hasActive = Boolean(state.filters.schSearch || state.filters.schKec || state.filters.schJenjang || state.filters.schLocked || state.filters.schSitePlan || state.filters.schGis);
                 const srcBadge = npsnBaseMap.size
                     ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">npsn.json Aktif (${npsnBaseMap.size} SD)</span>`
                     : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">Mode Seed Lokal</span>`;
 
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
-                                <input type="text" data-filter="schSearch" value="${esc(state.filters.schSearch)}" placeholder="Cari NPSN, nama sekolah, desa..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                                <select data-filter="schKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
-                                    <option value="">Semua Kecamatan (${kecs.length})</option>
-                                    ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.schKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
-                                </select>
-                                <select data-filter="schJenjang" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
-                                    <option value="">Semua Jenjang</option>
-                                    ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.schJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
-                                </select>
-                                ${srcBadge}
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="schSearch" value="${esc(state.filters.schSearch)}" placeholder="Cari NPSN, nama sekolah, desa..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    <select data-filter="schKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan (${kecs.length})</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.schKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>
+                                    <select data-filter="schJenjang" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Jenjang</option>
+                                        ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.schJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
+                                    </select>
+                                    <select data-filter="schLocked" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Status Kunci</option>
+                                        <option value="open" ${state.filters.schLocked === 'open' ? 'selected' : ''}>Terbuka</option>
+                                        <option value="locked" ${state.filters.schLocked === 'locked' ? 'selected' : ''}>Terkunci</option>
+                                    </select>
+                                    <select data-filter="schSitePlan" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Status Site Plan</option>
+                                        <option value="ada" ${state.filters.schSitePlan === 'ada' ? 'selected' : ''}>Ada Site Plan</option>
+                                        <option value="belum" ${state.filters.schSitePlan === 'belum' ? 'selected' : ''}>Belum Ada Site Plan</option>
+                                    </select>
+                                    <select data-filter="schGis" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Koordinat GIS</option>
+                                        <option value="ada" ${state.filters.schGis === 'ada' ? 'selected' : ''}>Sudah Ada GIS</option>
+                                        <option value="belum" ${state.filters.schGis === 'belum' ? 'selected' : ''}>Belum Diset</option>
+                                    </select>
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="schSearch,schKec,schJenjang,schLocked,schSitePlan,schGis" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                    ${srcBadge}
+                                </div>
+                                ${isAdmin() ? `<button type="button" data-action="modal-sekolah" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Sekolah</button>` : ''}
                             </div>
-                            ${isAdmin() ? `<button type="button" data-action="modal-sekolah" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Sekolah</button>` : ''}
                         </div>
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
@@ -5005,13 +6287,58 @@
                 `;
             },
 
-            // 17. OTORITAS PENGGUNA (RBAC MATRIX + CRUD AKUN)
+            // 17. OTORITAS PENGGUNA (RBAC MATRIX + FILTER INTERAKTIF + CRUD AKUN)
             otoritas() {
+                const kecs = [...new Set(state.regions.map(r => r.kecamatan).filter(Boolean))].sort();
+                const allRoles = ['Admin Disdik', 'Verifikator', 'Verifikator Kecamatan', 'Operator Sekolah'];
+                let preRole = [...state.users];
+                if (state.filters.userStatus) {
+                    preRole = preRole.filter(u => (u.status || 'Aktif') === state.filters.userStatus);
+                }
+                if (state.filters.userKec) {
+                    preRole = preRole.filter(u => {
+                        const s = u.schoolId ? getSchool(u.schoolId) : null;
+                        return u.kecamatan === state.filters.userKec || s?.kecamatan === state.filters.userKec;
+                    });
+                }
+                if (state.filters.userSearch.trim()) {
+                    const q = state.filters.userSearch.toLowerCase();
+                    preRole = preRole.filter(u => {
+                        const s = u.schoolId ? getSchool(u.schoolId) : null;
+                        return `${u.name || ''} ${u.email || ''} ${u.role || ''} ${u.kecamatan || ''} ${s?.name || ''} ${s?.npsn || ''}`.toLowerCase().includes(q);
+                    });
+                }
+                const roleCounts = Object.fromEntries(allRoles.map(r => [r, preRole.filter(u => u.role === r).length]));
+                const usersList = state.filters.userRole ? preRole.filter(u => u.role === state.filters.userRole) : preRole;
+                const curRole = state.filters.userRole || '';
+                const hasActive = Boolean(state.filters.userSearch || state.filters.userStatus || state.filters.userKec || curRole);
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-5 animate-view">
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Akun Pengguna Terdaftar (langsung aktif untuk login): <strong>${state.users.length} Akun</strong></div>
-                            ${isAdmin() ? `<button type="button" data-action="modal-user" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="user-plus" class="w-3.5 h-3.5"></i>Tambah Akun</button>` : ''}
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                    <input type="text" data-filter="userSearch" value="${esc(state.filters.userSearch)}" placeholder="Cari nama, email login, sekolah, NPSN..." class="flex-1 min-w-[170px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    <select data-filter="userStatus" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Status</option>
+                                        <option value="Aktif" ${state.filters.userStatus === 'Aktif' ? 'selected' : ''}>Aktif</option>
+                                        <option value="Nonaktif" ${state.filters.userStatus === 'Nonaktif' ? 'selected' : ''}>Nonaktif</option>
+                                    </select>
+                                    <select data-filter="userKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                        <option value="">Semua Kecamatan</option>
+                                        ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.userKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                    </select>
+                                    ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="userSearch,userRole,userStatus,userKec" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                                </div>
+                                ${isAdmin() ? `<button type="button" data-action="modal-user" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="user-plus" class="w-3.5 h-3.5"></i>Tambah Akun</button>` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px]">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-action="set-filter" data-key="userRole" data-val="" class="px-3 py-1 rounded-xl font-bold transition-colors ${curRole === '' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semua Role (${preRole.length})</button>
+                                    ${allRoles.map(r => `<button type="button" data-action="set-filter" data-key="userRole" data-val="${esc(r)}" class="px-3 py-1 rounded-xl font-bold transition-colors ${curRole === r ? 'bg-[#154284] text-white' : 'bg-[#eaf1fb] text-[#154284] hover:bg-blue-100'}">${esc(r)} (${roleCounts[r]})</button>`).join('')}
+                                </div>
+                                <div class="text-xs text-slate-600">Tampil: <strong>${usersList.length} / ${state.users.length} Akun</strong></div>
+                            </div>
                         </div>
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
@@ -5019,7 +6346,7 @@
                                     <th class="p-3.5">Nama &amp; Email Login</th><th class="p-3.5">Role</th><th class="p-3.5">Cakupan Wilayah / Sekolah</th><th class="p-3.5">Status</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    ${state.users.map(u => {
+                                    ${usersList.map(u => {
                                         const s = u.schoolId ? getSchool(u.schoolId) : null;
                                         return `<tr class="hover:bg-slate-50/70">
                                             <td class="p-3.5"><div class="font-bold text-slate-900">${esc(u.name)}</div><div class="font-mono text-[11px] text-[#154284]">${esc(u.email)}</div></td>
@@ -5031,7 +6358,7 @@
                                                 ${u.id !== state.sessionUser.id ? `<button type="button" data-action="delete-record" data-col="users" data-id="${u.id}" data-mod="Otoritas Pengguna" data-label="${esc(u.email)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
                                             </td>` : ''}
                                         </tr>`;
-                                    }).join('')}
+                                    }).join('') || `<tr><td colspan="5" class="p-8 text-center text-slate-400">Tidak ada akun pengguna yang sesuai filter.</td></tr>`}
                                 </tbody>
                             </table>
                         </div>
@@ -5054,21 +6381,46 @@
                 `;
             },
 
-            // 18. JEJAK AKTIVITAS (AUDIT TRAIL + SEARCH)
+            // 18. JEJAK AKTIVITAS (AUDIT TRAIL + FILTER MODUL, AKSI & ROLE)
             aktivitas() {
-                let logs = (isOp() || isVerifKec()) ? state.auditLogs.filter(l => l.actor === state.sessionUser.name) : state.auditLogs;
+                const scopedLogs = (isOp() || isVerifKec()) ? state.auditLogs.filter(l => l.actor === state.sessionUser.name) : state.auditLogs;
+                const modules = [...new Set(scopedLogs.map(l => l.module).filter(Boolean))].sort();
+                const actions = [...new Set(scopedLogs.map(l => l.action).filter(Boolean))].sort();
+                const roles = [...new Set(scopedLogs.map(l => l.role).filter(Boolean))].sort();
+
+                let logs = [...scopedLogs];
+                if (state.filters.auditModule) logs = logs.filter(l => l.module === state.filters.auditModule);
+                if (state.filters.auditAction) logs = logs.filter(l => l.action === state.filters.auditAction);
+                if (state.filters.auditRole) logs = logs.filter(l => l.role === state.filters.auditRole);
                 if (state.filters.auditSearch.trim()) {
                     const q = state.filters.auditSearch.toLowerCase();
                     logs = logs.filter(l => `${l.actor} ${l.role} ${l.action} ${l.module} ${l.detail}`.toLowerCase().includes(q));
                 }
+                const hasActive = Boolean(state.filters.auditSearch || state.filters.auditModule || state.filters.auditAction || state.filters.auditRole);
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4 animate-view">
                         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-                            <h3 class="font-bold text-slate-900 text-sm">Log Jejak Aktivitas (${logs.length})</h3>
-                            <input type="text" data-filter="auditSearch" value="${esc(state.filters.auditSearch)}" placeholder="Cari pengguna, aksi, modul..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <h3 class="font-bold text-slate-900 text-sm">Log Jejak Aktivitas (${logs.length} / ${scopedLogs.length})</h3>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="text" data-filter="auditSearch" value="${esc(state.filters.auditSearch)}" placeholder="Cari pengguna, aksi, detail..." class="w-full sm:w-52 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                <select data-filter="auditModule" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Modul</option>
+                                    ${modules.map(m => `<option value="${esc(m)}" ${state.filters.auditModule === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+                                </select>
+                                <select data-filter="auditAction" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Aksi</option>
+                                    ${actions.map(a => `<option value="${esc(a)}" ${state.filters.auditAction === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}
+                                </select>
+                                ${(!isOp() && !isVerifKec()) ? `<select data-filter="auditRole" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Role</option>
+                                    ${roles.map(r => `<option value="${esc(r)}" ${state.filters.auditRole === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+                                </select>` : ''}
+                                ${hasActive ? `<button type="button" data-action="reset-module-filters" data-keys="auditSearch,auditModule,auditAction,auditRole" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>` : ''}
+                            </div>
                         </div>
                         <div class="divide-y divide-slate-100">
-                            ${logs.slice(0, 60).map(l => `
+                            ${logs.slice(0, 80).map(l => `
                                 <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                                     <div>
                                         <span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-[10px] text-[#154284] mr-1.5">${esc(l.action)}</span>
@@ -8485,6 +9837,35 @@ service cloud.firestore {
                     studentsImpacted: sch?.students || 120,
                     budget: isSanitasi ? 150000000 : (status === 'belum' ? 280000000 : 200000000)
                 });
+            } else if (act === 'toggle-chart-panel') {
+                const pk = actBtn.dataset.panel;
+                if (pk) {
+                    state.chartPanels[pk] = !isChartPanelOpen(pk);
+                    renderActiveView();
+                }
+            } else if (act === 'set-filter') {
+                const k = actBtn.dataset.key;
+                if (k && Object.prototype.hasOwnProperty.call(state.filters, k)) {
+                    state.filters[k] = actBtn.dataset.val ?? '';
+                    renderActiveView();
+                }
+            } else if (act === 'reset-module-filters') {
+                const keys = String(actBtn.dataset.keys || '').split(',').map(x => x.trim()).filter(Boolean);
+                keys.forEach(k => {
+                    if (Object.prototype.hasOwnProperty.call(state.filters, k)) state.filters[k] = '';
+                });
+                if (actBtn.dataset.defaults) {
+                    try {
+                        const defs = JSON.parse(actBtn.dataset.defaults);
+                        Object.entries(defs).forEach(([k, v]) => {
+                            if (Object.prototype.hasOwnProperty.call(state.filters, k)) state.filters[k] = v;
+                        });
+                    } catch (err) {}
+                }
+                renderActiveView();
+            } else if (act === 'goto-kec-sekolah') {
+                state.filters.schKec = actBtn.dataset.kec || '';
+                switchMenu('sekolah');
             } else if (act.startsWith('modal-')) {
                 openModalByAction(act, actBtn.dataset.id || null);
             }
@@ -8618,7 +9999,7 @@ service cloud.firestore {
                 }
                 return;
             }
-            if (['kibSearch', 'gedungSearch', 'ruangSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch', 'profilSearch'].includes(t.dataset.filter)) {
+            if (['kibSearch', 'gedungSearch', 'ruangSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch', 'profilSearch', 'lahanSearch', 'asesmenSearch', 'arsipSearch', 'pemeliharaanSearch', 'eliminasiSearch', 'usulanSearch', 'daruratSearch', 'anggaranSearch', 'wilayahSearch', 'userSearch'].includes(t.dataset.filter)) {
                 state.filters[t.dataset.filter] = t.value;
                 if (t.dataset.filter === 'kibSearch') state.pagination.kibPage = 1;
                 if (t.dataset.filter === 'gedungSearch') state.pagination.gedungPage = 1;
