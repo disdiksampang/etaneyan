@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>e-TANEYAN — Elektronik Tata Aset Negeri, Evaluasi Yang Akuntabel &amp; Nyata</title>
-    <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154284'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%2393c5fd' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M12 52h40' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23154284' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%231d56a8' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' fill='none' stroke='%23154284' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M12 52h40' stroke='%230284c7' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -157,9 +157,9 @@
 
             <!-- Brand Logo -->
             <div class="relative z-10 flex items-center gap-3.5">
-                <div id="loginBrandLogoBox" class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg overflow-hidden p-1.5">
+                <div id="loginBrandLogoBox" class="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-lg overflow-hidden p-1.5">
                     <img id="loginLogoImg" src="./logo.png" alt="Logo e-TANEYAN" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
-                    <svg id="loginLogoFallback" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg id="loginLogoFallback" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#154284]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M2 10.5L12 3l10 7.5"/>
                         <path d="M5 10v9h14v-9"/>
                         <path d="M9.5 19v-5.5h5V19"/>
@@ -335,9 +335,9 @@
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-[#154284] text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shadow-xl">
             <div class="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div id="sidebarBrandLogoBox" class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden p-1">
+                    <div id="sidebarBrandLogoBox" class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-xs">
                         <img id="sidebarLogoImg" src="./logo.png" alt="Logo e-TANEYAN" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
-                        <svg id="sidebarLogoFallback" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <svg id="sidebarLogoFallback" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#154284]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/>
                         </svg>
                     </div>
@@ -2133,7 +2133,7 @@
             return /^https?:\/\//i.test(String(url || '').trim());
         }
 
-        const DEFAULT_FAVICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154284'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%2393c5fd' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M12 52h40' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E";
+        const DEFAULT_FAVICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23154284' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%231d56a8' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' fill='none' stroke='%23154284' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M12 52h40' stroke='%230284c7' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E";
 
         function normalizeBrandLogoUrl(rawUrl, fallbackPath) {
             const val = String(rawUrl || '').trim();
@@ -2196,9 +2196,9 @@
             const primaryUrl = getKopLogoUrl();
             const appFallback = getAppLogoUrl();
             return `
-                <div class="${sizeClass} shrink-0 flex items-center justify-center">
+                <div class="${sizeClass} rounded-2xl bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden">
                     <img src="${esc(primaryUrl)}" alt="Logo Kop Surat" data-fallback-app="${esc(appFallback)}" class="w-full h-full object-contain" onerror="if(!this.dataset.triedApp && this.dataset.fallbackApp && this.dataset.fallbackApp !== this.getAttribute('src')){this.dataset.triedApp='1';this.src=this.dataset.fallbackApp;return;}this.classList.add('hidden');this.nextElementSibling?.classList.remove('hidden');">
-                    <div class="hidden ${sizeClass} rounded-2xl bg-[#154284] text-white flex items-center justify-center">
+                    <div class="hidden ${sizeClass} rounded-2xl bg-white border border-slate-200 text-[#154284] flex items-center justify-center">
                         <svg xmlns="http://www.w3.org/2000/svg" class="${svgClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/>
                         </svg>
@@ -6565,9 +6565,9 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
                                             <div class="flex items-center gap-3">
-                                                <div class="w-12 h-12 rounded-xl bg-[#154284] p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                                                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
                                                     <img id="cfgLogoAppPreview" src="${esc(getAppLogoUrl())}" alt="Preview Logo Aplikasi" class="w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/></svg>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="hidden w-6 h-6 text-[#154284]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/></svg>
                                                 </div>
                                                 <div class="min-w-0 flex-1">
                                                     <div class="font-bold text-slate-900">Logo Aplikasi</div>
@@ -6589,7 +6589,7 @@
                                             <div class="flex items-center gap-3">
                                                 <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
                                                     <img id="cfgLogoKopPreview" src="${esc(getKopLogoUrl())}" alt="Preview Logo Kop" class="w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
-                                                    <div class="hidden w-10 h-10 rounded-xl bg-[#154284] text-white flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/></svg></div>
+                                                    <div class="hidden w-10 h-10 rounded-xl bg-white text-[#154284] flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/></svg></div>
                                                 </div>
                                                 <div class="min-w-0 flex-1">
                                                     <div class="font-bold text-slate-900">Logo Kop Surat</div>
