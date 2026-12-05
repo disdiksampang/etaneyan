@@ -193,7 +193,7 @@
 
                 <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
                     <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
-                        <div class="text-xl sm:text-2xl font-extrabold text-white">20</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-white">21</div>
                         <div class="text-[11px] text-blue-200 font-medium mt-0.5">Modul Terpadu</div>
                     </div>
                     <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
@@ -675,6 +675,19 @@
         // =========================================================================
         // 1. SEED DATA KABUPATEN SAMPANG (ACTIVE IMMEDIATELY IN MEMORY + FIRESTORE)
         // =========================================================================
+        const BUILDING_TYPES = [
+            'Gedung Ruang Kelas',
+            'Gedung Perpustakaan',
+            'Gedung Laboratorium IPA/TIK',
+            'Gedung Kantor / Ruang Guru',
+            'Bangunan Sanitasi / Toilet',
+            'Gedung UKS',
+            'Tempat Ibadah / Musholla',
+            'Gedung Olahraga / Serbaguna',
+            'Rumah Dinas',
+            'Gudang / Bangunan Penunjang'
+        ];
+
         const SEED = {
             users: [
                 { id: 'usr-admin', name: 'Drs. Ahmad Syafi’i, M.Pd.', email: 'admin@disdik.sampangkab.go.id', passwordHash: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', role: 'Admin Disdik', schoolId: '', status: 'Aktif' },
@@ -716,15 +729,15 @@
                 { id: 'lnd-5', schoolId: 'sch-20528434', name: 'Lahan Utama SDN Banyuates 1', area: 2600, certNo: 'SHP-35271101-0041', ownership: 'Hak Pakai Pemkab', value: 780000000 }
             ],
             buildings: [
-                { id: 'bld-1', schoolId: 'sch-20528347', name: 'Gedung Kelas 1–3 (Sayap Utara)', area: 216, floors: 1, year: 2009, condition: 'Rusak Berat', damagePct: 54.5 },
-                { id: 'bld-2', schoolId: 'sch-20528347', name: 'Gedung Kelas 4–6 & Ruang Guru', area: 252, floors: 1, year: 2017, condition: 'Rusak Ringan', damagePct: 14.0 },
-                { id: 'bld-3', schoolId: 'sch-20528650', name: 'Gedung Induk Ruang Kelas Blok A', area: 864, floors: 2, year: 2018, condition: 'Baik', damagePct: 0.0 },
-                { id: 'bld-4', schoolId: 'sch-20528650', name: 'Gedung Laboratorium IPA & TIK', area: 320, floors: 1, year: 2011, condition: 'Rusak Sedang', damagePct: 36.5 },
-                { id: 'bld-5', schoolId: 'sch-20528752', name: 'Gedung Ruang Kelas Utama', area: 420, floors: 2, year: 2019, condition: 'Baik', damagePct: 0.0 },
-                { id: 'bld-6', schoolId: 'sch-20528664', name: 'Gedung Perpustakaan & Kelas IX', area: 288, floors: 1, year: 2007, condition: 'Rusak Berat', damagePct: 61.0 },
-                { id: 'bld-7', schoolId: 'sch-20528305', name: 'Gedung Sentra Bermain & Kelas TK', area: 240, floors: 1, year: 2021, condition: 'Baik', damagePct: 0.0 },
-                { id: 'bld-8', schoolId: 'sch-20528434', name: 'Gedung Kelas 4–6 Pantura', area: 216, floors: 1, year: 2013, condition: 'Rusak Sedang', damagePct: 38.0 },
-                { id: 'bld-9', schoolId: 'sch-20528638', name: 'Gedung Kelas Induk Torjun', area: 310, floors: 1, year: 2016, condition: 'Baik', damagePct: 0.0 }
+                { id: 'bld-1', schoolId: 'sch-20528347', buildingType: 'Gedung Ruang Kelas', name: 'Gedung Kelas 1–3 (Sayap Utara)', area: 216, floors: 1, year: 2009, condition: 'Rusak Berat', damagePct: 54.5 },
+                { id: 'bld-2', schoolId: 'sch-20528347', buildingType: 'Gedung Kantor / Ruang Guru', name: 'Gedung Kelas 4–6 & Ruang Guru', area: 252, floors: 1, year: 2017, condition: 'Rusak Ringan', damagePct: 14.0 },
+                { id: 'bld-3', schoolId: 'sch-20528650', buildingType: 'Gedung Ruang Kelas', name: 'Gedung Induk Ruang Kelas Blok A', area: 864, floors: 2, year: 2018, condition: 'Baik', damagePct: 0.0 },
+                { id: 'bld-4', schoolId: 'sch-20528650', buildingType: 'Gedung Laboratorium IPA/TIK', name: 'Gedung Laboratorium IPA & TIK', area: 320, floors: 1, year: 2011, condition: 'Rusak Sedang', damagePct: 36.5 },
+                { id: 'bld-5', schoolId: 'sch-20528752', buildingType: 'Gedung Ruang Kelas', name: 'Gedung Ruang Kelas Utama', area: 420, floors: 2, year: 2019, condition: 'Baik', damagePct: 0.0 },
+                { id: 'bld-6', schoolId: 'sch-20528664', buildingType: 'Gedung Perpustakaan', name: 'Gedung Perpustakaan & Kelas IX', area: 288, floors: 1, year: 2007, condition: 'Rusak Berat', damagePct: 61.0 },
+                { id: 'bld-7', schoolId: 'sch-20528305', buildingType: 'Gedung Ruang Kelas', name: 'Gedung Sentra Bermain & Kelas TK', area: 240, floors: 1, year: 2021, condition: 'Baik', damagePct: 0.0 },
+                { id: 'bld-8', schoolId: 'sch-20528434', buildingType: 'Gedung Ruang Kelas', name: 'Gedung Kelas 4–6 Pantura', area: 216, floors: 1, year: 2013, condition: 'Rusak Sedang', damagePct: 38.0 },
+                { id: 'bld-9', schoolId: 'sch-20528638', buildingType: 'Gedung Ruang Kelas', name: 'Gedung Kelas Induk Torjun', area: 310, floors: 1, year: 2016, condition: 'Baik', damagePct: 0.0 }
             ],
             rooms: [
                 { id: 'rm-1', schoolId: 'sch-20528347', name: 'Ruang Kelas 1', type: 'Ruang Kelas', capacity: 28, condition: 'Rusak Berat' },
@@ -810,7 +823,8 @@
             maintenances: [
                 { id: 'mnt-1', schoolId: 'sch-20528650', buildingName: 'Gedung Induk Ruang Kelas Blok A', workType: 'Pengecatan & Perbaikan Plafon', fundSource: 'BOS Reguler', cost: 14500000, date: '2026-10-15', notes: 'Pengecatan ulang 6 ruang kelas dan penggantian 8 lembar plafon rusak ringan.' },
                 { id: 'mnt-2', schoolId: 'sch-20528347', buildingName: 'Gedung Kelas 4–6 & Ruang Guru', workType: 'Perbaikan Atap Bocor & Talang', fundSource: 'BOS Reguler', cost: 6250000, date: '2026-11-05', notes: 'Penggantian talang seng dan genteng pecah menjelang musim hujan.' }
-            ]
+            ],
+            sitePlans: []
         };
 
         // =========================================================================
@@ -827,9 +841,10 @@
             {
                 id: 'g2', label: 'DATA SARPRAS', roles: ['Admin Disdik', 'Verifikator', 'Verifikator Kecamatan', 'Operator Sekolah'],
                 items: [
+                    { id: 'profil', label: 'Profil Sekolah', icon: 'map', subtitle: 'Identitas satuan pendidikan, Site Plan bangunan sekolah, dan ringkasan sarpras' },
                     { id: 'ikhtisar', label: 'Ikhtisar Fasilitas', icon: 'clipboard-list', subtitle: 'Ringkasan lahan, gedung, ruang, KIB, dan skor kelayakan per sekolah' },
                     { id: 'lahan', label: 'Bidang & Lahan', icon: 'land-plot', subtitle: 'Pendataan luas tanah, nomor sertifikat, status hak, dan nilai aset' },
-                    { id: 'gedung', label: 'Gedung & Fisik', icon: 'building-2', subtitle: 'Inventaris bangunan gedung, lantai, tahun bangun, dan kondisi' },
+                    { id: 'gedung', label: 'Gedung & Fisik', icon: 'building-2', subtitle: 'Inventaris gedung, jenis bangunan, serta cek sekolah belum memiliki / kondisi rusak' },
                     { id: 'ruang', label: 'Unit Ruang', icon: 'door-open', subtitle: 'Daftar ruang kelas, perpustakaan, lab, toilet, dan UKS' },
                     { id: 'asesmen', label: 'Asesmen Kerusakan', icon: 'gauge', subtitle: 'Kalkulator interaktif persentase tingkat kerusakan bangunan' },
                     { id: 'arsip', label: 'Arsip Visual', icon: 'images', subtitle: 'Galeri dokumentasi foto kondisi sarana prasarana sekolah' },
@@ -884,10 +899,12 @@
                 gisJenjang: '', gisKec: '', gisLayer: 'kondisi', gisShowEmergency: true,
                 arsipSchool: '',
                 gedungSearch: '', gedungCond: '',
+                gedungType: '', gedungGapMode: 'all', gedungGapKec: '', gedungGapJenjang: '',
                 kibCat: 'ALL', kibCond: '', kibSchool: '', kibSearch: '', kibOpname: '',
                 auditSearch: '',
                 schSearch: '', schKec: '', schJenjang: '',
                 ikhtisarSearch: '', ikhtisarKec: '',
+                profilSchoolId: '', profilSearch: '', profilKec: '',
                 lapKec: '',
                 printPaper: 'A4'
             },
@@ -914,6 +931,7 @@
             bapArchives: clone(SEED.bapArchives),
             emergencies: clone(SEED.emergencies),
             maintenances: clone(SEED.maintenances),
+            sitePlans: clone(SEED.sitePlans),
             sessionMode: 'prod',
             settings: {
                 pemda: 'PEMERINTAH KABUPATEN SAMPANG',
@@ -939,8 +957,8 @@
         const CHUNK_SIZE = 650000; // Maks ~650 KB per dokumen (batas aman Firestore 1 MiB)
         const MAX_AUDIT_LOGS = 200;
         const MASTER_KEYS = ['schools', 'regions', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
-        const SCHOOL_DATA_KEYS = ['lands', 'buildings', 'rooms', 'assessments', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives', 'emergencies', 'maintenances'];
-        const ALL_BACKUP_KEYS = ['users', 'schools', 'regions', 'lands', 'buildings', 'rooms', 'assessments', 'galleries', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives', 'emergencies', 'maintenances', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
+        const SCHOOL_DATA_KEYS = ['lands', 'buildings', 'rooms', 'assessments', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives', 'emergencies', 'maintenances', 'sitePlans'];
+        const ALL_BACKUP_KEYS = ['users', 'schools', 'regions', 'lands', 'buildings', 'rooms', 'assessments', 'galleries', 'kibAssets', 'disposals', 'proposals', 'projects', 'bapArchives', 'emergencies', 'maintenances', 'sitePlans', 'auditLogs', 'settings', 'yearSnapshots', 'mutations'];
 
         let db = null, auth = null, fbUser = null, useCloud = false, activeFirebaseConfig = null, manifestUnsub = null, secondaryAuth = null;
         let localShardsMeta = {}; // { shardKey: { ver, chunks } }
@@ -1881,6 +1899,187 @@
             return 'Baik';
         }
 
+        function resolveBuildingType(b) {
+            if (b?.buildingType && BUILDING_TYPES.includes(b.buildingType)) return b.buildingType;
+            const raw = String(b?.buildingType || b?.name || '').toLowerCase();
+            if (/perpustakaan|perpus/.test(raw)) return 'Gedung Perpustakaan';
+            if (/lab|laboratorium|ipa|tik|komputer/.test(raw)) return 'Gedung Laboratorium IPA/TIK';
+            if (/toilet|wc|jamban|sanitasi|kamar mandi/.test(raw)) return 'Bangunan Sanitasi / Toilet';
+            if (/\buks\b|kesehatan/.test(raw)) return 'Gedung UKS';
+            if (/musholla|mushola|masjid|ibadah/.test(raw)) return 'Tempat Ibadah / Musholla';
+            if (/kantor|ruang guru|kepala sekolah|\btu\b/.test(raw)) return 'Gedung Kantor / Ruang Guru';
+            if (/olahraga|serbaguna|aula|gor/.test(raw)) return 'Gedung Olahraga / Serbaguna';
+            if (/rumah dinas|penjaga|asrama/.test(raw)) return 'Rumah Dinas';
+            if (/kelas|\brkb\b|sentra bermain/.test(raw)) return 'Gedung Ruang Kelas';
+            return 'Gudang / Bangunan Penunjang';
+        }
+
+        function isDamagedBuilding(cond) {
+            return cond === 'Rusak Ringan' || cond === 'Rusak Sedang' || cond === 'Rusak Berat';
+        }
+
+        function analyzeBuildingTypeCoverage(targetType, applyUiFilters = true) {
+            let schools = scopedSchools();
+            if (applyUiFilters) {
+                if (!isOp() && !isVerifKec() && state.filters.gedungGapKec) {
+                    schools = schools.filter(s => s.kecamatan === state.filters.gedungGapKec);
+                }
+                if (!isOp() && state.filters.gedungGapJenjang) {
+                    schools = schools.filter(s => s.jenjang === state.filters.gedungGapJenjang);
+                }
+            }
+
+            const bySchool = new Map();
+            for (const b of scopedList(state.buildings)) {
+                if (resolveBuildingType(b) !== targetType) continue;
+                if (!bySchool.has(b.schoolId)) bySchool.set(b.schoolId, []);
+                bySchool.get(b.schoolId).push(b);
+            }
+
+            const q = applyUiFilters ? (state.filters.gedungSearch || '').trim().toLowerCase() : '';
+            const gapMode = applyUiFilters ? (state.filters.gedungGapMode || 'all') : 'all';
+            const condFilter = applyUiFilters ? (state.filters.gedungCond || '') : '';
+            const condRank = { 'Rusak Berat': 3, 'Rusak Sedang': 2, 'Rusak Ringan': 1, 'Baik': 0 };
+
+            const stats = { totalSchools: schools.length, belumCount: 0, rusakCount: 0, baikCount: 0, totalUnits: 0 };
+            const rows = [];
+
+            for (const s of schools) {
+                const owned = bySchool.get(s.id) || [];
+                stats.totalUnits += owned.length;
+                const belumMemiliki = owned.length === 0;
+                const damagedUnits = owned.filter(b => isDamagedBuilding(b.condition));
+                const hasDamaged = damagedUnits.length > 0;
+
+                if (belumMemiliki) stats.belumCount++;
+                else if (hasDamaged) stats.rusakCount++;
+                else stats.baikCount++;
+
+                let include = false;
+                let statusType = '';
+                let matchedDamaged = damagedUnits;
+
+                if (belumMemiliki) {
+                    if ((gapMode === 'all' || gapMode === 'belum') && !condFilter) {
+                        include = true;
+                        statusType = 'belum';
+                    }
+                } else if (hasDamaged) {
+                    if (condFilter) matchedDamaged = damagedUnits.filter(b => b.condition === condFilter);
+                    if ((gapMode === 'all' || gapMode === 'rusak') && matchedDamaged.length > 0) {
+                        include = true;
+                        statusType = 'rusak';
+                    }
+                }
+
+                if (!include) continue;
+
+                if (q) {
+                    const bNames = owned.map(b => b.name).join(' ');
+                    if (!`${s.name} ${s.npsn} ${s.kecamatan} ${s.jenjang} ${bNames}`.toLowerCase().includes(q)) continue;
+                }
+
+                const worstRank = statusType === 'rusak'
+                    ? Math.max(...matchedDamaged.map(b => condRank[b.condition] || 0))
+                    : 2.5;
+
+                rows.push({ school: s, statusType, totalOwned: owned.length, damagedUnits: matchedDamaged, worstRank });
+            }
+
+            rows.sort((a, b) => (b.worstRank - a.worstRank) || a.school.name.localeCompare(b.school.name));
+            return { rows, stats };
+        }
+
+        function normalizeSitePlanUrl(rawUrl) {
+            const url = String(rawUrl || '').trim();
+            if (!url) return '';
+            if (url.startsWith('data:image/')) return url;
+            // Konversi otomatis tautan Google Drive menjadi gambar langsung beresolusi tinggi
+            const gdFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+            if (gdFile) return `https://drive.google.com/thumbnail?id=${gdFile[1]}&sz=w1600`;
+            const gdId = url.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
+            if (gdId) return `https://drive.google.com/thumbnail?id=${gdId[1]}&sz=w1600`;
+            // Konversi tautan Dropbox agar langsung menampilkan gambar mentah
+            if (/dropbox\.com/i.test(url) && /[?&]dl=0/i.test(url)) {
+                return url.replace(/([?&])dl=0/i, '$1raw=1');
+            }
+            return url;
+        }
+
+        function isSafeExternalUrl(url) {
+            return /^https?:\/\//i.test(String(url || '').trim());
+        }
+
+        function getSchoolSitePlan(schoolId) {
+            if (!schoolId) return null;
+            const rec = (state.sitePlans || []).find(x => x.schoolId === schoolId);
+            if (rec && (rec.imageUrl || rec.rawUrl)) return rec;
+            const sch = getSchool(schoolId);
+            if (sch?.sitePlanUrl) {
+                return {
+                    id: `sp-${schoolId}`,
+                    schoolId,
+                    title: `Site Plan ${sch.name}`,
+                    sourceType: sch.sitePlanUrl.startsWith('data:image/') ? 'upload' : 'link',
+                    imageUrl: normalizeSitePlanUrl(sch.sitePlanUrl),
+                    rawUrl: sch.sitePlanUrl.startsWith('data:image/') ? '' : sch.sitePlanUrl,
+                    caption: sch.sitePlanCaption || '',
+                    updatedAt: sch.updatedAt || ''
+                };
+            }
+            return null;
+        }
+
+        async function saveSchoolSitePlan(schoolId, { title = '', caption = '', file = null, linkUrl = '' }) {
+            const sch = getSchool(schoolId);
+            if (!sch) throw new Error('Sekolah tidak ditemukan.');
+            const existing = (state.sitePlans || []).find(x => x.schoolId === schoolId);
+            const cleanLink = String(linkUrl || '').trim();
+            if (cleanLink && !isSafeExternalUrl(cleanLink) && !cleanLink.startsWith('data:image/')) {
+                throw new Error('Link Site Plan harus diawali dengan http:// atau https://');
+            }
+
+            let imageUrl = existing?.imageUrl || '';
+            let rawUrl = cleanLink || (file ? '' : (existing?.rawUrl || ''));
+            let sourceType = existing?.sourceType || 'link';
+
+            if (file) {
+                if (!String(file.type || '').startsWith('image/')) {
+                    throw new Error('File yang diunggah harus berupa gambar (JPG, PNG, WEBP).');
+                }
+                showToast('Mengompresi gambar Site Plan beresolusi tinggi...', 'info');
+                imageUrl = await compressImageFile(file, null, 1400, 0.78);
+                sourceType = cleanLink ? 'upload+link' : 'upload';
+                rawUrl = cleanLink;
+            } else if (cleanLink) {
+                imageUrl = normalizeSitePlanUrl(cleanLink);
+                rawUrl = cleanLink;
+                sourceType = 'link';
+            } else if (!existing?.imageUrl) {
+                throw new Error('Pilih file gambar Site Plan untuk diunggah atau masukkan tautan (link) gambar.');
+            }
+
+            const docId = existing?.id || `sp-${schoolId}`;
+            const payload = {
+                schoolId,
+                title: String(title || '').trim() || `Site Plan ${sch.name}`,
+                caption: String(caption || '').trim(),
+                imageUrl,
+                rawUrl,
+                sourceType,
+                updatedBy: state.sessionUser?.name || 'Pengguna'
+            };
+            await saveRecord(
+                'sitePlans',
+                docId,
+                payload,
+                existing ? 'UBAH_SITEPLAN' : 'TAMBAH_SITEPLAN',
+                'Profil Sekolah',
+                `${existing ? 'Memperbarui' : 'Menambahkan'} Site Plan "${sch.name}" (${sourceType === 'upload' ? 'Upload Gambar' : sourceType === 'upload+link' ? 'Upload Gambar + Link' : 'Link Eksternal'}).`
+            );
+            return payload;
+        }
+
         function openWhatsAppNotify(phoneRaw, messageText) {
             let num = String(phoneRaw || '').replace(/[^\d]/g, '');
             if (num.startsWith('0')) num = '62' + num.slice(1);
@@ -2594,6 +2793,37 @@
                         <div id="chartCondKibDetailPanel" class="hidden bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft animate-view"></div>
 
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="font-bold text-slate-900 text-sm">Cek Ketersediaan &amp; Kondisi per Jenis Bangunan</h3>
+                                        <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Belum Memiliki &amp; Kondisi Rusak</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Pilih salah satu jenis bangunan untuk langsung menampilkan sekolah yang belum memiliki bangunan tersebut dan/atau dalam kondisi rusak.</p>
+                                </div>
+                                <select data-filter="berandaQuickBuildingType" class="px-3.5 py-2 rounded-xl bg-[#eaf1fb] border border-blue-200 text-[#154284] text-xs font-bold">
+                                    <option value="">-- Pilih Jenis Bangunan --</option>
+                                    ${BUILDING_TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                                ${BUILDING_TYPES.map(t => {
+                                    const { stats } = analyzeBuildingTypeCoverage(t, false);
+                                    const prioritas = stats.belumCount + stats.rusakCount;
+                                    return `<button type="button" data-action="goto-building-type" data-type="${esc(t)}" class="text-left p-3 rounded-xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 transition-colors space-y-1.5 group">
+                                        <div class="font-bold text-xs text-slate-900 group-hover:text-[#154284] line-clamp-1">${esc(t)}</div>
+                                        <div class="flex flex-wrap items-center gap-1 text-[10px] font-bold">
+                                            <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">${stats.belumCount} Belum</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800">${stats.rusakCount} Rusak</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">${stats.baikCount} Baik</span>
+                                        </div>
+                                        <div class="text-[10px] text-slate-500">${prioritas} sekolah prioritas →</div>
+                                    </button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
@@ -2998,6 +3228,256 @@
                 initLeafletMap();
             },
 
+            // 2B. PROFIL SEKOLAH & SITE PLAN BANGUNAN SEKOLAH
+            profil() {
+                const allScoped = scopedSchools();
+                const kecs = [...new Set(allScoped.map(s => s.kecamatan).filter(Boolean))].sort();
+                let filteredSchools = [...allScoped];
+                if (!isOp() && !isVerifKec() && state.filters.profilKec) {
+                    filteredSchools = filteredSchools.filter(s => s.kecamatan === state.filters.profilKec);
+                }
+                if (!isOp() && state.filters.profilSearch.trim()) {
+                    const q = state.filters.profilSearch.toLowerCase();
+                    filteredSchools = filteredSchools.filter(s => `${s.name} ${s.npsn} ${s.kecamatan} ${s.address || ''}`.toLowerCase().includes(q));
+                }
+
+                let activeSchool = null;
+                if (isOp()) {
+                    activeSchool = allScoped[0] || null;
+                } else {
+                    if (state.filters.profilSchoolId) {
+                        activeSchool = filteredSchools.find(s => s.id === state.filters.profilSchoolId)
+                            || allScoped.find(s => s.id === state.filters.profilSchoolId)
+                            || null;
+                    }
+                    if (!activeSchool) activeSchool = filteredSchools[0] || allScoped[0] || null;
+                    if (activeSchool) state.filters.profilSchoolId = activeSchool.id;
+                }
+
+                if (!activeSchool) {
+                    document.getElementById('mainContent').innerHTML = `<div class="bg-white p-10 rounded-2xl border border-slate-200 text-center text-xs text-slate-500">Data sekolah belum tersedia pada cakupan akun Anda.</div>`;
+                    return;
+                }
+
+                const s = activeSchool;
+                const sp = getSchoolSitePlan(s.id);
+                const lands = state.lands.filter(l => l.schoolId === s.id);
+                const blds = state.buildings.filter(b => b.schoolId === s.id);
+                const rms = state.rooms.filter(r => r.schoolId === s.id);
+                const kibs = state.kibAssets.filter(k => k.schoolId === s.id);
+                const totalLandArea = lands.reduce((sum, l) => sum + (Number(l.area) || 0), 0);
+                const totalKibVal = kibs.reduce((sum, a) => sum + (Number(a.value) || 0), 0);
+                const worst = schoolWorstCondition(s.id);
+                const gap = calcSchoolGap(s);
+                const canManageSitePlan = (isAdmin() || isOp()) && !isMySchoolLocked();
+                const gmapsUrl = (s.lat && s.lng) ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat + ',' + s.lng)}` : '';
+
+                const sourceBadge = sp
+                    ? (sp.sourceType === 'upload'
+                        ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Upload Gambar</span>`
+                        : sp.sourceType === 'upload+link'
+                            ? `<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">Upload Gambar + Link</span>`
+                            : `<span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold">Link Eksternal</span>`)
+                    : `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Belum Diunggah</span>`;
+
+                const spImgSrc = sp ? normalizeSitePlanUrl(sp.imageUrl || sp.rawUrl) : '';
+                const spExternalLink = sp && isSafeExternalUrl(sp.rawUrl || sp.imageUrl) ? (sp.rawUrl || sp.imageUrl) : '';
+
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="space-y-5 animate-view">
+                        ${!isOp() ? `<div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                <input type="text" data-filter="profilSearch" value="${esc(state.filters.profilSearch)}" placeholder="Cari sekolah / NPSN..." class="w-full sm:w-48 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                ${!isVerifKec() ? `<select data-filter="profilKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Kecamatan (${kecs.length})</option>
+                                    ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.profilKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                </select>` : ''}
+                                <select data-filter="profilSchoolId" class="flex-1 min-w-[220px] max-w-md px-3 py-2 rounded-xl bg-[#eaf1fb] border border-blue-200 text-[#154284] text-xs font-bold">
+                                    ${(filteredSchools.length ? filteredSchools : allScoped).slice(0, 250).map(item => `<option value="${item.id}" ${item.id === s.id ? 'selected' : ''}>${esc(item.name)} (${esc(item.npsn)}) · Kec. ${esc(item.kecamatan)}</option>`).join('')}
+                                </select>
+                            </div>
+                            <span class="text-[11px] text-slate-500">Menampilkan profil dari <strong>${filteredSchools.length}</strong> sekolah</span>
+                        </div>` : ''}
+
+                        <!-- KARTU IDENTITAS PROFIL SEKOLAH -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-5">
+                            <div class="flex flex-wrap items-start justify-between gap-4">
+                                <div class="space-y-1.5">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-[#154284] text-white font-bold text-[11px]">${esc(s.jenjang)}</span>
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-[#eaf1fb] text-[#154284] font-mono font-bold text-[11px]">NPSN ${esc(s.npsn)}</span>
+                                        ${condBadge(worst)}
+                                        ${s.isLocked ? `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold text-[10px]">🔒 Terkunci</span>` : ''}
+                                    </div>
+                                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">${esc(s.name)}</h2>
+                                    <p class="text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                        <span><strong>Kecamatan:</strong> ${esc(s.kecamatan)}</span>
+                                        <span>·</span>
+                                        <span><strong>Kepala Sekolah:</strong> ${esc(s.principal || '-')}</span>
+                                        <span>·</span>
+                                        <span><strong>Siswa:</strong> ${(Number(s.students) || 0).toLocaleString('id-ID')} Orang</span>
+                                    </p>
+                                    <p class="text-xs text-slate-500">${esc(s.address || 'Alamat belum dilengkapi')}</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${gmapsUrl ? `<a href="${gmapsUrl}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>Google Maps ↗</a>` : ''}
+                                    ${isAdmin() ? `<button type="button" data-action="modal-sekolah" data-id="${s.id}" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit Profil</button>` : ''}
+                                    <button type="button" data-action="goto-school-kib" data-id="${s.id}" class="px-3.5 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-bold inline-flex items-center gap-1.5">Lihat KIB →</button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-3 border-t border-slate-100">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <div class="text-[10px] text-slate-500 font-semibold">Luas Lahan Tercatat</div>
+                                    <div class="text-lg font-extrabold text-slate-900 mt-0.5">${totalLandArea.toLocaleString('id-ID')} m²</div>
+                                    <div class="text-[10px] text-slate-500">${lands.length} Bidang Tanah</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <div class="text-[10px] text-slate-500 font-semibold">Bangunan &amp; Gedung</div>
+                                    <div class="text-lg font-extrabold text-slate-900 mt-0.5">${blds.length} Gedung</div>
+                                    <div class="text-[10px] text-rose-600 font-semibold">${blds.filter(b => isDamagedBuilding(b.condition)).length} Kondisi Rusak</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <div class="text-[10px] text-slate-500 font-semibold">Unit Ruang &amp; RKB</div>
+                                    <div class="text-lg font-extrabold text-slate-900 mt-0.5">${rms.length} Ruang</div>
+                                    <div class="text-[10px] ${gap.rkbGap > 0 ? 'text-rose-600 font-bold' : 'text-emerald-700 font-semibold'}">${gap.rkbGap > 0 ? `Kurang ${gap.rkbGap} RKB` : 'RKB Terpenuhi'}</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                    <div class="text-[10px] text-slate-500 font-semibold">Total Nilai Aset KIB</div>
+                                    <div class="text-lg font-extrabold text-[#154284] mt-0.5">${rpCompact(totalKibVal)}</div>
+                                    <div class="text-[10px] text-slate-500">${kibs.length} Item Inventaris</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SEKSI UTAMA: SITE PLAN BANGUNAN SEKOLAH (LANGSUNG TAMPIL) -->
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
+                            <div class="px-6 py-4 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <i data-lucide="map" class="w-4 h-4 text-[#154284]"></i>
+                                        <h3 class="font-extrabold text-slate-900 text-sm">Site Plan Bangunan Sekolah</h3>
+                                        ${sourceBadge}
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">${sp ? `${esc(sp.title)}${sp.updatedAt ? ` · Diperbarui ${fmtDateTime(sp.updatedAt)}` : ''}${sp.updatedBy ? ` oleh ${esc(sp.updatedBy)}` : ''}` : 'Unggah gambar denah/site plan atau tempel tautan (link) gambar agar langsung tampil pada profil sekolah.'}</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${sp ? `
+                                        <button type="button" data-action="open-siteplan-lightbox" data-school-id="${s.id}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#eaf1fb] text-[#154284] border border-slate-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>Perbesar</button>
+                                        ${spExternalLink ? `<a href="${esc(spExternalLink)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"><i data-lucide="external-link" class="w-3.5 h-3.5"></i>Buka Link</a>` : `<a href="${esc(spImgSrc)}" download="SitePlan_${esc(s.npsn)}.jpg" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"><i data-lucide="download" class="w-3.5 h-3.5"></i>Unduh</a>`}
+                                    ` : ''}
+                                    ${canManageSitePlan ? `
+                                        <button type="button" data-action="toggle-inline-siteplan-form" class="px-3.5 py-1.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-xs"><i data-lucide="${sp ? 'refresh-cw' : 'upload'}" class="w-3.5 h-3.5"></i>${sp ? 'Ganti / Update Site Plan' : 'Upload / Tambah Link'}</button>
+                                        ${sp ? `<button type="button" data-action="delete-siteplan" data-school-id="${s.id}" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-xs font-bold inline-flex items-center gap-1 transition-colors" title="Hapus Site Plan"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <div class="p-6 space-y-5">
+                                ${sp ? `
+                                    <div class="space-y-3">
+                                        <div class="relative rounded-2xl border border-slate-200 bg-slate-100/70 overflow-hidden flex items-center justify-center min-h-[260px]">
+                                            <img id="sitePlanMainImg" src="${esc(spImgSrc)}" data-action="open-siteplan-lightbox" data-school-id="${s.id}" alt="${esc(sp.title)}" class="w-full max-h-[560px] object-contain cursor-zoom-in transition-transform duration-200" onerror="this.classList.add('hidden'); document.getElementById('sitePlanImgError')?.classList.remove('hidden');">
+                                            <div id="sitePlanImgError" class="hidden p-8 text-center space-y-3 max-w-md">
+                                                <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="image-off" class="w-6 h-6"></i></div>
+                                                <div class="font-bold text-sm text-slate-800">Pratinjau gambar dari tautan tidak dapat dimuat langsung</div>
+                                                <p class="text-xs text-slate-500">Pastikan tautan mengarah langsung ke file gambar (JPG/PNG/WEBP), atau jika memakai Google Drive pastikan izin akses disetel ke <strong>"Siapa saja yang memiliki link"</strong>.</p>
+                                                ${spExternalLink ? `<a href="${esc(spExternalLink)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-bold"><i data-lucide="external-link" class="w-3.5 h-3.5"></i>Buka Tautan Site Plan di Tab Baru</a>` : ''}
+                                            </div>
+                                        </div>
+                                        ${sp.caption ? `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700"><strong>Keterangan Denah / Site Plan:</strong> ${esc(sp.caption)}</div>` : ''}
+                                    </div>
+                                ` : `
+                                    <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-8 text-center space-y-3">
+                                        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#eaf1fb] text-[#154284] flex items-center justify-center"><i data-lucide="map" class="w-7 h-7"></i></div>
+                                        <div>
+                                            <div class="font-extrabold text-sm text-slate-900">Site Plan Bangunan Sekolah Belum Tersedia</div>
+                                            <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Tambahkan denah tata letak bangunan sekolah dengan mengunggah file gambar (JPG/PNG/WEBP) dan/atau menempelkan link gambar/Google Drive di bawah ini.</p>
+                                        </div>
+                                    </div>
+                                `}
+
+                                ${canManageSitePlan ? `
+                                    <form id="inlineSitePlanForm" data-form="siteplan-inline" data-school-id="${s.id}" class="${sp ? 'hidden ' : ''}p-5 rounded-2xl bg-[#eaf1fb]/55 border border-blue-200/90 space-y-4 text-xs">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <div>
+                                                <div class="font-extrabold text-sm text-[#154284]">${sp ? 'Perbarui Site Plan Bangunan Sekolah' : 'Upload Gambar dan/atau Link Site Plan'}</div>
+                                                <div class="text-[11px] text-slate-600">Anda dapat mengunggah file gambar, menempel link gambar/Google Drive, atau keduanya sekaligus.</div>
+                                            </div>
+                                            ${sp ? `<button type="button" data-action="toggle-inline-siteplan-form" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 text-[11px] font-bold">Tutup</button>` : ''}
+                                        </div>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block font-bold text-slate-700 mb-1">1. Upload Gambar Site Plan (JPG / PNG / WEBP)</label>
+                                                <input type="file" name="sitePlanFile" accept="image/*" data-siteplan-preview="inlineSitePlanPreview" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs">
+                                                <p class="text-[10px] text-slate-500 mt-1">Otomatis dikompresi jernih (maks. 1400px) &amp; tersimpan aman di shard sekolah.</p>
+                                            </div>
+                                            <div>
+                                                <label class="block font-bold text-slate-700 mb-1">2. Atau / Sekaligus Link Gambar / Google Drive</label>
+                                                <input type="url" name="sitePlanLink" value="${esc(sp?.rawUrl || '')}" placeholder="https://... atau link berbagi Google Drive" data-siteplan-preview="inlineSitePlanPreview" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs">
+                                                <p class="text-[10px] text-slate-500 mt-1">Mendukung URL gambar langsung maupun tautan berbagi Google Drive publik.</p>
+                                            </div>
+                                            <div>
+                                                <label class="block font-bold text-slate-700 mb-1">Judul Site Plan</label>
+                                                <input type="text" name="title" value="${esc(sp?.title || `Site Plan ${s.name}`)}" placeholder="Site Plan Eksisting Tahun 2026" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs">
+                                            </div>
+                                            <div>
+                                                <label class="block font-bold text-slate-700 mb-1">Keterangan / Catatan Denah (Opsional)</label>
+                                                <input type="text" name="caption" value="${esc(sp?.caption || '')}" placeholder="Misal: Skala 1:200, Blok A–C, Lapangan & Sanitasi" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs">
+                                            </div>
+                                        </div>
+                                        <div id="inlineSitePlanPreview" class="hidden p-3 rounded-xl bg-white border border-blue-200 space-y-2">
+                                            <div class="text-[11px] font-bold text-[#154284]">Pratinjau Site Plan sebelum disimpan:</div>
+                                            <img src="" alt="Pratinjau Site Plan" class="max-h-56 w-auto mx-auto rounded-lg object-contain border border-slate-200">
+                                        </div>
+                                        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold inline-flex items-center gap-1.5 shadow-xs">
+                                                <i data-lucide="save" class="w-3.5 h-3.5"></i>Simpan &amp; Tampilkan Site Plan
+                                            </button>
+                                        </div>
+                                    </form>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- DAFTAR BANGUNAN DI SEKOLAH INI -->
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
+                            <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">Daftar Gedung &amp; Jenis Bangunan (${blds.length} Unit)</h3>
+                                    <p class="text-[11px] text-slate-500">Rincian kondisi fisik bangunan pada ${esc(s.name)}</p>
+                                </div>
+                                ${canManageSitePlan ? `<button type="button" data-action="modal-gedung-prefill" data-school-id="${s.id}" data-building-type="${esc(BUILDING_TYPES[0])}" class="px-3.5 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Gedung</button>` : ''}
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
+                                        <th class="p-3.5">Nama &amp; Jenis Bangunan</th><th class="p-3.5">Luas / Lantai</th><th class="p-3.5">Tahun</th><th class="p-3.5">Kondisi</th><th class="p-3.5 text-center">Aksi</th>
+                                    </tr></thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${blds.map(b => {
+                                            const bType = resolveBuildingType(b);
+                                            return `<tr class="hover:bg-slate-50/70">
+                                                <td class="p-3.5">
+                                                    <div class="font-bold text-slate-900">${esc(b.name)}</div>
+                                                    <span class="inline-flex items-center px-2 py-0.5 mt-1 rounded-md bg-[#eaf1fb] text-[#154284] font-semibold text-[10px]">${esc(bType)}</span>
+                                                </td>
+                                                <td class="p-3.5">${b.area || 0} m² · ${b.floors || 1} Lt</td>
+                                                <td class="p-3.5">${b.year || '-'}</td>
+                                                <td class="p-3.5"><div class="flex items-center gap-2">${condBadge(b.condition)}<span class="text-[11px] font-bold text-slate-500">${b.damagePct || 0}%</span></div></td>
+                                                <td class="p-3.5 text-center whitespace-nowrap">
+                                                    <button type="button" data-action="open-building-history" data-id="${b.id}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors"><i data-lucide="history" class="w-3 h-3"></i>Riwayat</button>
+                                                </td>
+                                            </tr>`;
+                                        }).join('') || `<tr><td colspan="5" class="p-8 text-center text-slate-400">Belum ada data gedung tercatat untuk sekolah ini.</td></tr>`}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
             // 3. IKHTISAR FASILITAS
             ikhtisar() {
                 let schools = scopedSchools();
@@ -3009,6 +3489,7 @@
                 }
                 const totalMatched = schools.length;
                 const displayed = schools.slice(0, 36);
+                const canEditSp = (isAdmin() || isOp()) && !isMySchoolLocked();
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         ${!isOp() ? `<div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
@@ -3029,21 +3510,35 @@
                             const kibs = state.kibAssets.filter(k => k.schoolId === s.id);
                             const avgDmg = blds.length ? blds.reduce((sum, b) => sum + (Number(b.damagePct) || 0), 0) / blds.length : 0;
                             const layakPct = Math.max(0, Math.round(100 - avgDmg));
+                            const sp = getSchoolSitePlan(s.id);
+                            const spThumb = sp ? normalizeSitePlanUrl(sp.imageUrl || sp.rawUrl) : '';
                             return `
-                                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft space-y-4">
-                                    <div class="flex items-start justify-between gap-2">
-                                        <div>
-                                            <span class="px-2 py-0.5 rounded-md bg-[#eaf1fb] text-[#154284] font-bold text-[10px]">${esc(s.jenjang)} · NPSN ${esc(s.npsn)}</span>
-                                            <h3 class="font-extrabold text-slate-900 text-sm mt-1">${esc(s.name)}</h3>
-                                            <p class="text-[11px] text-slate-500">Kec. ${esc(s.kecamatan)} · ${esc(s.principal)}</p>
+                                <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft space-y-4 flex flex-col justify-between">
+                                    <div class="space-y-3.5">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <div>
+                                                <span class="px-2 py-0.5 rounded-md bg-[#eaf1fb] text-[#154284] font-bold text-[10px]">${esc(s.jenjang)} · NPSN ${esc(s.npsn)}</span>
+                                                <h3 class="font-extrabold text-slate-900 text-sm mt-1">${esc(s.name)}</h3>
+                                                <p class="text-[11px] text-slate-500">Kec. ${esc(s.kecamatan)} · ${esc(s.principal)}</p>
+                                            </div>
+                                            ${condBadge(schoolWorstCondition(s.id))}
                                         </div>
-                                        ${condBadge(schoolWorstCondition(s.id))}
+                                        ${spThumb ? `
+                                            <div data-action="goto-school-profil" data-id="${s.id}" class="relative h-32 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 cursor-pointer group">
+                                                <img src="${esc(spThumb)}" alt="Site Plan ${esc(s.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'">
+                                                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[10px] font-bold">Site Plan Tersedia</span>
+                                            </div>
+                                        ` : ''}
+                                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                                            <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-500">Luas Lahan</div><div class="font-bold text-slate-900">${lArea.toLocaleString('id-ID')} m²</div></div>
+                                            <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-500">Gedung / Ruang</div><div class="font-bold text-slate-900">${blds.length} Gdg · ${rms.length} Rng</div></div>
+                                            <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-500">Item Aset KIB</div><div class="font-bold text-slate-900">${kibs.length} Item</div></div>
+                                            <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-500">Skor Kelayakan</div><div class="font-extrabold ${layakPct>=80?'text-emerald-600':layakPct>=60?'text-amber-600':'text-rose-600'}">${layakPct}%</div></div>
+                                        </div>
                                     </div>
-                                    <div class="grid grid-cols-2 gap-2.5 text-xs">
-                                        <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-500">Luas Lahan</div><div class="font-bold text-slate-900">${lArea.toLocaleString('id-ID')} m²</div></div>
-                                        <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-500">Gedung / Ruang</div><div class="font-bold text-slate-900">${blds.length} Gdg · ${rms.length} Rng</div></div>
-                                        <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-500">Item Aset KIB</div><div class="font-bold text-slate-900">${kibs.length} Item</div></div>
-                                        <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-slate-500">Skor Kelayakan</div><div class="font-extrabold ${layakPct>=80?'text-emerald-600':layakPct>=60?'text-amber-600':'text-rose-600'}">${layakPct}%</div></div>
+                                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                        <button type="button" data-action="goto-school-profil" data-id="${s.id}" class="text-xs font-bold text-[#154284] hover:underline inline-flex items-center gap-1"><i data-lucide="map" class="w-3.5 h-3.5"></i>Profil &amp; Site Plan →</button>
+                                        ${canEditSp ? `<button type="button" data-action="modal-siteplan" data-id="${s.id}" class="px-2.5 py-1 rounded-lg bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white text-[11px] font-bold transition-colors">${sp ? 'Update Site Plan' : '+ Site Plan'}</button>` : ''}
                                     </div>
                                 </div>
                             `;
@@ -3107,29 +3602,168 @@
                 `;
             },
 
-            // 5. GEDUNG & FISIK (DENGAN FILTER & PAGINASI)
+            // 5. GEDUNG & FISIK (DENGAN JENIS BANGUNAN, ANALISIS KESENJANGAN SEKOLAH & PAGINASI)
             gedung() {
+                const selectedType = state.filters.gedungType || '';
+                const canEdit = isAdmin() || isOp();
+                const pageSize = state.pagination.pageSize || 50;
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+
+                if (selectedType) {
+                    const { rows, stats } = analyzeBuildingTypeCoverage(selectedType, true);
+                    const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+                    if (state.pagination.gedungPage > totalPages) state.pagination.gedungPage = totalPages;
+                    const curPage = Math.max(1, state.pagination.gedungPage);
+                    const pageItems = rows.slice((curPage - 1) * pageSize, curPage * pageSize);
+                    const curMode = state.filters.gedungGapMode || 'all';
+
+                    document.getElementById('mainContent').innerHTML = `
+                        <div class="space-y-4 animate-view">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                        <select data-filter="gedungType" class="px-3 py-2 rounded-xl bg-[#eaf1fb] border border-blue-300 text-[#154284] text-xs font-bold">
+                                            <option value="">-- Semua Jenis Bangunan (Daftar Gedung) --</option>
+                                            ${BUILDING_TYPES.map(t => `<option value="${esc(t)}" ${selectedType === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+                                        </select>
+                                        <input type="text" data-filter="gedungSearch" value="${esc(state.filters.gedungSearch)}" placeholder="Cari nama sekolah, NPSN, kecamatan..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                        ${!isOp() ? `<select data-filter="gedungGapJenjang" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                            <option value="">Semua Jenjang</option>
+                                            ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.gedungGapJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
+                                        </select>` : ''}
+                                        ${(!isOp() && !isVerifKec()) ? `<select data-filter="gedungGapKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                            <option value="">Semua Kecamatan</option>
+                                            ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.gedungGapKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                        </select>` : ''}
+                                        <select data-filter="gedungCond" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                            <option value="">Semua Tingkat Rusak</option>
+                                            ${['Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'].map(c => `<option value="${c}" ${state.filters.gedungCond === c ? 'selected' : ''}>Hanya ${c}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button type="button" data-action="export-building-gap-xlsx" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>Ekspor Excel
+                                        </button>
+                                        <button type="button" data-action="reset-gedung-type" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>
+                                        ${canEdit ? `<button type="button" data-action="modal-gedung-prefill" data-building-type="${esc(selectedType)}" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Gedung</button>` : ''}
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100 text-xs">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <div class="text-[10px] text-slate-500 font-semibold">Total Sekolah Cakupan</div>
+                                        <div class="text-xl font-extrabold text-slate-900 mt-0.5">${stats.totalSchools}</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-200/80">
+                                        <div class="text-[10px] text-rose-700 font-semibold">Belum Memiliki</div>
+                                        <div class="text-xl font-extrabold text-rose-700 mt-0.5">${stats.belumCount} <span class="text-[11px] font-semibold">Sekolah</span></div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/80">
+                                        <div class="text-[10px] text-amber-800 font-semibold">Memiliki (Kondisi Rusak)</div>
+                                        <div class="text-xl font-extrabold text-amber-800 mt-0.5">${stats.rusakCount} <span class="text-[11px] font-semibold">Sekolah</span></div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/80">
+                                        <div class="text-[10px] text-emerald-700 font-semibold">Sudah Memiliki (Kondisi Baik)</div>
+                                        <div class="text-xl font-extrabold text-emerald-700 mt-0.5">${stats.baikCount} <span class="text-[11px] font-semibold">Sekolah</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                        <button type="button" data-action="gedung-gap-mode" data-mode="all" class="px-3 py-1.5 rounded-xl font-bold transition-colors ${curMode === 'all' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Belum Memiliki &amp; Rusak (${stats.belumCount + stats.rusakCount})</button>
+                                        <button type="button" data-action="gedung-gap-mode" data-mode="belum" class="px-3 py-1.5 rounded-xl font-bold transition-colors ${curMode === 'belum' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Hanya Belum Memiliki (${stats.belumCount})</button>
+                                        <button type="button" data-action="gedung-gap-mode" data-mode="rusak" class="px-3 py-1.5 rounded-xl font-bold transition-colors ${curMode === 'rusak' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Hanya Kondisi Rusak (${stats.rusakCount})</button>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500">Menampilkan sekolah yang <strong>belum memiliki</strong> dan/atau memiliki <strong>${esc(selectedType)}</strong> dengan kondisi rusak.</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
+                                        <th class="p-3.5">NPSN &amp; Satuan Pendidikan</th>
+                                        <th class="p-3.5">Jenjang / Kecamatan</th>
+                                        <th class="p-3.5">Status ${esc(selectedType)}</th>
+                                        <th class="p-3.5">Rincian Kondisi Bangunan</th>
+                                        <th class="p-3.5 text-center">Tindak Lanjut</th>
+                                    </tr></thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${pageItems.map(item => {
+                                            const s = item.school;
+                                            const isBelum = item.statusType === 'belum';
+                                            const statusPill = isBelum
+                                                ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Belum Memiliki</span>`
+                                                : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Kondisi Rusak (${item.damagedUnits.length}/${item.totalOwned} Unit)</span>`;
+
+                                            const detailHtml = isBelum
+                                                ? `<span class="text-slate-400 italic">Belum ada data ${esc(selectedType)} pada sekolah ini.</span>`
+                                                : `<div class="space-y-1.5">${item.damagedUnits.map(b => `
+                                                    <div class="flex flex-wrap items-center gap-1.5">
+                                                        <span class="font-bold text-slate-800">${esc(b.name)}</span>
+                                                        <span class="text-[10px] text-slate-500">(${b.area || 0} m² · Th ${b.year || '-'})</span>
+                                                        ${condBadge(b.condition)}
+                                                        <span class="text-[10px] font-bold text-rose-600">${b.damagePct || 0}%</span>
+                                                    </div>
+                                                `).join('')}</div>`;
+
+                                            return `<tr class="hover:bg-slate-50/70">
+                                                <td class="p-3.5">
+                                                    <div class="font-mono text-[11px] font-semibold text-[#154284]">${esc(s.npsn)}</div>
+                                                    <div class="font-bold text-slate-900">${esc(s.name)}</div>
+                                                    <div class="text-[10px] text-slate-400 truncate max-w-xs">${esc(s.address || '')}</div>
+                                                </td>
+                                                <td class="p-3.5 whitespace-nowrap">
+                                                    <span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-[10px]">${esc(s.jenjang)}</span>
+                                                    <div class="text-slate-600 mt-1">Kec. ${esc(s.kecamatan)}</div>
+                                                </td>
+                                                <td class="p-3.5 whitespace-nowrap">${statusPill}</td>
+                                                <td class="p-3.5">${detailHtml}</td>
+                                                <td class="p-3.5 text-center whitespace-nowrap">
+                                                    ${isBelum && canEdit ? `
+                                                        <button type="button" data-action="modal-gedung-prefill" data-school-id="${s.id}" data-building-type="${esc(selectedType)}" class="px-2.5 py-1.5 rounded-lg bg-[#154284] hover:bg-[#0f3166] text-white text-[11px] font-bold inline-flex items-center gap-1 mr-1"><i data-lucide="plus" class="w-3 h-3"></i>Catat</button>
+                                                        <button type="button" data-action="workflow-usulan-from-gap" data-school-id="${s.id}" data-building-type="${esc(selectedType)}" data-status="belum" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-[11px] font-bold transition-colors mr-1">Ajukan</button>
+                                                    ` : ''}
+                                                    ${!isBelum ? `
+                                                        <button type="button" data-action="open-building-history" data-id="${item.damagedUnits[0].id}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors mr-1"><i data-lucide="history" class="w-3 h-3"></i>Riwayat</button>
+                                                        ${canEdit ? `<button type="button" data-action="modal-gedung" data-id="${item.damagedUnits[0].id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100 mr-1"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>` : ''}
+                                                    ` : ''}
+                                                    <button type="button" data-action="goto-school-kib" data-id="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white text-[11px] font-bold transition-colors">KIB →</button>
+                                                </td>
+                                            </tr>`;
+                                        }).join('') || `<tr><td colspan="5" class="p-8 text-center text-emerald-700 font-semibold">Seluruh sekolah pada cakupan filter sudah memiliki ${esc(selectedType)} dalam kondisi Baik.</td></tr>`}
+                                    </tbody>
+                                </table>
+                                ${renderPaginationBar('gedung', rows.length, curPage, pageSize)}
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
                 let list = scopedList(state.buildings);
                 if (state.filters.gedungCond) list = list.filter(b => b.condition === state.filters.gedungCond);
                 if (state.filters.gedungSearch.trim()) {
                     const q = state.filters.gedungSearch.toLowerCase();
                     list = list.filter(b => {
                         const s = getSchool(b.schoolId);
-                        return `${b.name} ${s?.name || ''} ${s?.npsn || ''} ${s?.kecamatan || ''}`.toLowerCase().includes(q);
+                        const bType = resolveBuildingType(b);
+                        return `${b.name} ${bType} ${s?.name || ''} ${s?.npsn || ''} ${s?.kecamatan || ''}`.toLowerCase().includes(q);
                     });
                 }
-                const pageSize = state.pagination.pageSize || 50;
                 const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
                 if (state.pagination.gedungPage > totalPages) state.pagination.gedungPage = totalPages;
                 const curPage = Math.max(1, state.pagination.gedungPage);
                 const pageItems = list.slice((curPage - 1) * pageSize, curPage * pageSize);
 
-                const canEdit = isAdmin() || isOp();
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
-                                <input type="text" data-filter="gedungSearch" value="${esc(state.filters.gedungSearch)}" placeholder="Cari nama gedung, sekolah, NPSN..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                <select data-filter="gedungType" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+                                    <option value="">Semua Jenis Bangunan (Cek Sekolah Belum Punya/Rusak)</option>
+                                    ${BUILDING_TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+                                </select>
+                                <input type="text" data-filter="gedungSearch" value="${esc(state.filters.gedungSearch)}" placeholder="Cari nama gedung, jenis, sekolah, NPSN..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                                 <select data-filter="gedungCond" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
                                     <option value="">Semua Kondisi</option>
                                     ${['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'].map(c => `<option value="${c}" ${state.filters.gedungCond === c ? 'selected' : ''}>${c}</option>`).join('')}
@@ -3141,13 +3775,17 @@
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
-                                    <th class="p-3.5">Nama Gedung</th><th class="p-3.5">Satuan Pendidikan</th><th class="p-3.5">Luas / Lantai</th><th class="p-3.5">Tahun Bangun</th><th class="p-3.5">Kondisi</th><th class="p-3.5 text-center">Riwayat &amp; Aksi</th>
+                                    <th class="p-3.5">Nama &amp; Jenis Bangunan</th><th class="p-3.5">Satuan Pendidikan</th><th class="p-3.5">Luas / Lantai</th><th class="p-3.5">Tahun Bangun</th><th class="p-3.5">Kondisi</th><th class="p-3.5 text-center">Riwayat &amp; Aksi</th>
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
                                     ${pageItems.map(b => {
                                         const s = getSchool(b.schoolId);
+                                        const bType = resolveBuildingType(b);
                                         return `<tr class="hover:bg-slate-50/70">
-                                            <td class="p-3.5 font-bold text-slate-900">${esc(b.name)}</td>
+                                            <td class="p-3.5">
+                                                <div class="font-bold text-slate-900">${esc(b.name)}</div>
+                                                <button type="button" data-action="goto-building-type" data-type="${esc(bType)}" class="inline-flex items-center px-2 py-0.5 mt-1 rounded-md bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white font-semibold text-[10px] transition-colors">${esc(bType)}</button>
+                                            </td>
                                             <td class="p-3.5">${s ? esc(s.name) : '-'}</td>
                                             <td class="p-3.5">${b.area} m² · ${b.floors || 1} Lt</td>
                                             <td class="p-3.5">${b.year}</td>
@@ -3946,6 +4584,26 @@
                         </div>
 
                         <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-bold text-slate-900 text-sm">Klasifikasi Jenis Bangunan Satuan Pendidikan</h3>
+                                <span class="text-[11px] text-slate-500">Klik kartu untuk melihat daftar sekolah belum memiliki / kondisi rusak</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                                ${BUILDING_TYPES.map(t => {
+                                    const { stats } = analyzeBuildingTypeCoverage(t, false);
+                                    return `<button type="button" data-action="goto-building-type" data-type="${esc(t)}" class="text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 space-y-1.5 transition-colors">
+                                        <div class="font-bold text-xs text-slate-900">${esc(t)}</div>
+                                        <div class="text-[11px] text-slate-600">Tercatat: <strong>${stats.totalUnits} Unit</strong></div>
+                                        <div class="flex flex-wrap gap-1 pt-1 text-[10px] font-bold">
+                                            <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">${stats.belumCount} Belum</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800">${stats.rusakCount} Rusak</span>
+                                        </div>
+                                    </button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
                             <h3 class="font-bold text-slate-900 text-sm">Klasifikasi Buku Induk KIB A–F (Permendagri 19/2016)</h3>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                 ${kibs.map(k => {
@@ -3999,7 +4657,7 @@
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
-                                    <th class="p-3.5">NPSN &amp; Nama Sekolah</th><th class="p-3.5">Jenjang</th><th class="p-3.5">Kecamatan</th><th class="p-3.5">Kepala Sekolah</th><th class="p-3.5">Koordinat / Status</th>${isAdmin() ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
+                                    <th class="p-3.5">NPSN &amp; Nama Sekolah</th><th class="p-3.5">Jenjang</th><th class="p-3.5">Kecamatan</th><th class="p-3.5">Kepala Sekolah</th><th class="p-3.5">Koordinat / Status</th><th class="p-3.5 text-center">Profil &amp; Aksi</th>
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
                                     ${shown.map(s => `<tr class="hover:bg-slate-50/70">
@@ -4009,12 +4667,16 @@
                                         <td class="p-3.5">${esc(s.principal || '-')}</td>
                                         <td class="p-3.5">
                                             <div class="font-mono text-[10px] text-slate-500">${s.lat && s.lng ? `${s.lat}, ${s.lng}` : 'Belum diset'}</div>
-                                            ${s.isLocked ? `<span class="inline-flex items-center px-2 py-0.5 mt-1 rounded-full bg-rose-50 text-rose-700 font-bold text-[10px]">🔒 Terkunci</span>` : `<span class="inline-flex items-center px-2 py-0.5 mt-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[10px]">Terbuka</span>`}
+                                            <div class="flex flex-wrap items-center gap-1 mt-1">
+                                                ${s.isLocked ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold text-[10px]">🔒 Terkunci</span>` : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-[10px]">Terbuka</span>`}
+                                                ${getSchoolSitePlan(s.id) ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-[10px]">✓ Site Plan</span>` : ''}
+                                            </div>
                                         </td>
-                                        ${isAdmin() ? `<td class="p-3.5 text-center whitespace-nowrap">
-                                            <button type="button" data-action="modal-sekolah" data-id="${s.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                                            <button type="button" data-action="delete-record" data-col="schools" data-id="${s.id}" data-mod="Direktori Sekolah" data-label="${esc(s.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                                        </td>` : ''}
+                                        <td class="p-3.5 text-center whitespace-nowrap">
+                                            <button type="button" data-action="goto-school-profil" data-id="${s.id}" title="Buka Profil &amp; Site Plan Sekolah" class="px-2.5 py-1.5 rounded-lg bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors mr-1"><i data-lucide="map" class="w-3 h-3"></i>Profil</button>
+                                            ${isAdmin() ? `<button type="button" data-action="modal-sekolah" data-id="${s.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                            <button type="button" data-action="delete-record" data-col="schools" data-id="${s.id}" data-mod="Direktori Sekolah" data-label="${esc(s.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                                        </td>
                                     </tr>`).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tidak ada sekolah yang cocok dengan filter.</td></tr>`}
                                 </tbody>
                             </table>
@@ -4650,6 +5312,7 @@ service cloud.firestore {
                         <div class="grid grid-cols-2 gap-1.5 pt-1">
                             <a href="${gmapsUrl}" target="_blank" rel="noopener" class="py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] text-center">Rute G-Maps ↗</a>
                             <button type="button" data-action="goto-school-kib" data-id="${s.id}" class="py-1.5 px-2 rounded-lg bg-[#154284] hover:bg-[#0f3166] text-white font-semibold text-[11px]">Lihat KIB →</button>
+                            <button type="button" data-action="goto-school-profil" data-id="${s.id}" class="col-span-2 py-1.5 px-2 rounded-lg bg-[#eaf1fb] hover:bg-blue-100 text-[#154284] border border-blue-200 font-bold text-[11px]">Buka Profil &amp; Site Plan →</button>
                         </div>
                     </div>
                 `).addTo(leafletLayer);
@@ -4709,13 +5372,12 @@ service cloud.firestore {
             });
         }
 
-        function compressImageFile(file, watermarkMeta = null) {
+        function compressImageFile(file, watermarkMeta = null, maxW = 800, quality = 0.68) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
                     img.onload = () => {
-                        const maxW = 800;
                         const scale = Math.min(1, maxW / img.width);
                         const canvas = document.createElement('canvas');
                         canvas.width = Math.round(img.width * scale);
@@ -4738,7 +5400,7 @@ service cloud.firestore {
                             ctx.font = `600 ${font2}px monospace`;
                             ctx.fillText(`GPS: ${watermarkMeta.gpsLabel}  |  ${watermarkMeta.timestamp}`, padX, canvas.height - Math.round(barH * 0.2));
                         }
-                        resolve(canvas.toDataURL('image/jpeg', 0.68));
+                        resolve(canvas.toDataURL('image/jpeg', quality));
                     };
                     img.onerror = reject;
                     img.src = e.target.result;
@@ -4905,6 +5567,7 @@ service cloud.firestore {
                             state.buildings.unshift({
                                 id: `bld-dpd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                                 schoolId: sid,
+                                buildingType: resolveBuildingType({ buildingType: r['Jenis Bangunan'] || r['Jenis Prasarana'], name }),
                                 name,
                                 area: Number(String(r['Luas Bangunan'] || r['Luas Tapak'] || r['Luas'] || 100).replace(/[^\d.]/g, '')) || 100,
                                 floors: Number(r['Jml Lantai'] || r['Jumlah Lantai'] || r['Lantai'] || 1) || 1,
@@ -4983,6 +5646,35 @@ service cloud.firestore {
             XLSX.writeFile(wb, fname);
             logAudit('EKSPOR_EBMD', 'Rekapitulasi Cetak', `Mengekspor format e-BMD Permendagri 47/2021 (${rows.length} aset).`);
             showToast(`File ${fname} berhasil diunduh.`, 'success');
+        }
+
+        function exportBuildingGapWorkbook() {
+            if (!window.XLSX) return showToast('Library SheetJS belum termuat.', 'error');
+            const selectedType = state.filters.gedungType;
+            if (!selectedType) return showToast('Pilih satu jenis bangunan terlebih dahulu.', 'error');
+            const { rows } = analyzeBuildingTypeCoverage(selectedType, true);
+            if (!rows.length) return showToast('Tidak ada data sekolah untuk diekspor.', 'info');
+
+            const sheetRows = rows.map((item, i) => ({
+                No: i + 1,
+                NPSN: item.school.npsn,
+                Nama_Sekolah: item.school.name,
+                Jenjang: item.school.jenjang,
+                Kecamatan: item.school.kecamatan,
+                Jenis_Bangunan: selectedType,
+                Status_Ketersediaan: item.statusType === 'belum' ? 'Belum Memiliki' : 'Kondisi Rusak',
+                Total_Unit_Dimiliki: item.totalOwned,
+                Jumlah_Unit_Rusak: item.damagedUnits.length,
+                Rincian_Gedung_Rusak: item.damagedUnits.map(b => `${b.name} (${b.condition} ${b.damagePct || 0}%)`).join('; ') || '-'
+            }));
+
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sheetRows), 'Prioritas_Bangunan');
+            const safeName = selectedType.replace(/[^a-zA-Z0-9]+/g, '_');
+            const fname = `e-TANEYAN_Prioritas_${safeName}_TA${state.settings.tahunAnggaran}.xlsx`;
+            XLSX.writeFile(wb, fname);
+            logAudit('EKSPOR_JENIS_BANGUNAN', 'Gedung & Fisik', `Ekspor analisis ${selectedType}: ${sheetRows.length} sekolah prioritas.`);
+            showToast(`Berhasil mengekspor ${sheetRows.length} sekolah ke ${fname}`, 'success');
         }
 
         // --- Enkripsi AES-256-GCM (Web Crypto + Fallback XOR-SHA256) untuk Backup ---
@@ -5142,10 +5834,25 @@ service cloud.firestore {
             }));
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s5.length ? s5 : [{ Info: 'Kosong' }]), 'Progres_Proyek');
 
+            // Sheet 6: Rekap Ketersediaan & Kondisi per Jenis Bangunan
+            const s6 = BUILDING_TYPES.map((t, i) => {
+                const { stats } = analyzeBuildingTypeCoverage(t, false);
+                return {
+                    No: i + 1,
+                    'Jenis Bangunan': t,
+                    'Total Unit Tercatat': stats.totalUnits,
+                    'Sekolah Belum Memiliki': stats.belumCount,
+                    'Sekolah Kondisi Rusak': stats.rusakCount,
+                    'Sekolah Kondisi Baik': stats.baikCount,
+                    'Total Sekolah Prioritas': stats.belumCount + stats.rusakCount
+                };
+            });
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s6), 'Rekap_Jenis_Bangunan');
+
             const fname = `e-TANEYAN_BukuKerja_TA${state.settings.tahunAnggaran}.xlsx`;
             XLSX.writeFile(wb, fname);
             logAudit('EKSPOR', 'Laporan Eksekutif', `Mengekspor Buku Kerja Excel Multi-Sheet (${fname}).`);
-            showToast(`Buku Kerja ${fname} (5 Sheet) berhasil diunduh.`, 'success');
+            showToast(`Buku Kerja ${fname} (6 Sheet) berhasil diunduh.`, 'success');
         }
 
         // --- In-App QR Scanner & Stock Opname (Sensus Aset) ---
@@ -5721,9 +6428,10 @@ service cloud.firestore {
                     }
                 });
                 scopedList(state.buildings).forEach(b => {
-                    if (b.name.toLowerCase().includes(q)) {
+                    const bType = resolveBuildingType(b);
+                    if (`${b.name} ${bType}`.toLowerCase().includes(q)) {
                         const s = getSchool(b.schoolId);
-                        results.push({ type: 'Gedung', title: b.name, sub: `${s ? s.name : '-'} · ${b.condition}`, action: 'gs-menu', val: 'gedung' });
+                        results.push({ type: bType, title: b.name, sub: `${s ? s.name : '-'} · ${b.condition}`, action: 'gs-menu', val: 'gedung' });
                     }
                 });
             }
@@ -5867,7 +6575,7 @@ service cloud.firestore {
                     : '';
 
             document.getElementById('bldHistTitle').innerHTML = `<i data-lucide="git-commit-horizontal" class="w-4 h-4 text-sky-300"></i>${esc(b.name)}`;
-            document.getElementById('bldHistSub').textContent = `${sch ? `${sch.name} (NPSN ${sch.npsn}) · Kec. ${sch.kecamatan}` : '-'} · ${b.area || 0} m² · ${b.floors || 1} Lantai · Tahun ${b.year}`;
+            document.getElementById('bldHistSub').textContent = `${resolveBuildingType(b)} · ${sch ? `${sch.name} (NPSN ${sch.npsn}) · Kec. ${sch.kecamatan}` : '-'} · ${b.area || 0} m² · ${b.floors || 1} Lantai · Tahun ${b.year}`;
 
             document.getElementById('buildingHistoryBody').innerHTML = `
                 ${overlapAlertHtml}
@@ -6484,17 +7192,23 @@ service cloud.firestore {
                     showToast('Data bidang, legalitas & lampiran sertifikat tersimpan.', 'success');
                 });
             } else if (action === 'modal-gedung') {
-                const it = id ? state.buildings.find(x => x.id === id) : {};
-                openCrudModal(id ? 'Edit Gedung & Fisik' : 'Tambah Gedung Baru', [
-                    schoolSelectField(it.schoolId),
-                    { name: 'name', label: 'Nama Gedung', value: it.name || '', req: true },
+                const isObjPrefill = id && typeof id === 'object';
+                const editId = isObjPrefill ? null : id;
+                const it = editId ? (state.buildings.find(x => x.id === editId) || {}) : {};
+                const preSchool = isObjPrefill ? (id.schoolId || '') : (it.schoolId || '');
+                const preType = isObjPrefill ? (id.buildingType || BUILDING_TYPES[0]) : (editId ? resolveBuildingType(it) : (state.filters.gedungType || BUILDING_TYPES[0]));
+                openCrudModal(editId ? 'Edit Gedung & Fisik' : 'Tambah Gedung Baru', [
+                    schoolSelectField(preSchool),
+                    { name: 'buildingType', label: 'Jenis Bangunan', type: 'select', options: BUILDING_TYPES, value: preType, req: true },
+                    { name: 'name', label: 'Nama Gedung', value: it.name || (isObjPrefill ? preType : ''), req: true },
                     { name: 'area', label: 'Luas (m²)', type: 'number', value: it.area || 200, req: true },
                     { name: 'floors', label: 'Jumlah Lantai', type: 'number', value: it.floors || 1, req: true },
                     { name: 'year', label: 'Tahun Bangun', type: 'number', value: it.year || 2020, req: true },
                     { name: 'condition', label: 'Kondisi', type: 'select', options: ['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'], value: it.condition || 'Baik' },
-                    { name: 'damagePct', label: 'Persentase Rusak (%)', type: 'number', step: '0.1', value: it.damagePct || 0, full: true }
+                    { name: 'damagePct', label: 'Persentase Rusak (%)', type: 'number', step: '0.1', value: it.damagePct || 0 }
                 ], async (fd) => {
-                    await saveRecord('buildings', id, { ...fd, area: Number(fd.area), floors: Number(fd.floors), year: Number(fd.year), damagePct: Number(fd.damagePct) }, id ? 'UBAH' : 'TAMBAH', 'Gedung & Fisik', `${id ? 'Ubah' : 'Tambah'} gedung "${fd.name}".`);
+                    const bType = fd.buildingType || resolveBuildingType({ name: fd.name });
+                    await saveRecord('buildings', editId, { ...fd, buildingType: bType, area: Number(fd.area), floors: Number(fd.floors), year: Number(fd.year), damagePct: Number(fd.damagePct) }, editId ? 'UBAH' : 'TAMBAH', 'Gedung & Fisik', `${editId ? 'Ubah' : 'Tambah'} ${bType} "${fd.name}".`);
                     showToast('Data gedung tersimpan.', 'success');
                 });
             } else if (action === 'modal-ruang') {
@@ -6685,8 +7399,46 @@ service cloud.firestore {
                     await saveRecord('regions', id, { ...fd, desaCount: Number(fd.desaCount) }, id ? 'UBAH' : 'TAMBAH', 'Peta Administrasi', `${id ? 'Ubah' : 'Tambah'} Kec. ${fd.kecamatan}.`);
                     showToast('Data wilayah tersimpan.', 'success');
                 });
+            } else if (action === 'modal-siteplan') {
+                const targetSid = isOp() ? state.sessionUser.schoolId : (id || state.filters.profilSchoolId || scopedSchools()[0]?.id || '');
+                const sch = getSchool(targetSid);
+                const sp = getSchoolSitePlan(targetSid);
+                openCrudModal(sch ? `Site Plan: ${sch.name}` : 'Kelola Site Plan Bangunan Sekolah', [
+                    schoolSelectField(targetSid),
+                    { name: 'title', label: 'Judul Site Plan', value: sp?.title || (sch ? `Site Plan ${sch.name}` : 'Site Plan Bangunan Sekolah') },
+                    { name: 'sitePlanFile', label: 'Upload Gambar Site Plan (JPG / PNG / WEBP)', type: 'file', accept: 'image/*' },
+                    { name: 'sitePlanLink', label: 'Atau Link Gambar / Google Drive', type: 'url', value: sp?.rawUrl || '' },
+                    { name: 'caption', label: 'Keterangan Denah / Catatan (Opsional)', type: 'textarea', value: sp?.caption || '', full: true }
+                ], async (fd, formEl) => {
+                    const file = formEl.querySelector('input[name="sitePlanFile"]')?.files?.[0] || null;
+                    await saveSchoolSitePlan(fd.schoolId, {
+                        title: fd.title,
+                        caption: fd.caption,
+                        file,
+                        linkUrl: fd.sitePlanLink
+                    });
+                    state.filters.profilSchoolId = fd.schoolId;
+                    showToast('Site Plan bangunan sekolah tersimpan & langsung tampil di Profil Sekolah!', 'success');
+                    if (state.activeTab !== 'profil') switchMenu('profil');
+                });
+                const fInp = document.querySelector('#crudModalForm input[name="sitePlanFile"]');
+                const lInp = document.querySelector('#crudModalForm input[name="sitePlanLink"]');
+                if (fInp) fInp.dataset.siteplanPreview = 'modalSitePlanPreview';
+                if (lInp) {
+                    lInp.dataset.siteplanPreview = 'modalSitePlanPreview';
+                    lInp.placeholder = 'https://... atau link berbagi Google Drive';
+                }
+                const prevWrap = document.createElement('div');
+                prevWrap.id = 'modalSitePlanPreview';
+                prevWrap.className = `${sp?.imageUrl ? '' : 'hidden '}sm:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2`;
+                prevWrap.innerHTML = `
+                    <div class="text-[11px] font-bold text-[#154284]">Pratinjau Site Plan:</div>
+                    <img src="${esc(sp ? normalizeSitePlanUrl(sp.imageUrl || sp.rawUrl) : '')}" alt="Pratinjau Site Plan" class="max-h-48 w-auto mx-auto rounded-lg object-contain border border-slate-200">
+                `;
+                document.getElementById('crudModalFields').appendChild(prevWrap);
             } else if (action === 'modal-sekolah') {
                 const it = id ? getSchool(id) : {};
+                const spExisting = id ? getSchoolSitePlan(id) : null;
                 openCrudModal(id ? 'Edit Direktori Sekolah' : 'Tambah Satuan Pendidikan', [
                     { name: 'npsn', label: 'NPSN', value: it.npsn || '', req: true },
                     { name: 'jenjang', label: 'Jenjang', type: 'select', options: ['PAUD/TK', 'SD', 'SMP'], value: it.jenjang || 'SD' },
@@ -6697,11 +7449,19 @@ service cloud.firestore {
                     { name: 'lat', label: 'Latitude GIS', type: 'number', step: 'any', value: it.lat || -7.187, req: true },
                     { name: 'lng', label: 'Longitude GIS', type: 'number', step: 'any', value: it.lng || 113.239, req: true },
                     { name: 'isLocked', label: 'Status Kunci Data Sekolah', type: 'select', options: [{ value: 'false', label: 'Terbuka (Operator Bisa Edit)' }, { value: 'true', label: 'Terkunci (Read-Only)' }], value: String(Boolean(it.isLocked)) },
-                    { name: 'address', label: 'Alamat Lengkap', type: 'textarea', value: it.address || '', full: true }
-                ], async (fd) => {
+                    { name: 'address', label: 'Alamat Lengkap', type: 'textarea', value: it.address || '', full: true },
+                    { name: 'sitePlanFile', label: 'Upload Gambar Site Plan (Opsional)', type: 'file', accept: 'image/*' },
+                    { name: 'sitePlanLink', label: 'Link Gambar / Google Drive Site Plan (Opsional)', type: 'url', value: spExisting?.rawUrl || '' }
+                ], async (fd, formEl) => {
                     const docId = id || `sch-${fd.npsn.trim()}`;
-                    await saveRecord('schools', docId, { ...fd, lat: Number(fd.lat), lng: Number(fd.lng), students: Number(fd.students) || 0, isLocked: fd.isLocked === 'true', _custom: true }, id ? 'UBAH' : 'TAMBAH', 'Direktori Sekolah', `${id ? 'Ubah' : 'Tambah'} ${fd.name} (${fd.npsn}).`);
-                    showToast('Master sekolah tersimpan & terhubung ke Peta GIS.', 'success');
+                    const { sitePlanLink, ...schoolFields } = fd;
+                    await saveRecord('schools', docId, { ...schoolFields, lat: Number(fd.lat), lng: Number(fd.lng), students: Number(fd.students) || 0, isLocked: fd.isLocked === 'true', _custom: true }, id ? 'UBAH' : 'TAMBAH', 'Direktori Sekolah', `${id ? 'Ubah' : 'Tambah'} ${fd.name} (${fd.npsn}).`);
+                    const spFile = formEl.querySelector('input[name="sitePlanFile"]')?.files?.[0] || null;
+                    const spUrl = String(sitePlanLink || '').trim();
+                    if (spFile || (spUrl && spUrl !== (spExisting?.rawUrl || ''))) {
+                        await saveSchoolSitePlan(docId, { title: `Site Plan ${fd.name}`, file: spFile, linkUrl: spUrl });
+                    }
+                    showToast('Master sekolah & Site Plan tersimpan.', 'success');
                 });
                 const pickerWrap = document.createElement('div');
                 pickerWrap.className = 'sm:col-span-2 space-y-2 pt-1';
@@ -6897,6 +7657,34 @@ service cloud.firestore {
             } else if (act === 'goto-school-kib') {
                 state.filters.kibSchool = actBtn.dataset.id;
                 switchMenu('kib');
+            } else if (act === 'goto-school-profil') {
+                state.filters.profilSchoolId = actBtn.dataset.id || '';
+                switchMenu('profil');
+            } else if (act === 'toggle-inline-siteplan-form') {
+                const f = document.getElementById('inlineSitePlanForm');
+                if (f) {
+                    f.classList.toggle('hidden');
+                    if (!f.classList.contains('hidden')) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            } else if (act === 'open-siteplan-lightbox') {
+                const sid = actBtn.dataset.schoolId || state.filters.profilSchoolId;
+                const sp = getSchoolSitePlan(sid);
+                const s = getSchool(sid);
+                if (!sp) return;
+                document.getElementById('lightboxTitle').textContent = sp.title || `Site Plan ${s?.name || ''}`;
+                document.getElementById('lightboxSub').textContent = `${s ? `${s.name} (NPSN ${s.npsn}) · Kec. ${s.kecamatan}` : '-'}${sp.updatedAt ? ` · ${fmtDate(sp.updatedAt)}` : ''}`;
+                document.getElementById('lightboxImg').src = normalizeSitePlanUrl(sp.imageUrl || sp.rawUrl);
+                document.getElementById('lightboxCaption').textContent = sp.caption || (sp.rawUrl ? `Sumber Link: ${sp.rawUrl}` : 'Diunggah langsung ke e-TANEYAN.');
+                openModal('lightboxModal');
+            } else if (act === 'delete-siteplan') {
+                const sid = actBtn.dataset.schoolId;
+                const s = getSchool(sid);
+                const sp = (state.sitePlans || []).find(x => x.schoolId === sid);
+                if (!sp) return;
+                openConfirm('Hapus Site Plan Sekolah?', `Site Plan milik "${s ? s.name : 'sekolah ini'}" akan dihapus dari halaman Profil Sekolah.`, async () => {
+                    const ok = await deleteRecord('sitePlans', sp.id, 'Profil Sekolah', `Menghapus Site Plan "${s ? s.name : sid}".`);
+                    if (ok) showToast('Site Plan berhasil dihapus.', 'success');
+                });
             } else if (act === 'kec-detail-filter') {
                 renderKecDetailPanel(actBtn.dataset.kec, actBtn.dataset.cond, false);
             } else if (act === 'close-kec-detail') {
@@ -7241,6 +8029,45 @@ service cloud.firestore {
                 });
             } else if (act === 'open-dev-info') {
                 openModal('devInfoModal');
+            } else if (act === 'goto-building-type') {
+                state.filters.gedungType = actBtn.dataset.type || '';
+                state.filters.gedungGapMode = 'all';
+                if (state.filters.gedungCond === 'Baik') state.filters.gedungCond = '';
+                state.pagination.gedungPage = 1;
+                switchMenu('gedung');
+            } else if (act === 'gedung-gap-mode') {
+                state.filters.gedungGapMode = actBtn.dataset.mode || 'all';
+                if (state.filters.gedungGapMode === 'belum') state.filters.gedungCond = '';
+                state.pagination.gedungPage = 1;
+                renderActiveView();
+            } else if (act === 'reset-gedung-type') {
+                state.filters.gedungType = '';
+                state.filters.gedungGapMode = 'all';
+                state.filters.gedungGapKec = '';
+                state.filters.gedungGapJenjang = '';
+                state.filters.gedungCond = '';
+                state.pagination.gedungPage = 1;
+                renderActiveView();
+            } else if (act === 'export-building-gap-xlsx') {
+                exportBuildingGapWorkbook();
+            } else if (act === 'modal-gedung-prefill') {
+                openModalByAction('modal-gedung', {
+                    schoolId: actBtn.dataset.schoolId || '',
+                    buildingType: actBtn.dataset.buildingType || state.filters.gedungType || BUILDING_TYPES[0]
+                });
+            } else if (act === 'workflow-usulan-from-gap') {
+                const sid = actBtn.dataset.schoolId || '';
+                const bType = actBtn.dataset.buildingType || 'Bangunan Sekolah';
+                const sch = getSchool(sid);
+                const isSanitasi = /sanitasi|toilet/i.test(bType);
+                openModalByAction('modal-usulan', {
+                    schoolId: sid,
+                    title: `Pembangunan Baru ${bType}`,
+                    type: isSanitasi ? 'Pembangunan Sanitasi' : 'Pembangunan RKB',
+                    damageLevel: 'Rusak Berat',
+                    studentsImpacted: sch?.students || 120,
+                    budget: isSanitasi ? 175000000 : 350000000
+                });
             } else if (act.startsWith('modal-')) {
                 openModalByAction(act, actBtn.dataset.id || null);
             }
@@ -7263,6 +8090,18 @@ service cloud.firestore {
                     closeModal('crudModal');
                 } catch (err) {
                     showToast('Gagal menyimpan: ' + err.message, 'error');
+                }
+            } else if (type === 'siteplan-inline') {
+                try {
+                    const sid = form.dataset.schoolId;
+                    const file = form.querySelector('input[name="sitePlanFile"]')?.files?.[0] || null;
+                    const linkUrl = form.querySelector('input[name="sitePlanLink"]')?.value || '';
+                    const title = form.querySelector('input[name="title"]')?.value || '';
+                    const caption = form.querySelector('input[name="caption"]')?.value || '';
+                    await saveSchoolSitePlan(sid, { title, caption, file, linkUrl });
+                    showToast('Site Plan berhasil disimpan & langsung tampil pada Profil Sekolah!', 'success');
+                } catch (err) {
+                    showToast(err.message || 'Gagal menyimpan Site Plan.', 'error');
                 }
             } else if (type === 'scurve-log') {
                 const pid = form.dataset.projectId;
@@ -7348,7 +8187,21 @@ service cloud.firestore {
                 if (bar) bar.style.width = t.value + '%';
                 return;
             }
-            if (['kibSearch', 'gedungSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch'].includes(t.dataset.filter)) {
+            if (t.dataset.siteplanPreview && t.type !== 'file') {
+                const box = document.getElementById(t.dataset.siteplanPreview);
+                const img = box?.querySelector('img');
+                const normalized = normalizeSitePlanUrl(t.value);
+                if (box && img) {
+                    if (normalized) {
+                        img.src = normalized;
+                        box.classList.remove('hidden');
+                    } else {
+                        box.classList.add('hidden');
+                    }
+                }
+                return;
+            }
+            if (['kibSearch', 'gedungSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch', 'profilSearch'].includes(t.dataset.filter)) {
                 state.filters[t.dataset.filter] = t.value;
                 if (t.dataset.filter === 'kibSearch') state.pagination.kibPage = 1;
                 if (t.dataset.filter === 'gedungSearch') state.pagination.gedungPage = 1;
@@ -7362,6 +8215,19 @@ service cloud.firestore {
             const t = e.target;
             if (t.id === 'asesmenBuildingSelect') {
                 updateAsesmenCalculatorPreview();
+                return;
+            }
+            if (t.dataset.siteplanPreview && t.type === 'file' && t.files?.[0]) {
+                const box = document.getElementById(t.dataset.siteplanPreview);
+                const img = box?.querySelector('img');
+                if (box && img) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        img.src = ev.target.result;
+                        box.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(t.files[0]);
+                }
                 return;
             }
             if (t.id === 'dapodikXlsxInput' && t.files?.[0]) {
@@ -7415,9 +8281,30 @@ service cloud.firestore {
                 return;
             }
             if (t.dataset.filter) {
+                if (t.dataset.filter === 'berandaQuickBuildingType') {
+                    if (t.value) {
+                        state.filters.gedungType = t.value;
+                        state.filters.gedungGapMode = 'all';
+                        if (state.filters.gedungCond === 'Baik') state.filters.gedungCond = '';
+                        state.pagination.gedungPage = 1;
+                        switchMenu('gedung');
+                    }
+                    return;
+                }
                 state.filters[t.dataset.filter] = t.value;
+                if (t.dataset.filter === 'profilKec') state.filters.profilSchoolId = '';
                 if (t.dataset.filter === 'kibSchool' || t.dataset.filter === 'kibCond') state.pagination.kibPage = 1;
-                if (t.dataset.filter === 'gedungCond') state.pagination.gedungPage = 1;
+                if (t.dataset.filter === 'gedungType') {
+                    state.filters.gedungGapMode = 'all';
+                    if (t.value && state.filters.gedungCond === 'Baik') state.filters.gedungCond = '';
+                    state.pagination.gedungPage = 1;
+                }
+                if (t.dataset.filter === 'gedungCond' && state.filters.gedungType && t.value && state.filters.gedungGapMode === 'belum') {
+                    state.filters.gedungGapMode = 'rusak';
+                }
+                if (['gedungCond', 'gedungGapKec', 'gedungGapJenjang'].includes(t.dataset.filter)) {
+                    state.pagination.gedungPage = 1;
+                }
                 if (t.dataset.filter === 'gisJenjang' || t.dataset.filter === 'gisKec') {
                     populateGisMarkers();
                 } else if (t.dataset.filter === 'arsipSchool') {
