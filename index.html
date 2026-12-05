@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>e-TANEYAN — Elektronik Tata Aset Negeri, Evaluasi Yang Akuntabel &amp; Nyata</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154284'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%2393c5fd' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M12 52h40' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154284'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%2393c5fd' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M12 52h40' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -157,8 +157,9 @@
 
             <!-- Brand Logo -->
             <div class="relative z-10 flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <div id="loginBrandLogoBox" class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg overflow-hidden p-1.5">
+                    <img id="loginLogoImg" src="./logo.png" alt="Logo e-TANEYAN" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
+                    <svg id="loginLogoFallback" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M2 10.5L12 3l10 7.5"/>
                         <path d="M5 10v9h14v-9"/>
                         <path d="M9.5 19v-5.5h5V19"/>
@@ -334,8 +335,9 @@
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-[#154284] text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shadow-xl">
             <div class="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <div id="sidebarBrandLogoBox" class="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden p-1">
+                        <img id="sidebarLogoImg" src="./logo.png" alt="Logo e-TANEYAN" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
+                        <svg id="sidebarLogoFallback" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/>
                         </svg>
                     </div>
@@ -970,7 +972,9 @@
                 kepalaDinas: 'Dr. H. Mohammad Fadeli, M.Pd.',
                 nipKepala: '19700412 199512 1 002',
                 tahunAnggaran: '2026',
-                hsbgnPerM2: 4500000
+                hsbgnPerM2: 4500000,
+                logoAppUrl: './logo.png',
+                logoKopUrl: './logo-kop.png'
             }
         };
 
@@ -1304,10 +1308,12 @@
                 MASTER_KEYS.forEach(k => {
                     if (data[k] !== undefined) {
                         if (k === 'schools') state.schools = mergeSchoolsWithNpsnBase(data.schools);
+                        else if (k === 'settings' && data.settings && typeof data.settings === 'object') state.settings = { ...state.settings, ...data.settings };
                         else state[k] = data[k];
                     }
                 });
                 migratedMaster = migrateLegacyKorwilInMaster();
+                applyBrandLogos();
             } else if (shardKey === 'auth' && Array.isArray(data.users)) {
                 state.users = data.users.map(u => ({
                     ...u,
@@ -2127,6 +2133,103 @@
             return /^https?:\/\//i.test(String(url || '').trim());
         }
 
+        const DEFAULT_FAVICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23154284'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%2393c5fd' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M12 52h40' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E";
+
+        function normalizeBrandLogoUrl(rawUrl, fallbackPath) {
+            const val = String(rawUrl || '').trim();
+            if (!val) return fallbackPath;
+            if (val.startsWith('data:image/') || val.startsWith('./') || val.startsWith('../') || val.startsWith('/')) return val;
+            if (isSafeExternalUrl(val)) return normalizeSitePlanUrl(val);
+            return './' + val.replace(/^\/+/, '');
+        }
+
+        function getAppLogoUrl() {
+            return normalizeBrandLogoUrl(state.settings?.logoAppUrl, './logo.png');
+        }
+
+        function getKopLogoUrl() {
+            return normalizeBrandLogoUrl(state.settings?.logoKopUrl, './logo-kop.png');
+        }
+
+        function applyBrandLogos() {
+            const appUrl = getAppLogoUrl();
+            const favLink = document.getElementById('appFaviconLink');
+            const targets = [
+                { img: document.getElementById('loginLogoImg'), fb: document.getElementById('loginLogoFallback') },
+                { img: document.getElementById('sidebarLogoImg'), fb: document.getElementById('sidebarLogoFallback') }
+            ];
+            targets.forEach(({ img, fb }) => {
+                if (!img) return;
+                img.onload = () => {
+                    img.classList.remove('hidden');
+                    if (fb) fb.classList.add('hidden');
+                };
+                img.onerror = () => {
+                    img.classList.add('hidden');
+                    if (fb) fb.classList.remove('hidden');
+                };
+                if (img.getAttribute('src') !== appUrl) {
+                    img.classList.add('hidden');
+                    if (fb) fb.classList.remove('hidden');
+                    img.src = appUrl;
+                } else if (img.complete && img.naturalWidth > 0) {
+                    img.classList.remove('hidden');
+                    if (fb) fb.classList.add('hidden');
+                }
+            });
+
+            if (favLink) {
+                const probe = new Image();
+                probe.onload = () => {
+                    favLink.type = appUrl.startsWith('data:image/svg') || /\.svg(\?|$)/i.test(appUrl) ? 'image/svg+xml' : 'image/png';
+                    favLink.href = appUrl;
+                };
+                probe.onerror = () => {
+                    favLink.type = 'image/svg+xml';
+                    favLink.href = DEFAULT_FAVICON_SVG;
+                };
+                probe.src = appUrl;
+            }
+        }
+
+        function renderKopLogoHtml(sizeClass = 'w-14 h-14', svgClass = 'w-8 h-8') {
+            const primaryUrl = getKopLogoUrl();
+            const appFallback = getAppLogoUrl();
+            return `
+                <div class="${sizeClass} shrink-0 flex items-center justify-center">
+                    <img src="${esc(primaryUrl)}" alt="Logo Kop Surat" data-fallback-app="${esc(appFallback)}" class="w-full h-full object-contain" onerror="if(!this.dataset.triedApp && this.dataset.fallbackApp && this.dataset.fallbackApp !== this.getAttribute('src')){this.dataset.triedApp='1';this.src=this.dataset.fallbackApp;return;}this.classList.add('hidden');this.nextElementSibling?.classList.remove('hidden');">
+                    <div class="hidden ${sizeClass} rounded-2xl bg-[#154284] text-white flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="${svgClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/>
+                        </svg>
+                    </div>
+                </div>
+            `;
+        }
+
+        function compressLogoFile(file, maxW = 320) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/png'));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
         function getSchoolSitePlan(schoolId) {
             if (!schoolId) return null;
             const rec = (state.sitePlans || []).find(x => x.schoolId === schoolId);
@@ -2652,6 +2755,7 @@
             document.getElementById('sidebarUserName').textContent = u.name;
             document.getElementById('sidebarUserRole').textContent = u.role;
             document.getElementById('sidebarInstansiShort').textContent = state.settings.instansi.replace('DINAS PENDIDIKAN ', 'Disdik ');
+            applyBrandLogos();
 
             const schEl = document.getElementById('sidebarUserSchool');
             if (isOp() && sch) {
@@ -5897,11 +6001,7 @@
 
                         <div id="printableReportArea" class="bg-white rounded-2xl p-8 sm:p-10 border border-slate-200/80 shadow-soft text-slate-900 space-y-6">
                             <div class="border-b-4 border-double border-slate-900 pb-4 flex items-center justify-between gap-4">
-                                <div class="w-14 h-14 rounded-2xl bg-[#154284] text-white flex items-center justify-center shrink-0">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/>
-                                    </svg>
-                                </div>
+                                ${renderKopLogoHtml('w-14 h-14', 'w-8 h-8')}
                                 <div class="flex-1 text-center space-y-0.5">
                                     <div class="text-xs sm:text-sm font-bold tracking-wider uppercase">${esc(cfg.pemda)}</div>
                                     <div class="text-lg sm:text-xl font-extrabold tracking-tight uppercase text-[#154284]">${esc(cfg.instansi)}</div>
@@ -6454,6 +6554,61 @@
                                     <div><label class="block font-bold text-slate-700 mb-1">NIP Kepala Dinas</label><input name="nipKepala" value="${esc(c.nipKepala)}" required class="w-full rounded-xl border border-slate-300 px-3 py-2"></div>
                                     <div class="sm:col-span-2"><label class="block font-bold text-slate-700 mb-1">Standar HSBGN Kabupaten Sampang (Rp / m² — untuk Estimasi RAB Otomatis)</label><input name="hsbgnPerM2" type="number" step="50000" value="${Number(c.hsbgnPerM2) || 4500000}" required class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold text-[#154284]"></div>
                                 </div>
+
+                                <div class="pt-4 border-t border-slate-200/80 space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <div class="font-extrabold text-slate-900 text-xs">Pengaturan Logo Aplikasi &amp; Kop Surat (GitHub / Upload / Link)</div>
+                                            <p class="text-[11px] text-slate-500">Default membaca <code class="px-1 py-0.5 rounded bg-slate-100 text-[#154284] font-bold">./logo.png</code> dan <code class="px-1 py-0.5 rounded bg-slate-100 text-[#154284] font-bold">./logo-kop.png</code> dari repositori GitHub Anda (otomatis fallback SVG jika file belum ada).</p>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-12 h-12 rounded-xl bg-[#154284] p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                                                    <img id="cfgLogoAppPreview" src="${esc(getAppLogoUrl())}" alt="Preview Logo Aplikasi" class="w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="hidden w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/></svg>
+                                                </div>
+                                                <div class="min-w-0 flex-1">
+                                                    <div class="font-bold text-slate-900">Logo Aplikasi</div>
+                                                    <div class="text-[10px] text-slate-500">Favicon · Login · Sidebar</div>
+                                                </div>
+                                                <button type="button" data-action="reset-logo-setting" data-target="logoAppUrl" data-default="./logo.png" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-200 border border-slate-200 text-[10px] font-bold text-slate-600">Default</button>
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Path GitHub / URL Gambar</label>
+                                                <input name="logoAppUrl" value="${esc(c.logoAppUrl || './logo.png')}" data-logo-preview="cfgLogoAppPreview" placeholder="./logo.png atau https://..." class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-mono">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Atau Unggah File Logo (PNG/JPG/WEBP)</label>
+                                                <input type="file" name="logoAppFile" accept="image/*" data-logo-preview="cfgLogoAppPreview" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-[11px]">
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                                                    <img id="cfgLogoKopPreview" src="${esc(getKopLogoUrl())}" alt="Preview Logo Kop" class="w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
+                                                    <div class="hidden w-10 h-10 rounded-xl bg-[#154284] text-white flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/></svg></div>
+                                                </div>
+                                                <div class="min-w-0 flex-1">
+                                                    <div class="font-bold text-slate-900">Logo Kop Surat</div>
+                                                    <div class="text-[10px] text-slate-500">Rekapitulasi Cetak · BAP/BAST</div>
+                                                </div>
+                                                <button type="button" data-action="reset-logo-setting" data-target="logoKopUrl" data-default="./logo-kop.png" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-200 border border-slate-200 text-[10px] font-bold text-slate-600">Default</button>
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Path GitHub / URL Gambar</label>
+                                                <input name="logoKopUrl" value="${esc(c.logoKopUrl || './logo-kop.png')}" data-logo-preview="cfgLogoKopPreview" placeholder="./logo-kop.png atau https://..." class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-mono">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-slate-600 mb-1">Atau Unggah File Logo Kop (PNG/JPG/WEBP)</label>
+                                                <input type="file" name="logoKopFile" accept="image/*" data-logo-preview="cfgLogoKopPreview" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-[11px]">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold">Simpan Konfigurasi Dinas</button>
                             </form>
                         </div>
@@ -8026,10 +8181,14 @@ service cloud.firestore {
             `;
 
             document.getElementById('printableBapArea').innerHTML = `
-                <div class="border-b-4 border-double border-slate-900 pb-3 text-center space-y-0.5">
-                    <div class="text-xs font-bold uppercase">${esc(cfg.pemda)}</div>
-                    <div class="text-base font-extrabold uppercase text-[#154284]">${esc(cfg.instansi)}</div>
-                    <div class="text-[10px] text-slate-600">${esc(cfg.alamat)} · ${esc(cfg.kontak)}</div>
+                <div class="border-b-4 border-double border-slate-900 pb-3 flex items-center justify-between gap-3">
+                    ${renderKopLogoHtml('w-12 h-12', 'w-7 h-7')}
+                    <div class="flex-1 text-center space-y-0.5">
+                        <div class="text-xs font-bold uppercase">${esc(cfg.pemda)}</div>
+                        <div class="text-base font-extrabold uppercase text-[#154284]">${esc(cfg.instansi)}</div>
+                        <div class="text-[10px] text-slate-600">${esc(cfg.alamat)} · ${esc(cfg.kontak)}</div>
+                    </div>
+                    <div class="w-12 shrink-0 hidden sm:block"></div>
                 </div>
                 <div class="text-center space-y-1">
                     <h4 class="text-sm font-extrabold uppercase underline">${title}</h4>
@@ -9837,6 +9996,17 @@ service cloud.firestore {
                     studentsImpacted: sch?.students || 120,
                     budget: isSanitasi ? 150000000 : (status === 'belum' ? 280000000 : 200000000)
                 });
+            } else if (act === 'reset-logo-setting') {
+                const targetName = actBtn.dataset.target;
+                const defVal = actBtn.dataset.default || './logo.png';
+                const inp = document.querySelector(`form[data-form="konfigurasi"] input[name="${targetName}"]`);
+                const fileInp = document.querySelector(`form[data-form="konfigurasi"] input[name="${targetName === 'logoKopUrl' ? 'logoKopFile' : 'logoAppFile'}"]`);
+                if (inp) {
+                    inp.value = defVal;
+                    inp.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                if (fileInp) fileInp.value = '';
+                showToast(`Path direset ke ${defVal}. Klik Simpan Konfigurasi Dinas untuk menerapkan.`, 'info');
             } else if (act === 'toggle-chart-panel') {
                 const pk = actBtn.dataset.panel;
                 if (pk) {
@@ -9925,12 +10095,30 @@ service cloud.firestore {
                 openProjectSCurveModal(pid);
             } else if (type === 'konfigurasi') {
                 const fd = Object.fromEntries(new FormData(form).entries());
+                delete fd.logoAppFile;
+                delete fd.logoKopFile;
                 if (fd.hsbgnPerM2 !== undefined) fd.hsbgnPerM2 = Number(fd.hsbgnPerM2) || 4500000;
+                const appFile = form.querySelector('input[name="logoAppFile"]')?.files?.[0];
+                const kopFile = form.querySelector('input[name="logoKopFile"]')?.files?.[0];
+                if (appFile) {
+                    if (!String(appFile.type || '').startsWith('image/')) return showToast('File Logo Aplikasi harus berupa gambar.', 'error');
+                    fd.logoAppUrl = await compressLogoFile(appFile, 320);
+                } else {
+                    fd.logoAppUrl = String(fd.logoAppUrl || '').trim() || './logo.png';
+                }
+                if (kopFile) {
+                    if (!String(kopFile.type || '').startsWith('image/')) return showToast('File Logo Kop Surat harus berupa gambar.', 'error');
+                    fd.logoKopUrl = await compressLogoFile(kopFile, 360);
+                } else {
+                    fd.logoKopUrl = String(fd.logoKopUrl || '').trim() || './logo-kop.png';
+                }
                 state.settings = { ...state.settings, ...fd };
                 scheduleShardSync('master');
-                await logAudit('UBAH', 'Konfigurasi Dinas', 'Memperbarui identitas instansi & Kop Surat resmi.');
+                await logAudit('UBAH', 'Konfigurasi Dinas', 'Memperbarui identitas instansi, Logo Aplikasi, & Kop Surat resmi.');
                 updateUserChrome();
-                showToast('Konfigurasi Dinas tersimpan & Kop Surat diperbarui.', 'success');
+                applyBrandLogos();
+                renderActiveView();
+                showToast('Konfigurasi Dinas & Logo berhasil diperbarui.', 'success');
             } else if (type === 'akun') {
                 const fd = Object.fromEntries(new FormData(form).entries());
                 const upd = { name: fd.name.trim(), email: fd.email.trim() };
@@ -9985,6 +10173,14 @@ service cloud.firestore {
                 if (bar) bar.style.width = t.value + '%';
                 return;
             }
+            if (t.dataset.logoPreview && t.type !== 'file') {
+                const img = document.getElementById(t.dataset.logoPreview);
+                if (img) {
+                    const fallbackPath = t.name === 'logoKopUrl' ? './logo-kop.png' : './logo.png';
+                    img.src = normalizeBrandLogoUrl(t.value, fallbackPath);
+                }
+                return;
+            }
             if (t.dataset.siteplanPreview && t.type !== 'file') {
                 const box = document.getElementById(t.dataset.siteplanPreview);
                 const img = box?.querySelector('img');
@@ -10014,6 +10210,15 @@ service cloud.firestore {
             const t = e.target;
             if (t.id === 'asesmenBuildingSelect') {
                 updateAsesmenCalculatorPreview();
+                return;
+            }
+            if (t.dataset.logoPreview && t.type === 'file' && t.files?.[0]) {
+                const img = document.getElementById(t.dataset.logoPreview);
+                if (img) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => { img.src = ev.target.result; };
+                    reader.readAsDataURL(t.files[0]);
+                }
                 return;
             }
             if (t.dataset.siteplanPreview && t.type === 'file' && t.files?.[0]) {
@@ -10160,6 +10365,7 @@ service cloud.firestore {
         // =========================================================================
         window.addEventListener('DOMContentLoaded', async () => {
             refreshIcons();
+            applyBrandLogos();
             initPwaSupport();
             checkLoginLockout();
             loadKatalog108();
