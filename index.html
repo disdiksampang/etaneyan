@@ -688,6 +688,19 @@
             'Gudang / Bangunan Penunjang'
         ];
 
+        const ROOM_TYPES = [
+            'Ruang Kelas',
+            'Perpustakaan',
+            'Lab',
+            'Toilet',
+            'UKS',
+            'Ruang Guru',
+            'Ruang Kepala Sekolah',
+            'Ruang TU',
+            'Musholla / Ibadah',
+            'Gudang / Ruang Penunjang'
+        ];
+
         const SEED = {
             users: [
                 { id: 'usr-admin', name: 'Drs. Ahmad Syafi’i, M.Pd.', email: 'admin@disdik.sampangkab.go.id', passwordHash: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', role: 'Admin Disdik', schoolId: '', status: 'Aktif' },
@@ -845,7 +858,7 @@
                     { id: 'ikhtisar', label: 'Ikhtisar Fasilitas', icon: 'clipboard-list', subtitle: 'Ringkasan lahan, gedung, ruang, KIB, dan skor kelayakan per sekolah' },
                     { id: 'lahan', label: 'Bidang & Lahan', icon: 'land-plot', subtitle: 'Pendataan luas tanah, nomor sertifikat, status hak, dan nilai aset' },
                     { id: 'gedung', label: 'Gedung & Fisik', icon: 'building-2', subtitle: 'Inventaris gedung, jenis bangunan, serta cek sekolah belum memiliki / kondisi rusak' },
-                    { id: 'ruang', label: 'Unit Ruang', icon: 'door-open', subtitle: 'Daftar ruang kelas, perpustakaan, lab, toilet, dan UKS' },
+                    { id: 'ruang', label: 'Unit Ruang', icon: 'door-open', subtitle: 'Daftar ruang, jenis ruang, serta cek sekolah belum memiliki / kondisi rusak' },
                     { id: 'asesmen', label: 'Asesmen Kerusakan', icon: 'gauge', subtitle: 'Kalkulator interaktif persentase tingkat kerusakan bangunan' },
                     { id: 'arsip', label: 'Arsip Visual', icon: 'images', subtitle: 'Galeri dokumentasi foto kondisi sarana prasarana sekolah' },
                     { id: 'pemeliharaan', label: 'Pemeliharaan BOS', icon: 'wrench', subtitle: 'Log pemeliharaan rutin & perbaikan ringan sarpras berbasis Dana BOS' }
@@ -900,6 +913,8 @@
                 arsipSchool: '',
                 gedungSearch: '', gedungCond: '',
                 gedungType: '', gedungGapMode: 'all', gedungGapKec: '', gedungGapJenjang: '',
+                ruangSearch: '', ruangCond: '',
+                ruangType: '', ruangGapMode: 'all', ruangGapKec: '', ruangGapJenjang: '',
                 kibCat: 'ALL', kibCond: '', kibSchool: '', kibSearch: '', kibOpname: '',
                 auditSearch: '',
                 schSearch: '', schKec: '', schJenjang: '',
@@ -911,6 +926,7 @@
             pagination: {
                 kibPage: 1,
                 gedungPage: 1,
+                ruangPage: 1,
                 pageSize: 50
             },
             users: clone(SEED.users),
@@ -1990,6 +2006,93 @@
             return { rows, stats };
         }
 
+        function resolveRoomType(r) {
+            if (r?.type && ROOM_TYPES.includes(r.type)) return r.type;
+            const raw = String(r?.type || r?.name || '').toLowerCase();
+            if (/perpustakaan|perpus/.test(raw)) return 'Perpustakaan';
+            if (/\blab\b|laboratorium|komputer|anbk|\bipa\b|\btik\b|bahasa/.test(raw)) return 'Lab';
+            if (/toilet|\bwc\b|jamban|sanitasi|kamar mandi|km\/wc/.test(raw)) return 'Toilet';
+            if (/\buks\b|kesehatan|p3k/.test(raw)) return 'UKS';
+            if (/kepala sekolah|pimpinan|kepsek/.test(raw)) return 'Ruang Kepala Sekolah';
+            if (/ruang guru|\bguru\b/.test(raw)) return 'Ruang Guru';
+            if (/\btu\b|tata usaha|administrasi/.test(raw)) return 'Ruang TU';
+            if (/musholla|mushola|masjid|ibadah/.test(raw)) return 'Musholla / Ibadah';
+            if (/kelas|\brkb\b|belajar|teori|sentra/.test(raw)) return 'Ruang Kelas';
+            return 'Gudang / Ruang Penunjang';
+        }
+
+        function analyzeRoomTypeCoverage(targetType, applyUiFilters = true) {
+            let schools = scopedSchools();
+            if (applyUiFilters) {
+                if (!isOp() && !isVerifKec() && state.filters.ruangGapKec) {
+                    schools = schools.filter(s => s.kecamatan === state.filters.ruangGapKec);
+                }
+                if (!isOp() && state.filters.ruangGapJenjang) {
+                    schools = schools.filter(s => s.jenjang === state.filters.ruangGapJenjang);
+                }
+            }
+
+            const bySchool = new Map();
+            for (const r of scopedList(state.rooms)) {
+                if (resolveRoomType(r) !== targetType) continue;
+                if (!bySchool.has(r.schoolId)) bySchool.set(r.schoolId, []);
+                bySchool.get(r.schoolId).push(r);
+            }
+
+            const q = applyUiFilters ? (state.filters.ruangSearch || '').trim().toLowerCase() : '';
+            const gapMode = applyUiFilters ? (state.filters.ruangGapMode || 'all') : 'all';
+            const condFilter = applyUiFilters ? (state.filters.ruangCond || '') : '';
+            const condRank = { 'Rusak Berat': 3, 'Rusak Sedang': 2, 'Rusak Ringan': 1, 'Baik': 0 };
+
+            const stats = { totalSchools: schools.length, belumCount: 0, rusakCount: 0, baikCount: 0, totalUnits: 0 };
+            const rows = [];
+
+            for (const s of schools) {
+                const owned = bySchool.get(s.id) || [];
+                stats.totalUnits += owned.length;
+                const belumMemiliki = owned.length === 0;
+                const damagedUnits = owned.filter(r => isDamagedBuilding(r.condition));
+                const hasDamaged = damagedUnits.length > 0;
+
+                if (belumMemiliki) stats.belumCount++;
+                else if (hasDamaged) stats.rusakCount++;
+                else stats.baikCount++;
+
+                let include = false;
+                let statusType = '';
+                let matchedDamaged = damagedUnits;
+
+                if (belumMemiliki) {
+                    if ((gapMode === 'all' || gapMode === 'belum') && !condFilter) {
+                        include = true;
+                        statusType = 'belum';
+                    }
+                } else if (hasDamaged) {
+                    if (condFilter) matchedDamaged = damagedUnits.filter(r => r.condition === condFilter);
+                    if ((gapMode === 'all' || gapMode === 'rusak') && matchedDamaged.length > 0) {
+                        include = true;
+                        statusType = 'rusak';
+                    }
+                }
+
+                if (!include) continue;
+
+                if (q) {
+                    const rNames = owned.map(r => r.name).join(' ');
+                    if (!`${s.name} ${s.npsn} ${s.kecamatan} ${s.jenjang} ${rNames}`.toLowerCase().includes(q)) continue;
+                }
+
+                const worstRank = statusType === 'rusak'
+                    ? Math.max(...matchedDamaged.map(r => condRank[r.condition] || 0))
+                    : 2.5;
+
+                rows.push({ school: s, statusType, totalOwned: owned.length, damagedUnits: matchedDamaged, worstRank });
+            }
+
+            rows.sort((a, b) => (b.worstRank - a.worstRank) || a.school.name.localeCompare(b.school.name));
+            return { rows, stats };
+        }
+
         function normalizeSitePlanUrl(rawUrl) {
             const url = String(rawUrl || '').trim();
             if (!url) return '';
@@ -2094,11 +2197,11 @@
             const students = Number(school.students) || 0;
             const ratioClass = school.jenjang === 'SMP' ? 32 : school.jenjang === 'PAUD/TK' ? 20 : 28;
             const idealClasses = Math.max(1, Math.ceil(students / ratioClass));
-            const existingClasses = state.rooms.filter(r => r.schoolId === school.id && r.type === 'Ruang Kelas' && r.condition !== 'Rusak Berat').length;
+            const existingClasses = state.rooms.filter(r => r.schoolId === school.id && resolveRoomType(r) === 'Ruang Kelas' && r.condition !== 'Rusak Berat').length;
             const rkbGap = Math.max(0, idealClasses - existingClasses);
 
             const idealToilets = Math.max(2, Math.ceil(students / 40));
-            const existingToilets = state.rooms.filter(r => r.schoolId === school.id && r.type === 'Toilet' && r.condition !== 'Rusak Berat').length;
+            const existingToilets = state.rooms.filter(r => r.schoolId === school.id && resolveRoomType(r) === 'Toilet' && r.condition !== 'Rusak Berat').length;
             const toiletGap = Math.max(0, idealToilets - existingToilets);
             return { students, idealClasses, existingClasses, rkbGap, idealToilets, existingToilets, toiletGap };
         }
@@ -2811,6 +2914,37 @@
                                     const { stats } = analyzeBuildingTypeCoverage(t, false);
                                     const prioritas = stats.belumCount + stats.rusakCount;
                                     return `<button type="button" data-action="goto-building-type" data-type="${esc(t)}" class="text-left p-3 rounded-xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 transition-colors space-y-1.5 group">
+                                        <div class="font-bold text-xs text-slate-900 group-hover:text-[#154284] line-clamp-1">${esc(t)}</div>
+                                        <div class="flex flex-wrap items-center gap-1 text-[10px] font-bold">
+                                            <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">${stats.belumCount} Belum</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800">${stats.rusakCount} Rusak</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">${stats.baikCount} Baik</span>
+                                        </div>
+                                        <div class="text-[10px] text-slate-500">${prioritas} sekolah prioritas →</div>
+                                    </button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="font-bold text-slate-900 text-sm">Cek Ketersediaan &amp; Kondisi per Jenis Ruang</h3>
+                                        <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Belum Memiliki &amp; Kondisi Rusak</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Pilih salah satu jenis ruang untuk langsung menampilkan sekolah yang belum memiliki ruang tersebut dan/atau dalam kondisi rusak.</p>
+                                </div>
+                                <select data-filter="berandaQuickRoomType" class="px-3.5 py-2 rounded-xl bg-[#eaf1fb] border border-blue-200 text-[#154284] text-xs font-bold">
+                                    <option value="">-- Pilih Jenis Ruang --</option>
+                                    ${ROOM_TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                                ${ROOM_TYPES.map(t => {
+                                    const { stats } = analyzeRoomTypeCoverage(t, false);
+                                    const prioritas = stats.belumCount + stats.rusakCount;
+                                    return `<button type="button" data-action="goto-room-type" data-type="${esc(t)}" class="text-left p-3 rounded-xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 transition-colors space-y-1.5 group">
                                         <div class="font-bold text-xs text-slate-900 group-hover:text-[#154284] line-clamp-1">${esc(t)}</div>
                                         <div class="flex flex-wrap items-center gap-1 text-[10px] font-bold">
                                             <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">${stats.belumCount} Belum</span>
@@ -3805,14 +3939,174 @@
                 `;
             },
 
-            // 6. UNIT RUANG
+            // 6. UNIT RUANG (DENGAN JENIS RUANG, ANALISIS KESENJANGAN SEKOLAH & PAGINASI)
             ruang() {
-                const list = scopedList(state.rooms);
+                const selectedType = state.filters.ruangType || '';
                 const canEdit = isAdmin() || isOp();
+                const pageSize = state.pagination.pageSize || 50;
+                const kecs = [...new Set(scopedSchools().map(s => s.kecamatan).filter(Boolean))].sort();
+
+                if (selectedType) {
+                    const { rows, stats } = analyzeRoomTypeCoverage(selectedType, true);
+                    const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+                    if (state.pagination.ruangPage > totalPages) state.pagination.ruangPage = totalPages;
+                    const curPage = Math.max(1, state.pagination.ruangPage);
+                    const pageItems = rows.slice((curPage - 1) * pageSize, curPage * pageSize);
+                    const curMode = state.filters.ruangGapMode || 'all';
+
+                    document.getElementById('mainContent').innerHTML = `
+                        <div class="space-y-4 animate-view">
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                                        <select data-filter="ruangType" class="px-3 py-2 rounded-xl bg-[#eaf1fb] border border-blue-300 text-[#154284] text-xs font-bold">
+                                            <option value="">-- Semua Jenis Ruang (Daftar Ruang) --</option>
+                                            ${ROOM_TYPES.map(t => `<option value="${esc(t)}" ${selectedType === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+                                        </select>
+                                        <input type="text" data-filter="ruangSearch" value="${esc(state.filters.ruangSearch)}" placeholder="Cari nama sekolah, NPSN, kecamatan..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                        ${!isOp() ? `<select data-filter="ruangGapJenjang" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                            <option value="">Semua Jenjang</option>
+                                            ${['PAUD/TK', 'SD', 'SMP'].map(j => `<option value="${j}" ${state.filters.ruangGapJenjang === j ? 'selected' : ''}>${j}</option>`).join('')}
+                                        </select>` : ''}
+                                        ${(!isOp() && !isVerifKec()) ? `<select data-filter="ruangGapKec" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                            <option value="">Semua Kecamatan</option>
+                                            ${kecs.map(k => `<option value="${esc(k)}" ${state.filters.ruangGapKec === k ? 'selected' : ''}>Kec. ${esc(k)}</option>`).join('')}
+                                        </select>` : ''}
+                                        <select data-filter="ruangCond" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                            <option value="">Semua Tingkat Rusak</option>
+                                            ${['Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'].map(c => `<option value="${c}" ${state.filters.ruangCond === c ? 'selected' : ''}>Hanya ${c}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button type="button" data-action="export-room-gap-xlsx" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+                                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>Ekspor Excel
+                                        </button>
+                                        <button type="button" data-action="reset-ruang-type" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Reset</button>
+                                        ${canEdit ? `<button type="button" data-action="modal-ruang-prefill" data-room-type="${esc(selectedType)}" class="px-4 py-2 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-3.5 h-3.5"></i>Tambah Ruang</button>` : ''}
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100 text-xs">
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <div class="text-[10px] text-slate-500 font-semibold">Total Sekolah Cakupan</div>
+                                        <div class="text-xl font-extrabold text-slate-900 mt-0.5">${stats.totalSchools}</div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-200/80">
+                                        <div class="text-[10px] text-rose-700 font-semibold">Belum Memiliki</div>
+                                        <div class="text-xl font-extrabold text-rose-700 mt-0.5">${stats.belumCount} <span class="text-[11px] font-semibold">Sekolah</span></div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/80">
+                                        <div class="text-[10px] text-amber-800 font-semibold">Memiliki (Kondisi Rusak)</div>
+                                        <div class="text-xl font-extrabold text-amber-800 mt-0.5">${stats.rusakCount} <span class="text-[11px] font-semibold">Sekolah</span></div>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/80">
+                                        <div class="text-[10px] text-emerald-700 font-semibold">Sudah Memiliki (Kondisi Baik)</div>
+                                        <div class="text-xl font-extrabold text-emerald-700 mt-0.5">${stats.baikCount} <span class="text-[11px] font-semibold">Sekolah</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                        <button type="button" data-action="ruang-gap-mode" data-mode="all" class="px-3 py-1.5 rounded-xl font-bold transition-colors ${curMode === 'all' ? 'bg-[#154284] text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Belum Memiliki &amp; Rusak (${stats.belumCount + stats.rusakCount})</button>
+                                        <button type="button" data-action="ruang-gap-mode" data-mode="belum" class="px-3 py-1.5 rounded-xl font-bold transition-colors ${curMode === 'belum' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'}">Hanya Belum Memiliki (${stats.belumCount})</button>
+                                        <button type="button" data-action="ruang-gap-mode" data-mode="rusak" class="px-3 py-1.5 rounded-xl font-bold transition-colors ${curMode === 'rusak' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">Hanya Kondisi Rusak (${stats.rusakCount})</button>
+                                    </div>
+                                    <span class="text-[11px] text-slate-500">Menampilkan sekolah yang <strong>belum memiliki</strong> dan/atau memiliki <strong>${esc(selectedType)}</strong> dengan kondisi rusak.</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead><tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
+                                        <th class="p-3.5">NPSN &amp; Satuan Pendidikan</th>
+                                        <th class="p-3.5">Jenjang / Kecamatan</th>
+                                        <th class="p-3.5">Status ${esc(selectedType)}</th>
+                                        <th class="p-3.5">Rincian Kondisi Ruang</th>
+                                        <th class="p-3.5 text-center">Tindak Lanjut</th>
+                                    </tr></thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${pageItems.map(item => {
+                                            const s = item.school;
+                                            const isBelum = item.statusType === 'belum';
+                                            const statusPill = isBelum
+                                                ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Belum Memiliki</span>`
+                                                : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">Kondisi Rusak (${item.damagedUnits.length}/${item.totalOwned} Unit)</span>`;
+
+                                            const detailHtml = isBelum
+                                                ? `<span class="text-slate-400 italic">Belum ada data ruang ${esc(selectedType)} pada sekolah ini.</span>`
+                                                : `<div class="space-y-1.5">${item.damagedUnits.map(r => `
+                                                    <div class="flex flex-wrap items-center gap-1.5">
+                                                        <span class="font-bold text-slate-800">${esc(r.name)}</span>
+                                                        <span class="text-[10px] text-slate-500">(Kap. ${r.capacity || 0} org)</span>
+                                                        ${condBadge(r.condition)}
+                                                    </div>
+                                                `).join('')}</div>`;
+
+                                            return `<tr class="hover:bg-slate-50/70">
+                                                <td class="p-3.5">
+                                                    <div class="font-mono text-[11px] font-semibold text-[#154284]">${esc(s.npsn)}</div>
+                                                    <div class="font-bold text-slate-900">${esc(s.name)}</div>
+                                                    <div class="text-[10px] text-slate-400 truncate max-w-xs">${esc(s.address || '')}</div>
+                                                </td>
+                                                <td class="p-3.5 whitespace-nowrap">
+                                                    <span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-[10px]">${esc(s.jenjang)}</span>
+                                                    <div class="text-slate-600 mt-1">Kec. ${esc(s.kecamatan)}</div>
+                                                </td>
+                                                <td class="p-3.5 whitespace-nowrap">${statusPill}</td>
+                                                <td class="p-3.5">${detailHtml}</td>
+                                                <td class="p-3.5 text-center whitespace-nowrap">
+                                                    ${isBelum && canEdit ? `
+                                                        <button type="button" data-action="modal-ruang-prefill" data-school-id="${s.id}" data-room-type="${esc(selectedType)}" class="px-2.5 py-1.5 rounded-lg bg-[#154284] hover:bg-[#0f3166] text-white text-[11px] font-bold inline-flex items-center gap-1 mr-1"><i data-lucide="plus" class="w-3 h-3"></i>Catat</button>
+                                                        <button type="button" data-action="workflow-usulan-from-room-gap" data-school-id="${s.id}" data-room-type="${esc(selectedType)}" data-status="belum" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-[11px] font-bold transition-colors mr-1">Ajukan</button>
+                                                    ` : ''}
+                                                    ${!isBelum && canEdit ? `
+                                                        <button type="button" data-action="modal-ruang" data-id="${item.damagedUnits[0].id}" title="Edit Ruang Rusak" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100 mr-1"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                                                        <button type="button" data-action="workflow-usulan-from-room-gap" data-school-id="${s.id}" data-room-type="${esc(selectedType)}" data-status="rusak" data-cond="${esc(item.damagedUnits[0].condition)}" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white text-[11px] font-bold transition-colors mr-1">Rehab</button>
+                                                    ` : ''}
+                                                    <button type="button" data-action="goto-school-profil" data-id="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition-colors mr-1">Profil</button>
+                                                    <button type="button" data-action="goto-school-kib" data-id="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white text-[11px] font-bold transition-colors">KIB →</button>
+                                                </td>
+                                            </tr>`;
+                                        }).join('') || `<tr><td colspan="5" class="p-8 text-center text-emerald-700 font-semibold">Seluruh sekolah pada cakupan filter sudah memiliki ${esc(selectedType)} dalam kondisi Baik.</td></tr>`}
+                                    </tbody>
+                                </table>
+                                ${renderPaginationBar('ruang', rows.length, curPage, pageSize)}
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let list = scopedList(state.rooms);
+                if (state.filters.ruangCond) list = list.filter(r => r.condition === state.filters.ruangCond);
+                if (state.filters.ruangSearch.trim()) {
+                    const q = state.filters.ruangSearch.toLowerCase();
+                    list = list.filter(r => {
+                        const s = getSchool(r.schoolId);
+                        const rType = resolveRoomType(r);
+                        return `${r.name} ${rType} ${s?.name || ''} ${s?.npsn || ''} ${s?.kecamatan || ''}`.toLowerCase().includes(q);
+                    });
+                }
+                const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+                if (state.pagination.ruangPage > totalPages) state.pagination.ruangPage = totalPages;
+                const curPage = Math.max(1, state.pagination.ruangPage);
+                const pageItems = list.slice((curPage - 1) * pageSize, curPage * pageSize);
+
                 document.getElementById('mainContent').innerHTML = `
                     <div class="space-y-4 animate-view">
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">Total Unit Ruang: <strong class="text-slate-900">${list.length} Ruangan</strong></div>
+                            <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
+                                <select data-filter="ruangType" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700">
+                                    <option value="">Semua Jenis Ruang (Cek Sekolah Belum Punya/Rusak)</option>
+                                    ${ROOM_TYPES.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+                                </select>
+                                <input type="text" data-filter="ruangSearch" value="${esc(state.filters.ruangSearch)}" placeholder="Cari nama ruang, jenis, sekolah, NPSN..." class="flex-1 min-w-[160px] max-w-xs px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                <select data-filter="ruangCond" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
+                                    <option value="">Semua Kondisi</option>
+                                    ${['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'].map(c => `<option value="${c}" ${state.filters.ruangCond === c ? 'selected' : ''}>${c}</option>`).join('')}
+                                </select>
+                                <span class="text-xs text-slate-600">Total: <strong class="text-slate-900">${list.length} Ruangan</strong></span>
+                            </div>
                             ${canEdit ? `<div class="flex flex-wrap items-center gap-2">
                                 <button type="button" data-action="download-ruang-template" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>Template .xlsx</button>
                                 <button type="button" data-action="import-ruang-xlsx" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="upload" class="w-3.5 h-3.5"></i>Impor Excel</button>
@@ -3826,11 +4120,12 @@
                                     <th class="p-3.5">Nama Ruang</th><th class="p-3.5">Jenis Ruang</th><th class="p-3.5">Sekolah</th><th class="p-3.5">Kapasitas</th><th class="p-3.5">Kondisi</th>${canEdit ? '<th class="p-3.5 text-center">Aksi</th>' : ''}
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    ${list.map(r => {
+                                    ${pageItems.map(r => {
                                         const s = getSchool(r.schoolId);
+                                        const rType = resolveRoomType(r);
                                         return `<tr class="hover:bg-slate-50/70">
                                             <td class="p-3.5 font-bold text-slate-900">${esc(r.name)}</td>
-                                            <td class="p-3.5"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${esc(r.type)}</span></td>
+                                            <td class="p-3.5"><button type="button" data-action="goto-room-type" data-type="${esc(rType)}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#eaf1fb] hover:bg-[#154284] text-[#154284] hover:text-white font-semibold text-[11px] transition-colors">${esc(rType)}</button></td>
                                             <td class="p-3.5">${s ? esc(s.name) : '-'}</td>
                                             <td class="p-3.5">${r.capacity} Orang</td>
                                             <td class="p-3.5">${condBadge(r.condition)}</td>
@@ -3839,9 +4134,10 @@
                                                 <button type="button" data-action="delete-record" data-col="rooms" data-id="${r.id}" data-mod="Unit Ruang" data-label="${esc(r.name)}" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                                             </td>` : ''}
                                         </tr>`;
-                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Belum ada data ruang.</td></tr>`}
+                                    }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400">Tidak ada data ruang yang sesuai filter.</td></tr>`}
                                 </tbody>
                             </table>
+                            ${renderPaginationBar('ruang', list.length, curPage, pageSize)}
                         </div>
                     </div>
                 `;
@@ -4592,6 +4888,26 @@
                                 ${BUILDING_TYPES.map(t => {
                                     const { stats } = analyzeBuildingTypeCoverage(t, false);
                                     return `<button type="button" data-action="goto-building-type" data-type="${esc(t)}" class="text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 space-y-1.5 transition-colors">
+                                        <div class="font-bold text-xs text-slate-900">${esc(t)}</div>
+                                        <div class="text-[11px] text-slate-600">Tercatat: <strong>${stats.totalUnits} Unit</strong></div>
+                                        <div class="flex flex-wrap gap-1 pt-1 text-[10px] font-bold">
+                                            <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">${stats.belumCount} Belum</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800">${stats.rusakCount} Rusak</span>
+                                        </div>
+                                    </button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-bold text-slate-900 text-sm">Klasifikasi Jenis Ruang Satuan Pendidikan</h3>
+                                <span class="text-[11px] text-slate-500">Klik kartu untuk melihat daftar sekolah belum memiliki / kondisi rusak</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                                ${ROOM_TYPES.map(t => {
+                                    const { stats } = analyzeRoomTypeCoverage(t, false);
+                                    return `<button type="button" data-action="goto-room-type" data-type="${esc(t)}" class="text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 space-y-1.5 transition-colors">
                                         <div class="font-bold text-xs text-slate-900">${esc(t)}</div>
                                         <div class="text-[11px] text-slate-600">Tercatat: <strong>${stats.totalUnits} Unit</strong></div>
                                         <div class="flex flex-wrap gap-1 pt-1 text-[10px] font-bold">
@@ -5483,7 +5799,7 @@ service cloud.firestore {
                         const rec = {
                             id: `rm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                             schoolId, name,
-                            type: String(r['Jenis Ruang'] || 'Ruang Kelas').trim(),
+                            type: resolveRoomType({ type: String(r['Jenis Ruang'] || '').trim(), name }),
                             capacity: Number(r['Kapasitas'] || 28) || 28,
                             condition: validConds.includes(condRaw) ? condRaw : 'Baik',
                             updatedAt: new Date().toISOString()
@@ -5588,7 +5904,7 @@ service cloud.firestore {
                                 id: `rm-dpd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                                 schoolId: sid,
                                 name,
-                                type: String(r['Jenis Prasarana'] || r['Jenis Ruang'] || 'Ruang Kelas').trim(),
+                                type: resolveRoomType({ type: String(r['Jenis Prasarana'] || r['Jenis Ruang'] || '').trim(), name }),
                                 capacity: Number(r['Kapasitas'] || 28) || 28,
                                 condition: normCond(r['Kondisi'] || r['Status Kondisi']),
                                 updatedAt: new Date().toISOString()
@@ -5674,6 +5990,35 @@ service cloud.firestore {
             const fname = `e-TANEYAN_Prioritas_${safeName}_TA${state.settings.tahunAnggaran}.xlsx`;
             XLSX.writeFile(wb, fname);
             logAudit('EKSPOR_JENIS_BANGUNAN', 'Gedung & Fisik', `Ekspor analisis ${selectedType}: ${sheetRows.length} sekolah prioritas.`);
+            showToast(`Berhasil mengekspor ${sheetRows.length} sekolah ke ${fname}`, 'success');
+        }
+
+        function exportRoomGapWorkbook() {
+            if (!window.XLSX) return showToast('Library SheetJS belum termuat.', 'error');
+            const selectedType = state.filters.ruangType;
+            if (!selectedType) return showToast('Pilih satu jenis ruang terlebih dahulu.', 'error');
+            const { rows } = analyzeRoomTypeCoverage(selectedType, true);
+            if (!rows.length) return showToast('Tidak ada data sekolah untuk diekspor.', 'info');
+
+            const sheetRows = rows.map((item, i) => ({
+                No: i + 1,
+                NPSN: item.school.npsn,
+                Nama_Sekolah: item.school.name,
+                Jenjang: item.school.jenjang,
+                Kecamatan: item.school.kecamatan,
+                Jenis_Ruang: selectedType,
+                Status_Ketersediaan: item.statusType === 'belum' ? 'Belum Memiliki' : 'Kondisi Rusak',
+                Total_Unit_Dimiliki: item.totalOwned,
+                Jumlah_Unit_Rusak: item.damagedUnits.length,
+                Rincian_Ruang_Rusak: item.damagedUnits.map(r => `${r.name} (${r.condition}, Kap. ${r.capacity || 0})`).join('; ') || '-'
+            }));
+
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sheetRows), 'Prioritas_Ruang');
+            const safeName = selectedType.replace(/[^a-zA-Z0-9]+/g, '_');
+            const fname = `e-TANEYAN_Prioritas_Ruang_${safeName}_TA${state.settings.tahunAnggaran}.xlsx`;
+            XLSX.writeFile(wb, fname);
+            logAudit('EKSPOR_JENIS_RUANG', 'Unit Ruang', `Ekspor analisis ${selectedType}: ${sheetRows.length} sekolah prioritas.`);
             showToast(`Berhasil mengekspor ${sheetRows.length} sekolah ke ${fname}`, 'success');
         }
 
@@ -5849,10 +6194,25 @@ service cloud.firestore {
             });
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s6), 'Rekap_Jenis_Bangunan');
 
+            // Sheet 7: Rekap Ketersediaan & Kondisi per Jenis Ruang
+            const s7 = ROOM_TYPES.map((t, i) => {
+                const { stats } = analyzeRoomTypeCoverage(t, false);
+                return {
+                    No: i + 1,
+                    'Jenis Ruang': t,
+                    'Total Unit Tercatat': stats.totalUnits,
+                    'Sekolah Belum Memiliki': stats.belumCount,
+                    'Sekolah Kondisi Rusak': stats.rusakCount,
+                    'Sekolah Kondisi Baik': stats.baikCount,
+                    'Total Sekolah Prioritas': stats.belumCount + stats.rusakCount
+                };
+            });
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s7), 'Rekap_Jenis_Ruang');
+
             const fname = `e-TANEYAN_BukuKerja_TA${state.settings.tahunAnggaran}.xlsx`;
             XLSX.writeFile(wb, fname);
             logAudit('EKSPOR', 'Laporan Eksekutif', `Mengekspor Buku Kerja Excel Multi-Sheet (${fname}).`);
-            showToast(`Buku Kerja ${fname} (6 Sheet) berhasil diunduh.`, 'success');
+            showToast(`Buku Kerja ${fname} (7 Sheet) berhasil diunduh.`, 'success');
         }
 
         // --- In-App QR Scanner & Stock Opname (Sensus Aset) ---
@@ -6432,6 +6792,13 @@ service cloud.firestore {
                     if (`${b.name} ${bType}`.toLowerCase().includes(q)) {
                         const s = getSchool(b.schoolId);
                         results.push({ type: bType, title: b.name, sub: `${s ? s.name : '-'} · ${b.condition}`, action: 'gs-menu', val: 'gedung' });
+                    }
+                });
+                scopedList(state.rooms).forEach(r => {
+                    const rType = resolveRoomType(r);
+                    if (`${r.name} ${rType}`.toLowerCase().includes(q)) {
+                        const s = getSchool(r.schoolId);
+                        results.push({ type: rType, title: r.name, sub: `${s ? s.name : '-'} · ${r.condition}`, action: 'gs-menu', val: 'ruang' });
                     }
                 });
             }
@@ -7212,15 +7579,20 @@ service cloud.firestore {
                     showToast('Data gedung tersimpan.', 'success');
                 });
             } else if (action === 'modal-ruang') {
-                const it = id ? state.rooms.find(x => x.id === id) : {};
-                openCrudModal(id ? 'Edit Unit Ruang' : 'Tambah Unit Ruang', [
-                    schoolSelectField(it.schoolId),
-                    { name: 'name', label: 'Nama Ruang', value: it.name || '', req: true },
-                    { name: 'type', label: 'Jenis Ruang', type: 'select', options: ['Ruang Kelas', 'Perpustakaan', 'Lab', 'Toilet', 'UKS'], value: it.type || 'Ruang Kelas' },
+                const isObjPrefill = id && typeof id === 'object';
+                const editId = isObjPrefill ? null : id;
+                const it = editId ? (state.rooms.find(x => x.id === editId) || {}) : {};
+                const preSchool = isObjPrefill ? (id.schoolId || '') : (it.schoolId || '');
+                const preType = isObjPrefill ? (id.type || ROOM_TYPES[0]) : (editId ? resolveRoomType(it) : (state.filters.ruangType || ROOM_TYPES[0]));
+                openCrudModal(editId ? 'Edit Unit Ruang' : 'Tambah Unit Ruang', [
+                    schoolSelectField(preSchool),
+                    { name: 'type', label: 'Jenis Ruang', type: 'select', options: ROOM_TYPES, value: preType, req: true },
+                    { name: 'name', label: 'Nama Ruang', value: it.name || (isObjPrefill ? preType : ''), req: true },
                     { name: 'capacity', label: 'Kapasitas (Orang)', type: 'number', value: it.capacity || 30, req: true },
                     { name: 'condition', label: 'Kondisi', type: 'select', options: ['Baik', 'Rusak Ringan', 'Rusak Sedang', 'Rusak Berat'], value: it.condition || 'Baik', full: true }
                 ], async (fd) => {
-                    await saveRecord('rooms', id, { ...fd, capacity: Number(fd.capacity) }, id ? 'UBAH' : 'TAMBAH', 'Unit Ruang', `${id ? 'Ubah' : 'Tambah'} ruang "${fd.name}".`);
+                    const rType = fd.type || resolveRoomType({ name: fd.name });
+                    await saveRecord('rooms', editId, { ...fd, type: rType, capacity: Number(fd.capacity) }, editId ? 'UBAH' : 'TAMBAH', 'Unit Ruang', `${editId ? 'Ubah' : 'Tambah'} ${rType} "${fd.name}".`);
                     showToast('Data unit ruang tersimpan.', 'success');
                 });
             } else if (action === 'modal-arsip') {
@@ -7714,12 +8086,14 @@ service cloud.firestore {
                 const sc = actBtn.dataset.scope;
                 if (sc === 'kib') state.pagination.kibPage = Math.max(1, state.pagination.kibPage - 1);
                 if (sc === 'gedung') state.pagination.gedungPage = Math.max(1, state.pagination.gedungPage - 1);
+                if (sc === 'ruang') state.pagination.ruangPage = Math.max(1, state.pagination.ruangPage - 1);
                 renderActiveView();
             } else if (act === 'page-next') {
                 const sc = actBtn.dataset.scope;
                 const mx = Number(actBtn.dataset.max || 1);
                 if (sc === 'kib') state.pagination.kibPage = Math.min(mx, state.pagination.kibPage + 1);
                 if (sc === 'gedung') state.pagination.gedungPage = Math.min(mx, state.pagination.gedungPage + 1);
+                if (sc === 'ruang') state.pagination.ruangPage = Math.min(mx, state.pagination.ruangPage + 1);
                 renderActiveView();
             } else if (act === 'load-all-galleries') {
                 await loadAllAllowedGalleryShards();
@@ -8068,6 +8442,49 @@ service cloud.firestore {
                     studentsImpacted: sch?.students || 120,
                     budget: isSanitasi ? 175000000 : 350000000
                 });
+            } else if (act === 'goto-room-type') {
+                state.filters.ruangType = actBtn.dataset.type || '';
+                state.filters.ruangGapMode = 'all';
+                if (state.filters.ruangCond === 'Baik') state.filters.ruangCond = '';
+                state.pagination.ruangPage = 1;
+                switchMenu('ruang');
+            } else if (act === 'ruang-gap-mode') {
+                state.filters.ruangGapMode = actBtn.dataset.mode || 'all';
+                if (state.filters.ruangGapMode === 'belum') state.filters.ruangCond = '';
+                state.pagination.ruangPage = 1;
+                renderActiveView();
+            } else if (act === 'reset-ruang-type') {
+                state.filters.ruangType = '';
+                state.filters.ruangGapMode = 'all';
+                state.filters.ruangGapKec = '';
+                state.filters.ruangGapJenjang = '';
+                state.filters.ruangCond = '';
+                state.pagination.ruangPage = 1;
+                renderActiveView();
+            } else if (act === 'export-room-gap-xlsx') {
+                exportRoomGapWorkbook();
+            } else if (act === 'modal-ruang-prefill') {
+                openModalByAction('modal-ruang', {
+                    schoolId: actBtn.dataset.schoolId || '',
+                    type: actBtn.dataset.roomType || state.filters.ruangType || ROOM_TYPES[0]
+                });
+            } else if (act === 'workflow-usulan-from-room-gap') {
+                const sid = actBtn.dataset.schoolId || '';
+                const rType = actBtn.dataset.roomType || 'Ruang Sekolah';
+                const status = actBtn.dataset.status || 'belum';
+                const cond = actBtn.dataset.cond || 'Rusak Berat';
+                const sch = getSchool(sid);
+                const isSanitasi = /toilet|sanitasi/i.test(rType);
+                openModalByAction('modal-usulan', {
+                    schoolId: sid,
+                    title: status === 'belum' ? `Pembangunan Baru ${rType}` : `Rehabilitasi ${rType}`,
+                    type: status === 'belum'
+                        ? (isSanitasi ? 'Pembangunan Sanitasi' : 'Pembangunan RKB')
+                        : (cond === 'Rusak Berat' ? 'Rehabilitasi Berat' : 'Rehabilitasi Sedang'),
+                    damageLevel: status === 'belum' ? 'Rusak Berat' : cond,
+                    studentsImpacted: sch?.students || 120,
+                    budget: isSanitasi ? 150000000 : (status === 'belum' ? 280000000 : 200000000)
+                });
             } else if (act.startsWith('modal-')) {
                 openModalByAction(act, actBtn.dataset.id || null);
             }
@@ -8201,10 +8618,11 @@ service cloud.firestore {
                 }
                 return;
             }
-            if (['kibSearch', 'gedungSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch', 'profilSearch'].includes(t.dataset.filter)) {
+            if (['kibSearch', 'gedungSearch', 'ruangSearch', 'auditSearch', 'schSearch', 'ikhtisarSearch', 'profilSearch'].includes(t.dataset.filter)) {
                 state.filters[t.dataset.filter] = t.value;
                 if (t.dataset.filter === 'kibSearch') state.pagination.kibPage = 1;
                 if (t.dataset.filter === 'gedungSearch') state.pagination.gedungPage = 1;
+                if (t.dataset.filter === 'ruangSearch') state.pagination.ruangPage = 1;
                 renderActiveView();
                 const ref = document.querySelector(`[data-filter="${t.dataset.filter}"]`);
                 if (ref) { ref.focus(); ref.setSelectionRange(ref.value.length, ref.value.length); }
@@ -8277,6 +8695,7 @@ service cloud.firestore {
                 state.pagination.pageSize = Number(t.value) || 50;
                 state.pagination.kibPage = 1;
                 state.pagination.gedungPage = 1;
+                state.pagination.ruangPage = 1;
                 renderActiveView();
                 return;
             }
@@ -8288,6 +8707,16 @@ service cloud.firestore {
                         if (state.filters.gedungCond === 'Baik') state.filters.gedungCond = '';
                         state.pagination.gedungPage = 1;
                         switchMenu('gedung');
+                    }
+                    return;
+                }
+                if (t.dataset.filter === 'berandaQuickRoomType') {
+                    if (t.value) {
+                        state.filters.ruangType = t.value;
+                        state.filters.ruangGapMode = 'all';
+                        if (state.filters.ruangCond === 'Baik') state.filters.ruangCond = '';
+                        state.pagination.ruangPage = 1;
+                        switchMenu('ruang');
                     }
                     return;
                 }
@@ -8304,6 +8733,17 @@ service cloud.firestore {
                 }
                 if (['gedungCond', 'gedungGapKec', 'gedungGapJenjang'].includes(t.dataset.filter)) {
                     state.pagination.gedungPage = 1;
+                }
+                if (t.dataset.filter === 'ruangType') {
+                    state.filters.ruangGapMode = 'all';
+                    if (t.value && state.filters.ruangCond === 'Baik') state.filters.ruangCond = '';
+                    state.pagination.ruangPage = 1;
+                }
+                if (t.dataset.filter === 'ruangCond' && state.filters.ruangType && t.value && state.filters.ruangGapMode === 'belum') {
+                    state.filters.ruangGapMode = 'rusak';
+                }
+                if (['ruangCond', 'ruangGapKec', 'ruangGapJenjang'].includes(t.dataset.filter)) {
+                    state.pagination.ruangPage = 1;
                 }
                 if (t.dataset.filter === 'gisJenjang' || t.dataset.filter === 'gisKec') {
                     populateGisMarkers();
