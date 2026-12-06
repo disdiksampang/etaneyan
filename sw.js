@@ -1,4 +1,4 @@
-const CACHE_NAME = 'etaneyan-v6.6-static';
+const CACHE_NAME = 'etaneyan-v6.7-static';
 const CORE_ASSETS = [
   './',
   './index.html',
