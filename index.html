@@ -105,6 +105,19 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-view { animation: fadeSlideUp 0.20s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Login 16:9 Full-Screen Proportional & Zero-Scroll on Desktop */
+        @media (min-width: 1024px) {
+            #loginScreen { height: 100dvh; max-height: 100dvh; overflow: hidden; }
+        }
+        @media (min-width: 1024px) and (max-height: 670px) {
+            #loginLeftPanel { padding: 1.25rem 2rem !important; }
+            #loginHeroWrap { gap: 0.6rem !important; }
+            #loginHeroDesc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            #loginRightPanel { padding: 0.85rem 1.75rem !important; }
+            #loginCardBox { padding: 1.15rem 1.35rem !important; gap: 0.65rem !important; }
+            #loginCardBox form { gap: 0.5rem !important; }
+        }
         .no-view-anim .animate-view { animation: none !important; opacity: 1 !important; transform: none !important; }
 
         /* Print styles for Rekapitulasi Cetak, Label QR KIB & BAP TTD Digital */
@@ -148,113 +161,110 @@
     </div>
 
     <!-- ==================== 1. SPLIT-SCREEN LOGIN PAGE ==================== -->
-    <div id="loginScreen" class="min-h-screen w-full flex flex-col lg:flex-row bg-slate-50">
+    <div id="loginScreen" class="min-h-screen lg:h-screen lg:max-h-screen lg:overflow-hidden w-full flex flex-col lg:flex-row bg-slate-50">
         
-        <!-- Left Panel: e-TANEYAN Branding & Filosofi Taneyan Lanjang -->
-        <div class="lg:w-[48%] xl:w-[50%] bg-[#154284] text-white p-8 sm:p-12 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+        <!-- Left Panel: e-TANEYAN Branding & Filosofi Taneyan Lanjang (Proporsional 16:9 Full-Screen) -->
+        <div id="loginLeftPanel" class="lg:w-[50%] xl:w-[52%] bg-[#154284] text-white p-6 sm:p-8 lg:px-10 lg:py-6 xl:px-14 xl:py-9 flex flex-col justify-between gap-4 lg:gap-3 relative overflow-hidden">
             <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
 
             <!-- Brand Logo -->
-            <div class="relative z-10 flex items-center gap-3.5">
-                <div id="loginBrandLogoBox" class="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-lg overflow-hidden p-1.5">
-                    <img id="loginLogoImg" src="./logo.png" alt="Logo e-TANEYAN" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
-                    <svg id="loginLogoFallback" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#154284]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M2 10.5L12 3l10 7.5"/>
-                        <path d="M5 10v9h14v-9"/>
-                        <path d="M9.5 19v-5.5h5V19"/>
-                        <path d="M2 21h20"/>
-                        <path d="M12 3v3.5"/>
-                    </svg>
+            <div class="relative z-10 flex items-center gap-3">
+                <div id="loginBrandLogoBox" class="w-11 h-11 xl:w-12 xl:h-12 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-center shadow-lg overflow-hidden p-1 shrink-0">
+                    <img id="loginLogoImg" src="./logo.png" alt="Logo e-TANEYAN" class="w-full h-full object-contain" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./logo.jpg';return;}if(!this.dataset.triedEmb){this.dataset.triedEmb='1';this.src='data:image/png;base64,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';}">
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="font-extrabold text-xl tracking-tight">e-TANEYAN</span>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-extrabold text-lg xl:text-xl tracking-tight leading-none">e-TANEYAN</span>
                         <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/25">Satu Data v6.0 Enterprise</span>
                     </div>
-                    <p class="text-xs text-blue-200 font-medium">Dinas Pendidikan Kabupaten Sampang</p>
+                    <p class="text-[11px] xl:text-xs text-blue-200 font-medium mt-0.5 truncate">Dinas Pendidikan Kabupaten Sampang</p>
                 </div>
             </div>
 
             <!-- Hero Copy -->
-            <div class="relative z-10 my-10 lg:my-0 space-y-5">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-100">
+            <div id="loginHeroWrap" class="relative z-10 my-4 lg:my-0 flex flex-col gap-3 xl:gap-4 max-w-xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] xl:text-xs font-semibold text-blue-100 w-fit">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>Terintegrasi · Akurat · Akuntabel</span>
                 </div>
                 <div>
-                    <h1 class="text-3xl sm:text-4xl xl:text-[44px] font-extrabold leading-tight tracking-tight">e-TANEYAN</h1>
-                    <p class="text-sm sm:text-base font-semibold text-sky-200 mt-1.5 leading-snug max-w-lg">
+                    <h1 class="text-2xl sm:text-3xl xl:text-[42px] font-extrabold leading-[1.12] tracking-tight">e-TANEYAN</h1>
+                    <p class="text-xs sm:text-sm xl:text-base font-semibold text-sky-200 mt-1 leading-snug">
                         Elektronik Tata Aset Negeri, Evaluasi Yang Akuntabel &amp; Nyata — Sinergi Penataan Aset dan Infrastruktur Pendidikan Menuju Sampang Hebat Bermartabat
                     </p>
                 </div>
-                <p class="text-xs sm:text-sm text-blue-100/85 leading-relaxed max-w-lg">
+                <p id="loginHeroDesc" class="text-xs xl:text-sm text-blue-100/85 leading-relaxed">
                     Berakar dari filosofi tata ruang <em>Tanèyan Lanjhâng</em> khas Madura yang rapi, kolektif, dan tertib, e-TANEYAN menyatukan pendataan lahan, gedung, ruang, pemetaan GIS, Buku Induk KIB A–F, asesmen kerusakan, dan proyek DAK/APBD dengan isolasi data ketat per satuan pendidikan.
                 </p>
 
-                <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
-                    <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
-                        <div class="text-xl sm:text-2xl font-extrabold text-white">21</div>
-                        <div class="text-[11px] text-blue-200 font-medium mt-0.5">Modul Terpadu</div>
+                <div class="grid grid-cols-3 gap-2.5 xl:gap-3 pt-1">
+                    <div class="p-2.5 xl:p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                        <div class="text-lg sm:text-xl xl:text-2xl font-extrabold text-white leading-tight">23</div>
+                        <div class="text-[10px] xl:text-[11px] text-blue-200 font-medium mt-0.5">Modul Terpadu</div>
                     </div>
-                    <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
-                        <div class="text-xl sm:text-2xl font-extrabold text-white">KIB A–F</div>
-                        <div class="text-[11px] text-blue-200 font-medium mt-0.5">Standar Aset</div>
+                    <div class="p-2.5 xl:p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                        <div class="text-lg sm:text-xl xl:text-2xl font-extrabold text-white leading-tight">KIB A–F</div>
+                        <div class="text-[10px] xl:text-[11px] text-blue-200 font-medium mt-0.5">Standar Aset</div>
                     </div>
-                    <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
-                        <div class="text-xl sm:text-2xl font-extrabold text-white">RBAC</div>
-                        <div class="text-[11px] text-blue-200 font-medium mt-0.5">Isolasi NPSN</div>
+                    <div class="p-2.5 xl:p-3.5 rounded-2xl bg-white/10 border border-white/15">
+                        <div class="text-lg sm:text-xl xl:text-2xl font-extrabold text-white leading-tight">RBAC</div>
+                        <div class="text-[10px] xl:text-[11px] text-blue-200 font-medium mt-0.5">Isolasi NPSN</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Developer Credit Card -->
-            <div class="relative z-10 mt-6 mb-4 p-3.5 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 text-xs space-y-1.5 max-w-lg">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Pengembang Aplikasi</span>
-                    <button type="button" data-action="open-dev-info" class="text-[10px] font-bold text-white/90 hover:text-white underline">Detail Kontak</button>
+            <!-- Bottom Cluster: Developer Credit Card (Kompak 2 Kolom) + Footer -->
+            <div class="relative z-10 space-y-3 max-w-xl">
+                <div class="p-3 xl:p-3.5 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200">Pengembang Aplikasi</span>
+                            <button type="button" data-action="open-dev-info" class="text-[10px] font-bold text-white/90 hover:text-white underline">Detail Kontak</button>
+                        </div>
+                        <div class="font-bold text-white leading-snug mt-0.5 truncate">Yoyon Sugiyono, S.Pd., M.Pd., Gr.</div>
+                        <div class="text-[11px] text-blue-100/85 truncate">Kepala UPTD SDN Margantoko 2</div>
+                    </div>
+                    <div class="flex sm:flex-col items-start sm:items-end gap-x-3 gap-y-1 text-[11px] text-sky-200 shrink-0">
+                        <a href="https://wa.me/6282331769605" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-white transition-colors">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>082331769605</span>
+                        </a>
+                        <a href="mailto:sugiyonoyoyon@gmail.com" class="inline-flex items-center gap-1 hover:text-white transition-colors">
+                            <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>sugiyonoyoyon@gmail.com</span>
+                        </a>
+                    </div>
                 </div>
-                <div class="font-bold text-white leading-snug">Yoyon Sugiyono, S.Pd., M.Pd., Gr.</div>
-                <div class="text-[11px] text-blue-100/90">Kepala UPTD SDN Margantoko 2</div>
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[11px] text-sky-200">
-                    <a href="https://wa.me/6282331769605" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:text-white transition-colors">
-                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>082331769605</span>
-                    </a>
-                    <a href="mailto:sugiyonoyoyon@gmail.com" class="inline-flex items-center gap-1 hover:text-white transition-colors">
-                        <i data-lucide="mail" class="w-3.5 h-3.5"></i><span>sugiyonoyoyon@gmail.com</span>
-                    </a>
-                </div>
-            </div>
 
-            <!-- Footer -->
-            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-200/80 pt-4 border-t border-white/15">
-                <span>&copy; 2026 e-TANEYAN · Dinas Pendidikan Kabupaten Sampang</span>
-                <span id="loginDbStatus" class="inline-flex items-center gap-1.5 font-semibold text-blue-100">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Siap Digunakan
-                </span>
+                <!-- Footer -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] xl:text-xs text-blue-200/80 pt-2.5 border-t border-white/15">
+                    <span>&copy; 2026 e-TANEYAN · Dinas Pendidikan Kabupaten Sampang</span>
+                    <span id="loginDbStatus" class="inline-flex items-center gap-1.5 font-semibold text-blue-100">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Siap Digunakan
+                    </span>
+                </div>
             </div>
         </div>
 
-        <!-- Right Panel: Login Card -->
-        <div class="flex-1 flex items-center justify-center p-6 sm:p-10 lg:p-14">
-            <div class="w-full max-w-md space-y-6 animate-view">
-                <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-elevated border border-slate-200/80 space-y-6">
+        <!-- Right Panel: Login Card (Muat 1 Layar 16:9 Tanpa Scroll) -->
+        <div id="loginRightPanel" class="flex-1 flex items-center justify-center p-5 sm:p-8 lg:px-8 lg:py-4 xl:p-10 lg:overflow-y-auto">
+            <div class="w-full max-w-md xl:max-w-[460px] animate-view">
+                <div id="loginCardBox" class="bg-white rounded-3xl p-5 sm:p-6 xl:p-7 shadow-elevated border border-slate-200/80 flex flex-col gap-3.5 xl:gap-4">
                     <div>
-                        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Masuk ke Portal e-TANEYAN</h2>
-                        <p class="text-xs text-slate-500 mt-1">Pilih peran akses, masukkan email dan kata sandi, atau gunakan Akses Demo Cepat di bawah.</p>
+                        <h2 class="text-xl xl:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">Masuk ke Portal e-TANEYAN</h2>
+                        <p class="text-[11px] xl:text-xs text-slate-500 mt-1">Pilih peran akses, masukkan email dan kata sandi, atau gunakan Akses Demo Cepat di bawah.</p>
                     </div>
 
-                    <div id="loginErrorBox" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2.5">
+                    <div id="loginErrorBox" class="hidden p-2.5 xl:p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
                         <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
                         <span id="loginErrorText">Kredensial tidak valid.</span>
                     </div>
 
-                    <form data-form="login" class="space-y-4">
+                    <form data-form="login" class="flex flex-col gap-2.5 xl:gap-3">
                         <div>
-                            <label for="loginRole" class="block text-xs font-bold text-slate-700 mb-1.5">Pilihan Role</label>
+                            <label for="loginRole" class="block text-[11px] xl:text-xs font-bold text-slate-700 mb-1">Pilihan Role</label>
                             <div class="relative">
                                 <i data-lucide="shield-check" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                                <select id="loginRole" required class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#154284]">
+                                <select id="loginRole" required class="w-full pl-10 pr-4 py-2 xl:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#154284]">
                                     <option value="Admin Disdik">Admin Disdik</option>
                                     <option value="Verifikator">Verifikator Utama (Kabupaten)</option>
                                     <option value="Verifikator Kecamatan">Verifikator Kecamatan (PIC Kecamatan)</option>
@@ -264,59 +274,59 @@
                         </div>
 
                         <div>
-                            <label for="loginEmail" class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Email</label>
+                            <label for="loginEmail" class="block text-[11px] xl:text-xs font-bold text-slate-700 mb-1">Alamat Email</label>
                             <div class="relative">
                                 <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                                <input id="loginEmail" type="email" required placeholder="admin@disdik.sampangkab.go.id" autocomplete="email" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#154284]">
+                                <input id="loginEmail" type="email" required placeholder="admin@disdik.sampangkab.go.id" autocomplete="email" class="w-full pl-10 pr-4 py-2 xl:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#154284]">
                             </div>
                         </div>
 
                         <div>
-                            <label for="loginPassword" class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi</label>
+                            <label for="loginPassword" class="block text-[11px] xl:text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
                             <div class="relative">
                                 <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                                <input id="loginPassword" type="password" required placeholder="Masukkan kata sandi" autocomplete="current-password" class="w-full pl-10 pr-11 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#154284]">
+                                <input id="loginPassword" type="password" required placeholder="Masukkan kata sandi" autocomplete="current-password" class="w-full pl-10 pr-11 py-2 xl:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#154284]">
                                 <button type="button" data-action="toggle-login-pass" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700" aria-label="Lihat atau sembunyikan sandi">
                                     <i id="loginEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
                                 </button>
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold text-sm shadow-md shadow-blue-950/20 inline-flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                        <button type="submit" class="w-full py-2.5 xl:py-3 px-4 mt-0.5 rounded-xl bg-[#154284] hover:bg-[#0f3166] text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-950/20 inline-flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
                             <span>Masuk ke Sistem</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
                     </form>
 
                     <!-- Tombol Install PWA di Layar Login (muncul otomatis jika browser mendukung) -->
-                    <button type="button" id="loginPwaInstallBtn" data-action="install-pwa" class="hidden w-full py-2.5 px-4 rounded-xl bg-[#eaf1fb] hover:bg-blue-100 text-[#154284] border border-blue-200 font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors">
+                    <button type="button" id="loginPwaInstallBtn" data-action="install-pwa" class="hidden w-full py-2 px-4 rounded-xl bg-[#eaf1fb] hover:bg-blue-100 text-[#154284] border border-blue-200 font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors">
                         <i data-lucide="smartphone" class="w-4 h-4"></i>
                         <span>Install Aplikasi e-TANEYAN (PWA)</span>
                     </button>
 
-                    <!-- 4 Quick Demo Buttons (1-Click Fill & Login) -->
-                    <div class="pt-5 border-t border-slate-100 space-y-2.5">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Akses Demo Cepat (Mode Anonymous · 1-Klik Masuk)</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <button type="button" data-action="demo-login" data-role="Admin Disdik" data-email="admin@disdik.sampangkab.go.id" data-pass="admin123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 transition-colors group">
-                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-[#154284]">1. Admin Disdik</div>
-                                <div class="text-[10px] text-slate-500 truncate">admin@disdik.sampangkab.go.id</div>
+                    <!-- 5 Quick Demo Buttons (1-Click Fill & Login — Kompak 16:9) -->
+                    <div class="pt-3 xl:pt-3.5 border-t border-slate-100 space-y-2">
+                        <div class="text-[10px] xl:text-[11px] font-bold uppercase tracking-wider text-slate-400">Akses Demo Cepat (Mode Anonymous · 1-Klik Masuk)</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 xl:gap-2">
+                            <button type="button" data-action="demo-login" data-role="Admin Disdik" data-email="admin@disdik.sampangkab.go.id" data-pass="admin123" class="text-left px-2.5 py-1.5 xl:p-2 rounded-xl bg-slate-50 hover:bg-[#eaf1fb] border border-slate-200/80 hover:border-blue-300 transition-colors group">
+                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-[#154284] leading-tight">1. Admin Disdik</div>
+                                <div class="text-[10px] text-slate-500 truncate mt-0.5">admin@disdik.sampangkab.go.id</div>
                             </button>
-                            <button type="button" data-action="demo-login" data-role="Verifikator" data-email="verifikator@disdik.sampangkab.go.id" data-pass="verif123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition-colors group">
-                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-emerald-800">2. Verifikator Utama</div>
-                                <div class="text-[10px] text-slate-500 truncate">Lintas Kabupaten · Tahap 2</div>
+                            <button type="button" data-action="demo-login" data-role="Verifikator" data-email="verifikator@disdik.sampangkab.go.id" data-pass="verif123" class="text-left px-2.5 py-1.5 xl:p-2 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 hover:border-emerald-300 transition-colors group">
+                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-emerald-800 leading-tight">2. Verifikator Utama</div>
+                                <div class="text-[10px] text-slate-500 truncate mt-0.5">Lintas Kecamatan · Tahap 2</div>
                             </button>
-                            <button type="button" data-action="demo-login" data-role="Verifikator Kecamatan" data-email="verif.jrengik@disdik.sampangkab.go.id" data-pass="verif123" class="sm:col-span-2 text-left p-2.5 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200/80 hover:border-sky-400 transition-colors group">
-                                <div class="text-[11px] font-bold text-sky-900 group-hover:text-[#154284]">3. Verifikator Kecamatan Jrengik (PIC Kecamatan)</div>
-                                <div class="text-[10px] text-sky-700/80 truncate">verif.jrengik@disdik.sampangkab.go.id · Isolasi Kec. Jrengik · Tahap 1</div>
+                            <button type="button" data-action="demo-login" data-role="Verifikator Kecamatan" data-email="verif.jrengik@disdik.sampangkab.go.id" data-pass="verif123" class="sm:col-span-2 text-left px-2.5 py-1.5 xl:p-2 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200/80 hover:border-sky-400 transition-colors group">
+                                <div class="text-[11px] font-bold text-sky-900 group-hover:text-[#154284] leading-tight">3. Verifikator Kecamatan Jrengik (PIC Kecamatan)</div>
+                                <div class="text-[10px] text-sky-700/80 truncate mt-0.5">verif.jrengik@disdik.sampangkab.go.id · Isolasi Kec. Jrengik · Tahap 1</div>
                             </button>
-                            <button type="button" data-action="demo-login" data-role="Operator Sekolah" data-email="op.margantoko2@sdn.sampang.id" data-pass="op123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition-colors group">
-                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800">4. Op. SDN Margantoko 2</div>
-                                <div class="text-[10px] text-slate-500 truncate">NPSN 20528347 · Kec. Jrengik</div>
+                            <button type="button" data-action="demo-login" data-role="Operator Sekolah" data-email="op.margantoko2@sdn.sampang.id" data-pass="op123" class="text-left px-2.5 py-1.5 xl:p-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition-colors group">
+                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800 leading-tight">4. Op. SDN Margantoko 2</div>
+                                <div class="text-[10px] text-slate-500 truncate mt-0.5">NPSN 20528347 · Kec. Jrengik</div>
                             </button>
-                            <button type="button" data-action="demo-login" data-role="Operator Sekolah" data-email="op.smpn1@smp.sampang.id" data-pass="op123" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition-colors group">
-                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800">5. Op. SMPN 1 Sampang</div>
-                                <div class="text-[10px] text-slate-500 truncate">NPSN 20528650 · Kec. Sampang</div>
+                            <button type="button" data-action="demo-login" data-role="Operator Sekolah" data-email="op.smpn1@smp.sampang.id" data-pass="op123" class="text-left px-2.5 py-1.5 xl:p-2 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200/80 hover:border-amber-300 transition-colors group">
+                                <div class="text-[11px] font-bold text-slate-800 group-hover:text-amber-800 leading-tight">5. Op. SMPN 1 Sampang</div>
+                                <div class="text-[10px] text-slate-500 truncate mt-0.5">NPSN 20528650 · Kec. Sampang</div>
                             </button>
                         </div>
                     </div>
@@ -335,11 +345,8 @@
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-[#154284] text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shadow-xl">
             <div class="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div id="sidebarBrandLogoBox" class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center shrink-0 overflow-hidden p-1 shadow-xs">
-                        <img id="sidebarLogoImg" src="./logo.png" alt="Logo e-TANEYAN" class="hidden w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
-                        <svg id="sidebarLogoFallback" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#154284]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/>
-                        </svg>
+                    <div id="sidebarBrandLogoBox" class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center shrink-0 overflow-hidden p-0.5 shadow-xs">
+                        <img id="sidebarLogoImg" src="./logo.png" alt="Logo e-TANEYAN" class="w-full h-full object-contain" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./logo.jpg';return;}if(!this.dataset.triedEmb){this.dataset.triedEmb='1';this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAMAAABrrFhUAAAA/1BMVEVduODf6O5ecokpp92Nl6YkUXchNliYoK1TYnmpq6sXUoHK3eibzOK1z91yiZ6g0eZyw+Z5hpdvsbQZG2uv8PJvcbRWWl6vuMQda2yQoLBnd4qztusA///P2uIAAP99/f2lt8dvtfybucp/f/8iLjx5hpVRYHRteYoAf/8gaqba5ex8udUAGT0AfwAAqqp6wd7/AAD/AP///38AAAApreYRK1MSS3kUMVr+/v4QOWUtsOcyR2b6/P1HWHESToB+fn4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAR8MfYAAAAQHRSTlP5LOj9oP7+ae8I/lPrX9af+6gEAwoEBFwD6KoPAf0BAvoDkwIEbLZmAgSVlPkCA7sCAQIA/v7+/gf+/v7/+f4DVbSYowAAHkZJREFUeNrtXQljosqyFgSBuERx10z2zFnufWsH6chD/v+/elW90UCDmsmcaGKfTOJxg/pqr67ubpFvPloXAC4AXAC4AHAB4ALABYALABcALgBcALgAcAHgAsAFgAsAFwAuAFwAuABwAeCsBs2+NQB0QkjwjQGg8EPJDf2uAEwI7Q573V8QgvMG4IHQ62G7Pbym8PD7AUBDYvVa7dfXdqtnkQf63QAAgrvD9uv2FX5aoAYL+r0AmDDxB+oZAkwNJt8IAC7+r3xsEYHW9bvUoHWu7Cf9IdLN+I8D/rzLG5wnACGIf+v1lROPf3C036UG5wgAvWHWn7Ffkc8gQG8Q0q8OQIji/yoJ1+hHCI5Wg7MDgGLw02qXCM8RQDUIvzAA6PyV9S+MraYGE/pVAZDO30S6HBgUkfWXBADE3+pV6K8i0ToiN2idr/hv6+WARcZPXw2AsGT9tts6AFhucGBIcDYAPMnUT6e54gr4M1vMDXr0oMj4XABYo/i3DdK+LaAgY0PMDdAW3n0VAIT4V8ln7Fbx8DZHZItBESX0SwAA4t+V4q8F/zwO5hHxVsNGIYBqEH4BAFjq127XOv6c/6UXmBrsKZi2zoH+XPzLIGx5LixGNT5uD/uk2RucPAAs+KnSL1S/PKq5AQZFTQniqQMQlMW/qgaK7G1uDPQ3ghrc3p0rAGuj+AsAWnzkD7bmFLHVlCC2zlH8OQLt3v/h6LXVg/oUub5O8skA0GlGG61/HfnA7fYPQXfrhwJga4aKBUX0BAHIRI5Tk/vUib8AQDK+1WsAQKuaZycHQECo59XpZ0Z58FMTAOgAKAnY1mbKrE5yd1oA0AWhS9u+B9YYhIBS2hu2hnK0yg5AA6D9o9YGtPIx7FmmmKj1iewn/YG72bgDs35SanXz8aNVdHvbrcEIGqxfXxsWOSUApoQ+2hs27Ee6t5LbHTL+bpW7h18VN1jxlMP9+XDr08TfWl5txLhaWqapzWAtx2TdHcpUV8LApkLa3EK01aPiGFoPk4eH8CHEn4CeDgBM/Df5qFOD3CFyAIwKXisB8AIlN6coAVku/nKgGoQN1UCrpXJd6ez22oBte2jtLQh8AgBPRBd/Md5QDWaNAHDqhf7vBWDL/MQpAiDE3y0h0KgGHIBC/mcCYJunRgwolIC7UwMgJNSxN8ZhO3XzelIFZM2T/a3NBbifxD+nZwPQ+g9cM/2bN3cA3qAOgLZWBamxAdvXUrX05ABYEzKvYb8Qgj4Z39UAsH0tlv6abIAwFacGAFh/52rTOFANwloJKLpCoxvkyY9oGzktAO4WpFsr/pottMiY1rrBhnSnkChsTw8AMG9l6+dudruqNwA1KE/uKgk4dAg7eUIAoPUri7/r7hAAt6oGlEypKQ44dpwOADixWxV/AMCFJ3eFJ3dXmysMCTJDHHDU2J4QAEE19mUSgAP/6OTDQDUoRMbvkIDtCUkANcW+CgAOwkag4F6xsbGXuhocDYDwl6cBgKh8VBDgvHfd4gu7HUeARcZ3e41go1qcRjIkKh+g7xX2XyG/d8wQoADgD38On9brJCUAyp0R25py8CnkAnQsxb8IAJIpiN1dIdlcJhAXgORqx9XAEmpQlYCtsfh7el5ApX47ACBHYCd0XXAb+Y0vg18ErBgmRTWoU4GtnCLfGpH5fAnIeOq3Y55Ok4DdhhMP3HaVyAPxOzYAnQ2XAakGZgBKU6KGSPGTJSAX/6IKoITvcq8vMUGc0CLsuF8EeOAvKxeyklgNAK+FaeHtKakALRb+JAAuk2932cMx2KgH7FmX20bhEpmnADVY1AIgf38OALdZdkzsv8u5DurNJzPu5YMlCP1uYygUbTaDORiCrrE/dKvVyV4NZvD3AtA4sUdmxBrpEZ6wAUzJcwCW8gFIwK4+RaakW+sFhA00NQf83jhggRN7Db3pxcrHjgvATiBgAKBhXA2s7rC9L/2risDvBIA+E8vuJCNaTd7x1cwa+VrIJzgvlGCHnv8YAEAIeselw78dAOC758dR1LGNQpCR7ujnSo0Bd3BX0gpcKQByG/BWJXq0Gozgw/Bj2/cNjQKfAAD491ESRTFAkIKCLva83bI3V5oEsAjg/gc3/hvuBQyVwoH+FX8PTwgA+M6J3QHycUSJbZFq7wFdPI/FWIwRAKAZQxw0BRjr7i2NAQD//UwI/CwWkBmXbYDyfduGrOg3AYDhXQrslwjEqAZZE14cAIj2GP3cDRwAQHFucM8yiX8MAAr+zQHxjxCCiIHA1OCZ1gNAOQBo/Zk/BGvA4p97rgL39+zBkQB8khEEg9e140gfzBY2LNaSErDh+T9L+FUg9LapNYInCUDAxb86UAiCJgB2LNeRsZBm/M8JABT/ZRIZRzKwaiyBBCDPiDUANskZAYDJvR3VDntuVgOhArs8KEZXWAqElh9iA35vKBzWib+uBtNaI1iqiP0WAH5nRQhnNuykif6o04HUtRoZcwDKqc7gHgemw/LBaQNwh9lNHMVR8/ANkTEDYLfb4/WvNrv3ALD9hwBQwc++4TqVllQGQO1g5aHd1VWeKRwDwPafAUCI/37y4S0djIxpxQg2DXQOGCpvigWRj1GBjzCCIU/94lhEf01IxFU1gLu3982J83oR/nNNABw9Oyx7SD7EC4xB/BMe+wsi4wb6MT0CNRgXAXg7IPaXRRPVKPDrAHyEBEjx53kP/o34LzMA7G2oBnnn58EAFJRi9wEAvAJ1v2oDsPKRcpJjRWFch4B6LdXU4HAAdqpv4upDAPj1iZHbBaEj10RhbBSDWL0Bi2XZEQDshDHcqMLhh0jAL6oAS/06FS7zH20ouxCrV3iCmB0pAXnheLf5IAB+RQWmYP18k5C/vb3hP/hdQqEYGXs8Mj4SAFfmi78AwPYjAKBTY+rH6I9K7sBsFRLHIjPK4oC3w/R/x0JCrgwlAP7xUJilfnWmzvV9P/VTfJCmqZ/UmEWmBnRvIKQbQC4HZQA+IRcIGlK/OLpnGdyPOOYPllH8ZsbAZ3WSQwAod4m4nwoAzusOkmg/AD0FwJtZCJKlRcbHAcDnjj4VAMpTv/pRBaDGEHJvQI+UgA2bI/88AOi+ykcTAIYU2bGOB2Cz+zw3SGl3mXaSJOnw0QTADwVAVBKADn4DG5303t7sNkePTwMgI2vHy0clFICx/IHjXj4QRlCLB6NU/4pHG5zb1dkAUBYIAwAdFyQjAdkANrvA46L8s7mSwlfYrOdnszlKED4RgCzM5JhmNDWW/4RyyL+6/iMAPs1m8GkYWZDxqvDVB0qAbIcvDFxNqpYPtkU6/KtdYrfEBAAGQhAKQbhr+75tl9IlVAKflouiu90vATCUS4AVvb1e7/pfj4+P1498XD/+6xonmu9zSO5/vR5wYwRgydeoSGu4jHT5j4wAHInAWxmA68fra1wJ3LUsi+5fEUthwDv3l3s+CIBKqFQAgKnA5kAEWJeYDcP7gE61xWKRZWGQ1W/TcAAA/vEARBUAZI6XV7+qdF8B1YOVA/5jDVwGU4QmKMsWC16Yq7KYMdmyJpN1INYZTyZMQMQoo4FfGNAiGL8CALjB3sEAuDzL542gukIIwkfefD6x6mWbWpOgP/e8l9FoNRighPi+6+K/0kjxF1omAHM1Gr14Xr9vWfQXjKCfhzkVCTgMALQBrtYFqxplkHBnPrcoNW8gYAHFjiMITuET4HMTMBBNI9ZKFfiABWOQstr2agTCBVcrmIYDAShVwZb/B+EPSsA9e9AMACuLi37gnOeDgePNDZwBsudA9GjASE4ZxQ3kcov5ttEBiDTauVDYkLz7cMnBcrl8/Ptv3YoeDEAcacEOQ9WHdBF+AbzufgBkexhKpuPMK4Yc6O57zmjEyIbvfGP5pSg86eRWiVds32yQXuQ14jsaOc4L0ytL2oV3G0EJwCFzQ2YA3lzO9Hm/TDpS7jhLoBsJZ6IbxU0sL6OARF9xmtF+gsJ3rRpiyWw2C4Lii0cAkEc5jXMjJhsA9/ZYJh00HHkOxgwJF/MNbwcOxmxJ9eN8bqZ5nE3DaYDj7ua9EpCrgIhw4oZpETMAjM1F0ueMchR2zvGDCGfvknQvgdv9Wk4T7iAPiRSOMYJx3hi2Tx06qSYBQaAZOMcZMMo3bwfym5tz4Lgg3OuaI0EWFXS7/T5EjBAQ//j77y6lHwSAmveszoSayU/SETv9h9JsLLkO8g6ku27y9nagpDNrAJSnzFsi4TW8ZlT3+GZBbFw3ef53A1ClXMhBXKTdHqGVvw2yhZJ4wfX4YKbjd4MPA4MOX5ZT/peuR5zsnp4P9iBdUHy/ox8LQBwVpof1SSHxPCPe06GnlueAD0bSoyg+lHTw3y56S4gT5HeNxwv1lZLuISaGkP5yzl9rXL9DU08+RgKKoXCstQeo2ICBAMSvHJ14oB3sXApWTs6mHKDsb4zrIO4qKB4v/spZfi0EvdXiOwdtJdfVdcNwPbk76oCBIwEo0i+Ih5ho5cx1xgfeAGjvxNp08l7Hhrq+GnkTybvFokC5qHmIPZMY7UNGunj7X2FA795xzsz7bECkqEex9/geTc/8doHxadIpTCbvIR8yJd9eeUpsp9OxrM6CtA854Yxy/PXK+H59rSxDGE7o07sT5vdkgzIqBrn3V15OPEj9ykA8A6AGgw0TeW8taJlNRZ8hnfSFtPONsjj5gvZ+X0D1Z7he0xvyS+Nd6TAX/NR/yVlPqbfyJfGxDoGcQ64QjzENijy7zvM0zI3cvzSmK+ol34mgfXJHyQeM99UDgPqVZ6k6hRB73TfkLQRvuhggDMzOu/7gRZiNv8JQSDzY9//SNV1ul7Zltq4vaP/Phwn9ENrfawNA8EdM8Lncz0dle1c/8ONvzFlyxi/CcKy0XSp73uEiGA92Xuj7Xw+TO/Kx41gAOqnt9Knm6o4hHp2lLZ3lLFzIgIbTXurvYZZ+qHzcbfhAyW8YR5XFkXrlcmnfAdZLsY/2Eg82QxEvhR5ov9do3+bUc6Hv8os9PAS/hfjjAChQb81Hfk79AcRDYDe3SE482Dpu5l9Le8Ax2oc9yfjFQ3h3Q37jONAIxkB9V1HvDfwkLvREVQY39Ir4rlD5qWR8j4dzZbFn6Yx08eHDhJLfPQ6yAR2f6/0COQfBfWLqjCvTH5eJ/4sTz8LZbXUHTE68lPpwTX8/8QcCYPuOxakHf7f0k7r2SI16FiVBQuNw17UIHyTxraGR+DbOdF1L4if0hvxT44BeYQzTFtzh+UlTg6gkn7PeEYFCcCeI7w058VW5H7Zysf9wP/cR7fIo+l3HduOGFumc+rfEl3I/Xf/FDB7LZV4NtKOf14h/Iv/42N8sjZUdUPy007hOQFr8juuPuLlfrCeS9Sy2q3byoqPviRjnQ6O7DwQgmzKHz4x+cymUxb+JpD4IQunrhi0j8a8Y5XAT8bT+JOL3AoAFPeox5h9QCe6kIjWcTG4V61vmnf+Y4HO5Dz6P+D0AZM9M9pODCsHAfOYryOThT049J7567AmmNtec+puHzyW+EQCK5DOzH78pAOI9zA8mDyxIrmH9K8tthODfTT6f+gYApkg+l/1CXGuCIPEZ9Zmg/rqResb624fToL4WANy8CcmvCe0NzJ8F62bqc4v/Z3hHTmcYO0VnuEysUyhv1CDQ8UcsSpyg0beui/l8IcwF6kWUR05qtIzs78tFsnXZjpB9mxm+6fpWKL5x7UJbmfzPtviHAVBZI12X5SY2k/01yj4a/bqla8Mep/70iDcBgNtflpYJmbJ+JB9LehkGPMznmc43QM0H5mOgtyYnOloV+ud+1EQ/69sQ3M+ykMn+8LVdp/nI/NsJJeQ8AKBjUm2UV0GAmgiMWdCTUQj2KYR77RryudUP1+SUR6tMf2LO9PQlky7bLYNSsBbdmi2u2u0hN/unzPwqAAFx3MZ0h28bhEuDn/gpoHXrOLjh+zO4IeSMAAhwi5B4z+JwtllKQOifeAa0OeZpc9U/eeaXAfhfQgcV4stLgHCfkIyKM5DbDeSvz4L8AgAZ8ZLmDqg48h/ZecahPAJ8azB9SH54JuQXABjTQdPaJ7ZTTp+tB17XHQMIUc81JYcd+XxyAGBLb5RnfbFhr4i0z85FmxSOAC8e8Gmdj/AbAPCjSrhfWCfisepwiKeAmh1/95yEv1ECTFoQD9hJSNUNTuUxxyD9t3eEnCsAZEadjnL2BgRSS2zyXDjSaat2a+iel/JXAZiSfmraG0FZQPIfLKm7bhmP9bTIHSVnDQAYuFFcnOsr7gaAdTLjSv4tHmx3juwvAXAHmXBUcAQ6AomH0e+E9E0OoNU/U/qLuUBGurZqAovjYkMsl4AHYtKAVu9MAt996XDANk2J1QrgSBeIETqBtRmA7rkKQLkgMi3Ww3SDEPl0PMUgyOAEW/SGfg0A0NHN7UTyv+AQQAcyjBaqp7u2ru9C8kUAwFCfivmwEgIYCU/pxBAHtq7J1wGAz4o4dlptfovYpjCT6oHY7R6l9OsAwFoC6NxRjVByyRgiQEmwIJAKFyEY9r+KEZQQ4Cof1gym+l/FWig89GTKiiH6uT9tSIOsrwSAgIDggg/V/q22xcF6SL9X6HvARPBP+pUAEJqQ98CrXbNEHwCbCsu3dkcZIA9r+pUAQCr50gVc+oPN8AlfImHzRhBisT4AgQJkwxYhhH4tAJCiO7HyDZc7jgAGt9NJ/dGa3Ig+GNnp3MbJ//07OJ4dADhus2m+gMfyXlY//eWjRSei5dnqyyU9vZ5F6RcEQIhCkOVnY6/5wlQA4U/+Ki4F7s9BDbKvCoCMFINp9lxERqHwxbxAszxU1v/TdbgOJ/S7APBlxgWAX/mw2G6LXiTgmwJAHT7WlH5HAAJi+XGn43ZS79x8/0cB0OVrCDovXw+A2l13SgDwbtGqBNzs/YKm1w+5uvlDdN8bDgGABmNp5JtmOmkQSABewnAa5rPCVO6dQWZTHZlsgUev4eRCIN4wNpzKk19drdCcjRfw37hwgE2AT44XmUhaVYxe+Er4JF4Rd7eWyUz2tAcAGhbQemoCXQCQeJVCisaOqnZkugSUiqnFq9cz4LYgisVLGlANtW9dNALwxKqBNm6YjduBENO5QXxYlnXNAYiXc9yjbI13xUtpuDsS7ufGFo6p07MDZzTC/a1wGcbAxu3NnH7xApQvyMWdv+wR1l1mbDJSOBsvZ0dG5vI5fkVnhffs2ytcrTWT3zZhV1w5AVvi7SNNTvk8rPLMEPVst6PWyDtWHQNomrhJLJeT44ZiHqMFV9jI53GdOXwDJ/GZ4OR7hIXVkVyA1UmxzqwGO8onFbUnXH+ERw4DAGIjI5/mCIhuns4IHvdHvipYxZ10NRdlGdXzlHY9W94TW9tQu5UWzg0m+m7xeKLmzADADaGVYwf+wHPCvfJZTB17zhEAAGLeYG8XT6ci2a2UUzpyC3sQ+KwlhQ6ikrENSJ9jmKzJepDGxaMfsJGNcgD4TbqFTfI7duEgoGKfoOoTzs/KcExzHgCAW+yljTp/4NcajiLz+0xMxwKAymIbTyjJE7HscnMCmJdZpu5Kbc81Q2kSz9jqzJP8Uw7FvnwmAYb9nmJb31SyZaI/1jYOSk0yACqQqInjWAIANt/pGPbYZ1WiGgBAIljjCdyuZUdaV4JCIMDWHS6+/J04Qecr8/uS5DsciXbuyMVJvByAylFIjkaS3iOEd8D/Q6WWu0TBDc4MALjauTqMEAAgRH0VutjJN9l2cKONOgCiaMXKzxmxxf7M7OodsXWZjzZEwAoa/6yUm+kPWk2b3yfub6zmMGxUghoAsNtTO34oB2AmrBTrhV+vvVHKJaHjVF0BrikHuye4n+LwA3gbfkcnTv3VH3/8sfI7+c5yGQAwirX9ttI0KfQehcJixZFrewG7Or9bnJS3xP+kXLlvhUggsgH7nOuvXl5eRnYqTzpCc1EAAK+olv7CBxcVAHJri0YER1+qHqvz5aEGmeEZQuBUWUsRU7ncBVt+KjcaoLLzPO3CCwBAR8gUOBf89KCjWk+mqkWNHVbG3Kyt4MmkGXS92wAFoJ9KRobwop2O5C5OfZ8LJFBYUAEw5nDJrmqFt3NP0Mo9gJMIesg4DIJgRuYq0DHH+p4A4EX35B46thmOXHfRQ3IAhF7z965yFVlLAeg49Bn3QASH5MvmRDBO4s5XyLmMy1Ic2/y+A3bFLJzNntm3IDZIYQ5AvBTuXJqo1AAA3K7Qn5wcDny8gmBSpr44RhBZZDcBnQsAPBqaw3Bx3x2HqYAjluENKHAcVxsEifx+FiVIZy+HsBk2XehmEGJZiytn4hnCND+SO3tzAGIhw9OMUkttCKMZgZZindw4cfCotsVf5u6HpsLGorFhrRIBSghayoKEsMCsLz+f5FZQAhCxD/PQNJUAjHP4tasrV5fR3AyOQ76oI+amhcd1OGmD48WxuRFIFQCoEgPhacdS6JhSFgFguR2nUB6M4Ca5wBQ32O5oABRV5AlDQd+XhzMICeQAcBWI0jm/OJX84AD4pasn6uoWMy0aL2ym6J2RaFwlXQen7VxxRek8nhQAEnK4TBMA87TmuCC8BSYB+TladQAAjIazWeKCBKR9dfGfGgBpXYcqAqACDLQfMsC10CKCQixT44c0AOQNLqQnMgLgpVFNm7AEIK4CUCyIBKzNLiqvMFYqwJ1MtwAAPKUAMK3S7yAAU5l5xiuKyoKfEibQsk07OxRU4EAA+lICeEyB2h6zP/Uq4BYByJixiosnMEgAFuRFSECXyHVkP3kkKQHQPpiPiEWK/8PNICp+wC2Py0ygDAki7awHYfaOBIAKHoAZWo74WIkxQqdKIZ1kSS4OG12TCQBHBDOYd8JYcivckTYgrgIQSwngAV2ULh2n4HAcDBqAVuHSkkemDJVgL4Hbxg9IW9FFvSkDMBMOtAYAcQu21VByonrdQVycp0FsiGDGF7uNCcXeDwBZ0Jw3xqvz20M3Ycu+1RC950/xsUfhh3++F4A8w8IoajYbjzGUgQvPFrNZTU3Qy908pVkmtyDmcdjzLJwFqQhumAr8YVIBAYDicARRQpZNZxkGUhZ5fp7xBdcLwo/9lBub+sKT+yq0g5vOZnS/BJQMsQJgLW0aOzJUVH0c2yKBQQSU32BjJF2gCKaROyGWA52kDMBbBYCIAXCXb1kmozZirfw81OHhj7KR4AMzogMAoeB0/KxCxjoAqp6oVRAyEXLbuLWp1XfAwGoIVEp7KkfBZMAL8k2obY6gIyOLRgmI4p+E5CkfNiHhEQDeyO/oUw4ZsbWDjFJRZiHSdHDNkSxhMi4MRAWAGhVgHJVG1GUJXsICblqTCdB8p8HEt/10hbcjokVI6AJPHtUaKy/AkvWSFxDy+6RiHX54EUvdGKFPqgzoRvKwS5nNzMhKCIXveJ6Tl6M0ACKTBJgAAKNSXjjLbt+2FjV71RfLH+gs4QtEXzEvKMRFCagAkCswWoHUcISvnx+bmi9pUiQJKZdOULuZPQD0TQBQeL26JWzkr2uUgCfQ+ZpaCNIsXwumgNhODsBYQ78EwE/BYs81nOLcl2mLcrK5AKBhsqvbezcA0GAEeVjNe+X1XWP8eW1pfFZgGiaNeTjJts1Plx3cWq4uEqSaCWeRuudHnXI5TSmgsrEsEp0pQ+TH+lo3oQX1EhA3AMASC1lA5kxMR01dTwHfayUv/Ez1Jzq+w3WE5QKyKqwkAG1Ip1CeAGocfcsyuLpugDJUeC6UuWXOyEQrRCd2l8nwvwUA4jQwDQCuLm4NAOy+PNwsM8HT8lK/PHNRlQGL9dLim20P3OOCPYGHhOAWlMRjJ3HZyDC4HZ/FkrbMxTO6Ygd2gRNZqFy6i9+XuK74Am4CWZEXUnrh1uIB1fNvKq7Ib8Fm9tvmobDPKmG+BCAgjq9ergEAgaFdSKydF69PjVNbpWku8Fjeiyf3Vc9YX6nH/38KzlQ78Iofi6TNS/AntB3Ztdye7yxP8+Y0OpWFAFy3ULgF/hH2iYwfv8QvIr5fO2qClp8wSEBAKvNuTXOkY/VwKk0pqZ/63D/proWdMznrZ/Eqo7S5NqX63KAuDsd3ahjXCwRTiEQX08O+DhsHsVEo52sQTqfiwxRfeCrEklkpv3jKbotXv5tO8aA+9YUoyrZnWXObuxdDKewum2bTQBSaboi6mcqRW7eVezj9HiE6xhAVlNkVaYD9octTTh+ArLSxi+uRgHwjALQcRZS4aXj7nQAA15X82xwafRcJ6A5Uw0GUQGD2RL4VACo2cyFFXXmEfPAWDWcAAI+OgiCw9gdmX1QC8ujo4xeonkmvMMZL2W/pyL00S18AuABwAeACwAWACwAXAC4AXAC4AHAB4ALABYALABcALgBcALgAcAHgAsB3Gv8PsohRpaz36OMAAAAASUVORK5CYII=';}">
                     </div>
                     <div class="min-w-0">
                         <div class="font-extrabold text-sm tracking-tight leading-none truncate">e-TANEYAN</div>
@@ -1355,7 +1362,7 @@
                 const sid = shardKey.startsWith('sch_') ? shardKey.slice(4) : shardKey.startsWith('gal_') ? shardKey.slice(4) : '';
                 return myIds.has(sid);
             }
-            return true; // Admin Disdik & Verifikator Utama baca lintas kabupaten
+            return true; // Admin Disdik & Verifikator Utama baca lintas kecamatan
         }
 
         let isOnline = navigator.onLine;
@@ -2133,7 +2140,8 @@
             return /^https?:\/\//i.test(String(url || '').trim());
         }
 
-        const DEFAULT_FAVICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Cpath d='M10 30L32 14l22 16' fill='none' stroke='%23154284' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 30v18h28V30' fill='none' stroke='%231d56a8' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 48V36h12v12' fill='none' stroke='%23154284' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M12 52h40' stroke='%230284c7' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E";
+        const DEFAULT_APP_LOGO_URI = "data:image/png;base64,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";
+        const DEFAULT_FAVICON_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEX///////7+/////v7+/v/+/v79/v/9/f7+/Pz8/v/8/f36/f78/P37/Pz6+/z3+Pnw9vjq7vHf4ubP6PO94/PV2d+12uvEzda8xM61vsmstMCQ0u2ftMViwOhAtecxsOctr+csr+cpruicp7aMmKpQoMkrrOUlrOYjqOMdqeUWo+Fzg5ljdI1KcZNLZoRKXns/VHMcUX0UUH8xR2glQmciOl4aNFoSTHsJRngKPGsWMFkSLVYMKlQHIk0CIU4BGUUlaju2AAAEzElEQVR42u1XaZeiOBR95RhpbWQ1bAqKcEAFgZJFZP3//2oeVNV01+m2uqr6nPkw088jIcu7uUlu8gLAH/v/2WzyW+6TGcD0d7oHkP+C+af958Ctj6bwWYTJHGTraB+3K5hMP0df8Y723vb99cNHSBDyTF8wj/bO3/v27kPDYMa+YYL0T7a9s7bWdj8O453GAs/jY8oonr/f+xa/RiI4jMOae48gyAJodJZgQWayuPJ3e2ttri3fPq5FmXuH/wJg81iWj5txJLK39S1hYLA9Ku+ivwQhuF0vj9dbwAM3k5HB1rRMy98elNnXt4h/o3+7jFaeKSCAvfeP+NvvkMH9VZgwA/XBNtfycrmiIcJlA/Jhv9/vdluUwlsAuGY8MITMpPNt8NQ2+gZxylugHD3P3qHZbwGwAG5mDCk1tOh6KV3XDcpLGWnG2t+P/jv7jSEsQYq7psVJW2LujJ76ZrO5PZZnXIWj7Y3u9wEYAnreVlXVpxQ4bjEAuAEyQIAFuzrucQi2Z98FYIFxm7qo6rpoKgfxzuX1eivLYQoGBgfbG+0+Aynusfu6bvDRhQJE5dMaXJ8Bdk8AHurgJwAz3mnQv42kQEoRos+18whwvbww8Dz/gOZ7B4V8/VE9gmMEbdWmbuRmddW4hn4uHwch4CBuZ2YqH7bWs9n3NqPRF21MA5o1VUOHVShxCh6jc+DqKA9ZplRVVQ2NSqKw/MGdZ522aAYGeV33GvflfHY3+uBiuEGUPGbZLUuT+BwGrmNoVCQ/igABqrpt+77NYxF4qm3cMM6aru+aLA4GNGUlyyJ/d/cNDLo2j1xN1d0ozZuuQ9coMFQqr5Q1GgII/HLBLhjyU4C+zbC15kbZ4NtVSWBQUV6tTcsy14rMv73/OdaIdGqE6Ny+OKPv1rNM5fkAms5m08n94w9EPcz7rm66KnKw57V1PB1MRXwYdTKfT39x/Apu2nYo4y51JWFlbk8na70aWc/nv46pMzCyrqmKqksNQTa902m7lpdjz7P3Hf9uj/qtmsr9IpunoXNh7Hry3vAh1eM2KlQwD77vDe6zD9wFCEhFU+AOcsA8bfeWjJ1/LIAyeJTgFLQGeIftYQVfP3wRISC6SdHV6so7nhT4xEWGGU4UPQh1UTFNhf8EwoIbRy18QTCRI4PYCRkTGJ+zp1j/quJ1PEExshwmmvaN05gwLxnyFLaY7yPYNxPpgMwwXJoKHOZwIUWRl3hsyFERBGnQuogV/FhBX4XnKeHDuk6k4R3PtVwIUFYGhFXW5ypoWV07Uu8QqXbCts41iPO8TyUye7WTDVrErCSJNEs0VtNpmkPYu0YfckUsub2U5OA2gqbSPIG4dZw+gOV3N4GwjuI8pUUXQRLjPMRxVjyEOWCOtkkc97req2kIRozNIE4A8mjYwP8wCJCBTnlVpUyagNCEUpRDkPNsEol9RDVN4LOsplIf0DRDAJbLwu8AGCLlRVI8TX/Qp2qShUX1ENY8pOlQkEcEt1uMik/DtgDEYKr45R7wIsTAEAi7WADvBJLoupoDmsOAgbFaC1yJZbXemAINHKzAQuLorxaS/OrKohZtwpM3mpHlkn154wjh2AUG2+UgLvxzHCM6johQDMdiyVi4+Je/NJAh+fO99d+1vwE+q7VcHOVEVwAAAABJRU5ErkJggg==";
 
         function normalizeBrandLogoUrl(rawUrl, fallbackPath) {
             const val = String(rawUrl || '').trim();
@@ -2151,61 +2159,65 @@
             return normalizeBrandLogoUrl(state.settings?.logoKopUrl, './logo-kop.png');
         }
 
+        function buildLogoFallbackChain(primaryUrl, includeKopAppFallback = false) {
+            const chain = [];
+            const add = (u) => { if (u && !chain.includes(u)) chain.push(u); };
+            add(primaryUrl);
+            if (includeKopAppFallback) add(getAppLogoUrl());
+            if (primaryUrl === './logo.png' || includeKopAppFallback) add('./logo.jpg');
+            add(DEFAULT_APP_LOGO_URI);
+            return chain;
+        }
+
+        function applyImageWithFallbackChain(imgEl, chain) {
+            if (!imgEl || !chain.length) return;
+            let idx = 0;
+            const tryNext = () => {
+                if (idx >= chain.length) return;
+                const candidate = chain[idx++];
+                imgEl.onerror = tryNext;
+                imgEl.src = candidate;
+            };
+            imgEl.classList.remove('hidden');
+            tryNext();
+        }
+
         function applyBrandLogos() {
             const appUrl = getAppLogoUrl();
-            const favLink = document.getElementById('appFaviconLink');
-            const targets = [
-                { img: document.getElementById('loginLogoImg'), fb: document.getElementById('loginLogoFallback') },
-                { img: document.getElementById('sidebarLogoImg'), fb: document.getElementById('sidebarLogoFallback') }
-            ];
-            targets.forEach(({ img, fb }) => {
-                if (!img) return;
-                img.onload = () => {
-                    img.classList.remove('hidden');
-                    if (fb) fb.classList.add('hidden');
-                };
-                img.onerror = () => {
-                    img.classList.add('hidden');
-                    if (fb) fb.classList.remove('hidden');
-                };
-                if (img.getAttribute('src') !== appUrl) {
-                    img.classList.add('hidden');
-                    if (fb) fb.classList.remove('hidden');
-                    img.src = appUrl;
-                } else if (img.complete && img.naturalWidth > 0) {
-                    img.classList.remove('hidden');
-                    if (fb) fb.classList.add('hidden');
-                }
+            const chain = buildLogoFallbackChain(appUrl, false);
+            [document.getElementById('loginLogoImg'), document.getElementById('sidebarLogoImg')].forEach(img => {
+                if (img) applyImageWithFallbackChain(img, chain);
             });
 
+            const favLink = document.getElementById('appFaviconLink');
             if (favLink) {
-                const probe = new Image();
-                probe.onload = () => {
-                    favLink.type = appUrl.startsWith('data:image/svg') || /\.svg(\?|$)/i.test(appUrl) ? 'image/svg+xml' : 'image/png';
-                    favLink.href = appUrl;
+                const favChain = [...chain.slice(0, -1), DEFAULT_FAVICON_URI];
+                let fi = 0;
+                const probeNext = () => {
+                    if (fi >= favChain.length) return;
+                    const cand = favChain[fi++];
+                    const probe = new Image();
+                    probe.onload = () => {
+                        favLink.type = cand.startsWith('data:image/svg') || /\.svg(\?|$)/i.test(cand) ? 'image/svg+xml' : 'image/png';
+                        favLink.href = cand;
+                    };
+                    probe.onerror = probeNext;
+                    probe.src = cand;
                 };
-                probe.onerror = () => {
-                    favLink.type = 'image/svg+xml';
-                    favLink.href = DEFAULT_FAVICON_SVG;
-                };
-                probe.src = appUrl;
+                probeNext();
             }
         }
 
-        function renderKopLogoHtml(sizeClass = 'w-14 h-14', svgClass = 'w-8 h-8') {
+        function renderKopLogoHtml(sizeClass = 'w-14 h-14') {
             const primaryUrl = getKopLogoUrl();
             const appFallback = getAppLogoUrl();
             return `
                 <div class="${sizeClass} rounded-2xl bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden">
-                    <img src="${esc(primaryUrl)}" alt="Logo Kop Surat" data-fallback-app="${esc(appFallback)}" class="w-full h-full object-contain" onerror="if(!this.dataset.triedApp && this.dataset.fallbackApp && this.dataset.fallbackApp !== this.getAttribute('src')){this.dataset.triedApp='1';this.src=this.dataset.fallbackApp;return;}this.classList.add('hidden');this.nextElementSibling?.classList.remove('hidden');">
-                    <div class="hidden ${sizeClass} rounded-2xl bg-white border border-slate-200 text-[#154284] flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="${svgClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/>
-                        </svg>
-                    </div>
+                    <img src="${esc(primaryUrl)}" alt="Logo Kop Surat" data-fallback-app="${esc(appFallback)}" class="w-full h-full object-contain" onerror="if(!this.dataset.triedApp && this.dataset.fallbackApp && this.dataset.fallbackApp !== this.getAttribute('src')){this.dataset.triedApp='1';this.src=this.dataset.fallbackApp;return;}if(!this.dataset.triedJpg && this.getAttribute('src')!=='./logo.jpg'){this.dataset.triedJpg='1';this.src='./logo.jpg';return;}if(!this.dataset.triedEmb){this.dataset.triedEmb='1';this.src=window.__ETANEYAN_DEFAULT_LOGO || '';}">
                 </div>
             `;
         }
+        window.__ETANEYAN_DEFAULT_LOGO = DEFAULT_APP_LOGO_URI;
 
         function compressLogoFile(file, maxW = 320) {
             return new Promise((resolve, reject) => {
@@ -2785,7 +2797,7 @@
                 bar.innerHTML = `<span class="px-2 py-0.5 rounded-md ${locked ? 'bg-rose-600' : 'bg-amber-500'} text-white font-bold text-[10px] uppercase">${locked ? 'Data Dikunci (Read-Only)' : 'Isolasi Data NPSN'}</span><span>Akses khusus <strong>${sch ? `${esc(sch.name)} (NPSN ${esc(sch.npsn)})` : 'Sekolah Terdaftar'}</strong>.${locked ? ' Status sekolah saat ini <strong>TERKUNCI</strong> oleh Admin Disdik (tidak dapat menambah/mengubah data).' : ' Data sekolah lain & menu Data Master disembunyikan.'}</span>`;
             } else if (isVerif()) {
                 bar.className = 'px-4 sm:px-6 py-2 text-xs font-medium border-b bg-emerald-50 border-emerald-200/80 text-emerald-950 flex flex-wrap items-center gap-2';
-                bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[10px] uppercase">Verifikator Utama · Tahap 2</span><span>Akses lintas Kabupaten Sampang untuk pengesahan final KIB, eliminasi aset, pengajuan rehab (berjenjang dari Kecamatan), dan monitoring proyek.</span>`;
+                bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white font-bold text-[10px] uppercase">Verifikator Utama · Tahap 2</span><span>Akses lintas kecamatan se-Kabupaten Sampang untuk pengesahan final KIB, eliminasi aset, pengajuan rehab (berjenjang dari Kecamatan), dan monitoring proyek.</span>`;
             } else if (isVerifKec()) {
                 bar.className = 'px-4 sm:px-6 py-2 text-xs font-medium border-b bg-sky-50 border-sky-200/80 text-sky-950 flex flex-wrap items-center gap-2';
                 bar.innerHTML = `<span class="px-2 py-0.5 rounded-md bg-sky-600 text-white font-bold text-[10px] uppercase">Verifikator Kec. ${esc(state.sessionUser.kecamatan || '-')} · Tahap 1</span><span>Isolasi wilayah khusus <strong>Kecamatan ${esc(state.sessionUser.kecamatan || '-')}</strong>. Berwenang melakukan asesmen lapangan, verifikasi &amp; rekomendasi Tahap 1 (<em>Direkomendasikan Kec.</em>) untuk diteruskan ke Verifikator Utama / Admin Disdik.</span>`;
@@ -6451,7 +6463,7 @@
                                         return `<tr class="hover:bg-slate-50/70">
                                             <td class="p-3.5"><div class="font-bold text-slate-900">${esc(u.name)}</div><div class="font-mono text-[11px] text-[#154284]">${esc(u.email)}</div></td>
                                             <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full bg-[#eaf1fb] text-[#154284] font-bold text-[11px]">${esc(u.role)}</span></td>
-                                            <td class="p-3.5">${s ? `${esc(s.name)} (${esc(s.npsn)})` : u.role === 'Verifikator Kecamatan' ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 font-bold text-[11px]">Kec. ${esc(u.kecamatan || '-')}</span>` : '<span class="text-slate-400">Lintas Kabupaten</span>'}</td>
+                                            <td class="p-3.5">${s ? `${esc(s.name)} (${esc(s.npsn)})` : u.role === 'Verifikator Kecamatan' ? `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 font-bold text-[11px]">Kec. ${esc(u.kecamatan || '-')}</span>` : '<span class="text-slate-400">Lintas Kecamatan</span>'}</td>
                                             <td class="p-3.5">${statusBadge(u.status || 'Aktif')}</td>
                                             ${isAdmin() ? `<td class="p-3.5 text-center whitespace-nowrap">
                                                 <button type="button" data-action="modal-user" data-id="${u.id}" class="p-1.5 rounded-lg bg-blue-50 text-[#154284] hover:bg-blue-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
@@ -6470,7 +6482,7 @@
                                     <th class="p-3">Hak Akses</th><th class="p-3 text-center">Admin Disdik</th><th class="p-3 text-center">Verifikator Utama</th><th class="p-3 text-center">Verifikator Kec.</th><th class="p-3 text-center">Operator Sekolah</th>
                                 </tr></thead>
                                 <tbody class="divide-y divide-slate-100">
-                                    <tr><td class="p-3 font-semibold">Cakupan Data</td><td class="p-3 text-center text-emerald-700 font-bold">Seluruh Kabupaten</td><td class="p-3 text-center text-emerald-700 font-bold">Seluruh Kabupaten</td><td class="p-3 text-center text-sky-700 font-bold">Isolasi 1 Kecamatan</td><td class="p-3 text-center text-amber-700 font-bold">Isolasi 1 NPSN</td></tr>
+                                    <tr><td class="p-3 font-semibold">Cakupan Data</td><td class="p-3 text-center text-emerald-700 font-bold">Lintas Kecamatan (Se-Kabupaten)</td><td class="p-3 text-center text-emerald-700 font-bold">Lintas Kecamatan (Se-Kabupaten)</td><td class="p-3 text-center text-sky-700 font-bold">Isolasi 1 Kecamatan</td><td class="p-3 text-center text-amber-700 font-bold">Isolasi 1 NPSN</td></tr>
                                     <tr><td class="p-3 font-semibold">CRUD Data Sarpras &amp; KIB</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Penuh</td><td class="p-3 text-center text-slate-500">Baca &amp; Sahkan</td><td class="p-3 text-center text-slate-500">Baca &amp; Periksa</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Sekolah Sendiri</td></tr>
                                     <tr><td class="p-3 font-semibold">Verifikasi KIB, Eliminasi &amp; Rehab (2 Tahap)</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Pengesahan Final</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Pengesahan Final</td><td class="p-3 text-center text-sky-700 font-bold">✓ Tahap 1 (Rekomendasi)</td><td class="p-3 text-center text-rose-500">✕ Tidak</td></tr>
                                     <tr><td class="p-3 font-semibold">Data Master &amp; Konfigurasi Dinas</td><td class="p-3 text-center text-emerald-600 font-bold">✓ Penuh</td><td class="p-3 text-center text-slate-500">Baca Data Master</td><td class="p-3 text-center text-rose-500">✕ Tersembunyi</td><td class="p-3 text-center text-rose-500">✕ Tersembunyi</td></tr>
@@ -6559,15 +6571,14 @@
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <div>
                                             <div class="font-extrabold text-slate-900 text-xs">Pengaturan Logo Aplikasi &amp; Kop Surat (GitHub / Upload / Link)</div>
-                                            <p class="text-[11px] text-slate-500">Default membaca <code class="px-1 py-0.5 rounded bg-slate-100 text-[#154284] font-bold">./logo.png</code> dan <code class="px-1 py-0.5 rounded bg-slate-100 text-[#154284] font-bold">./logo-kop.png</code> dari repositori GitHub Anda (otomatis fallback SVG jika file belum ada).</p>
+                                            <p class="text-[11px] text-slate-500">Default membaca <code class="px-1 py-0.5 rounded bg-slate-100 text-[#154284] font-bold">./logo.png</code> dan <code class="px-1 py-0.5 rounded bg-slate-100 text-[#154284] font-bold">./logo-kop.png</code> dari repositori GitHub Anda (mendukung <code>./logo.jpg</code> &amp; otomatis fallback ke logo resmi e-TANEYAN bawaan).</p>
                                         </div>
                                     </div>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
                                             <div class="flex items-center gap-3">
-                                                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
-                                                    <img id="cfgLogoAppPreview" src="${esc(getAppLogoUrl())}" alt="Preview Logo Aplikasi" class="w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="hidden w-6 h-6 text-[#154284]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/></svg>
+                                                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                                                    <img id="cfgLogoAppPreview" src="${esc(getAppLogoUrl())}" alt="Preview Logo Aplikasi" class="w-full h-full object-contain" onerror="if(!this.dataset.triedJpg && this.getAttribute('src')==='./logo.png'){this.dataset.triedJpg='1';this.src='./logo.jpg';return;}if(!this.dataset.triedEmb){this.dataset.triedEmb='1';this.src=window.__ETANEYAN_DEFAULT_LOGO||'';}">
                                                 </div>
                                                 <div class="min-w-0 flex-1">
                                                     <div class="font-bold text-slate-900">Logo Aplikasi</div>
@@ -6587,9 +6598,8 @@
 
                                         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
                                             <div class="flex items-center gap-3">
-                                                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
-                                                    <img id="cfgLogoKopPreview" src="${esc(getKopLogoUrl())}" alt="Preview Logo Kop" class="w-full h-full object-contain" onload="this.classList.remove('hidden'); this.nextElementSibling?.classList.add('hidden');" onerror="this.classList.add('hidden'); this.nextElementSibling?.classList.remove('hidden');">
-                                                    <div class="hidden w-10 h-10 rounded-xl bg-white text-[#154284] flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10.5L12 3l10 7.5"/><path d="M5 10v9h14v-9"/><path d="M9.5 19v-5.5h5V19"/><path d="M2 21h20"/></svg></div>
+                                                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                                                    <img id="cfgLogoKopPreview" src="${esc(getKopLogoUrl())}" alt="Preview Logo Kop" class="w-full h-full object-contain" onerror="if(!this.dataset.triedApp){this.dataset.triedApp='1';this.src='./logo.png';return;}if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='./logo.jpg';return;}if(!this.dataset.triedEmb){this.dataset.triedEmb='1';this.src=window.__ETANEYAN_DEFAULT_LOGO||'';}">
                                                 </div>
                                                 <div class="min-w-0 flex-1">
                                                     <div class="font-bold text-slate-900">Logo Kop Surat</div>
@@ -9428,7 +9438,7 @@ service cloud.firestore {
                         { value: 'Operator Sekolah', label: 'Operator Sekolah' }
                     ], value: it.role || 'Operator Sekolah' },
                     { name: 'kecamatan', label: 'Wilayah Kecamatan (Khusus Verifikator Kec.)', type: 'select', options: [{ value: '', label: '-- Bukan Verifikator Kec. --' }, ...state.regions.map(r => ({ value: r.kecamatan, label: `Kec. ${r.kecamatan}` }))], value: it.kecamatan || '' },
-                    { name: 'schoolId', label: 'Sekolah (Khusus Operator)', type: 'select', options: [{ value: '', label: '-- Lintas Kabupaten / Kecamatan --' }, ...state.schools.map(s => ({ value: s.id, label: `${s.name} (${s.npsn})` }))], value: it.schoolId || '' },
+                    { name: 'schoolId', label: 'Sekolah (Khusus Operator)', type: 'select', options: [{ value: '', label: '-- Lintas Kecamatan / Tidak Terikat Sekolah --' }, ...state.schools.map(s => ({ value: s.id, label: `${s.name} (${s.npsn})` }))], value: it.schoolId || '' },
                     { name: 'status', label: 'Status', type: 'select', options: ['Aktif', 'Nonaktif'], value: it.status || 'Aktif' }
                 ], async (fd) => {
                     if (fd.role === 'Operator Sekolah' && !fd.schoolId) return showToast('Operator Sekolah wajib memilih sekolah terikat.', 'error');
@@ -10176,6 +10186,7 @@ service cloud.firestore {
             if (t.dataset.logoPreview && t.type !== 'file') {
                 const img = document.getElementById(t.dataset.logoPreview);
                 if (img) {
+                    delete img.dataset.triedApp; delete img.dataset.triedJpg; delete img.dataset.triedEmb;
                     const fallbackPath = t.name === 'logoKopUrl' ? './logo-kop.png' : './logo.png';
                     img.src = normalizeBrandLogoUrl(t.value, fallbackPath);
                 }
@@ -10215,6 +10226,7 @@ service cloud.firestore {
             if (t.dataset.logoPreview && t.type === 'file' && t.files?.[0]) {
                 const img = document.getElementById(t.dataset.logoPreview);
                 if (img) {
+                    delete img.dataset.triedApp; delete img.dataset.triedJpg; delete img.dataset.triedEmb;
                     const reader = new FileReader();
                     reader.onload = (ev) => { img.src = ev.target.result; };
                     reader.readAsDataURL(t.files[0]);
